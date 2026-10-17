@@ -1,0 +1,126 @@
+# Standar Uniti
+
+Standar Uniti adalah **bentuk bersama** untuk mencatat fakta, pengetahuan, dan
+logika sebuah organisasi. Siapa pun yang mengikutinya, baik komunitas open
+source, perusahaan, maupun lembaga di domain apa pun, bisa membuat isi yang
+langsung dipakai bersama isi buatan orang lain, tanpa saling kenal dan tanpa
+konflik.
+
+> **Status: v0.1, draf. Sedang ditulis bertahap.**
+> Belum ada bagian yang stabil. Semua isi masih boleh berubah sampai v0.1
+> dibekukan.
+
+---
+
+## Dua bagian
+
+| Bagian | Isinya | Sifatnya |
+|---|---|---|
+| **A. Bentuk** (`bentuk/`) | Cara mencatat apa pun: bentuk fakta, alamat, nilai, konsep, hubungan, aturan hitung, perubahan, bukti, kepemilikan | **Tetap.** Berlaku untuk semua domain. Hanya boleh bertambah, tidak pernah diubah |
+| **B. Isi** (`isi/`) | Kamus bersama yang pertama (dimulai dari enterprise) dan daftar kode luar yang dipakai | **Fleksibel.** Boleh mengikuti standar luar, boleh dibuat sendiri, dan terus bertambah |
+
+Perumpamaannya: bentuk adalah **tata bahasa**, kamus adalah **kata-kata
+bersama**, dan modul adalah **cerita** yang ditulis setiap orang dengan tata
+bahasa dan kata-kata itu. Penjelasan lengkapnya ada di
+[`00-prinsip.md`](00-prinsip.md).
+
+## Cara membaca
+
+1. [`00-prinsip.md`](00-prinsip.md): tujuan, cakupan, dan prinsip yang mengikat
+   seluruh standar.
+2. [`01-istilah.md`](01-istilah.md): arti setiap istilah. Istilah dipakai
+   dengan arti yang sama di semua dokumen.
+3. `bentuk/`: bagian A, dibaca berurutan.
+4. `isi/`: bagian B.
+5. `uji/`: bukti bahwa bentuknya bisa dipakai di domain yang berbeda-beda.
+6. `keputusan/`: alasan di balik setiap keputusan, termasuk alternatif yang
+   ditolak.
+
+## Peta isi
+
+| Dokumen | Isinya | Status |
+|---|---|---|
+| `00-prinsip.md` | Tujuan, cakupan, prinsip, kata aturan | draf |
+| `01-istilah.md` | Daftar istilah | draf |
+| `bentuk/01-fakta.md` | Bentuk satu fakta | belum ditulis |
+| `bentuk/02-alamat.md` | Alamat unik dan permanen | belum ditulis |
+| `bentuk/03-nilai.md` | Jenis nilai, arti angka, arti tanggal | belum ditulis |
+| `bentuk/04-konsep.md` | Bentuk sebuah konsep | belum ditulis |
+| `bentuk/05-hubungan.md` | Cara konsep saling berhubungan | belum ditulis |
+| `bentuk/06-aturan-hitung.md` | Cara angka diturunkan dari fakta | belum ditulis |
+| `bentuk/07-perubahan.md` | Cara berubah tanpa merusak yang lama | belum ditulis |
+| `bentuk/08-bukti.md` | Contoh sebagai kontrak | belum ditulis |
+| `bentuk/09-kepemilikan.md` | Siapa boleh menulis apa, dan cara bentuk berubah | belum ditulis |
+| `isi/` | Kamus pertama, templat kartu konsep, daftar kode | belum ditulis |
+| `uji/lintas-domain.md` | Uji bentuk di beberapa domain | belum ditulis |
+
+## Standar dan perangkat lunak
+
+Standar ini **tidak menyebut perangkat lunak, database, atau bahasa pemrograman
+apa pun.**
+
+- Perangkat lunak, termasuk implementasi Uniti sendiri, adalah **pelaksana**
+  standar.
+- Bila perangkat lunak berbeda dengan standar, yang benar adalah **standar**,
+  dan perangkat lunaknya yang harus diperbaiki.
+- Format penulisan tertentu (misalnya berkas YAML atau RDF) boleh dijelaskan di
+  lampiran, tapi bukan bagian dari standar. Bentuknya sama, apa pun formatnya.
+
+---
+
+## Cara menulis dokumen standar
+
+### Susunan dokumen bentuk
+
+Setiap dokumen di `bentuk/` memakai susunan yang sama, supaya setiap dokumen
+bisa dibandingkan satu sama lain dan mudah dibaca orang maupun mesin:
+
+```
+# Nama bentuk
+Status: draf | usulan | stabil
+
+1. Tujuan          Masalah apa yang diselesaikan bentuk ini (2–3 kalimat)
+2. Definisi        Apa bentuknya, setegas mungkin
+3. Aturan          Bernomor; masing-masing memakai kata aturan (00-prinsip §6)
+4. Contoh          Minimal dua contoh dari domain yang berbeda
+5. Bukan contoh    Apa yang sengaja tidak termasuk
+6. Alasan          Kenapa bentuknya begini, ringkas (rinciannya di keputusan/)
+7. Standar luar    Padanannya, bila ada
+8. Pertanyaan terbuka
+```
+
+Aturan diberi nomor tetap, misalnya `FAKTA-3`. Nomor yang sudah dipakai tidak
+pernah dipakai ulang untuk aturan lain, termasuk bila aturannya kelak dicabut.
+
+### Gaya bahasa
+
+- Kalimat pendek. Satu aturan, satu kalimat.
+- Setiap istilah dipakai sesuai [`01-istilah.md`](01-istilah.md). Istilah baru
+  ditambahkan ke daftar istilah **sebelum** dipakai.
+- Contoh selalu diambil dari **minimal dua domain yang berbeda**, misalnya
+  toko dan klinik, supaya tidak ada aturan yang diam-diam hanya cocok untuk
+  satu domain.
+- Bagian A tidak boleh memuat istilah milik satu domain. Kata seperti
+  "pelanggan", "barang", atau "pasien" hanya boleh muncul di contoh.
+
+### Status sebuah dokumen
+
+| Status | Artinya |
+|---|---|
+| **draf** | Sedang ditulis, bebas berubah |
+| **usulan** | Lengkap dan sedang ditinjau |
+| **stabil** | Disetujui. Sejak itu hanya boleh **bertambah**: aturan baru boleh ditambahkan, aturan yang ada tidak diubah artinya dan tidak dihapus |
+
+### Mengubah standar
+
+Setiap keputusan yang membentuk standar dicatat di `keputusan/`, satu keputusan
+satu berkas, dengan apa yang diputuskan, alasannya, dan alternatif yang
+ditolak. Dokumen utama cukup berisi hasilnya.
+
+Riwayat versi standar ada di [`PERUBAHAN.md`](PERUBAHAN.md).
+
+### Bahasa
+
+Standar ditulis dalam **bahasa Indonesia** selama dibentuk, lalu diterjemahkan
+ke **bahasa Inggris** saat stabil. Padanan bahasa Inggris setiap istilah sudah
+dicantumkan sejak awal di [`01-istilah.md`](01-istilah.md).
