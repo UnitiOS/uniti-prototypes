@@ -26,3 +26,11 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0002](0002-bentuk-tetap-isi-bebas.md) | Bentuk tetap, isi bebas; tiga lapis | 2026-10-17 | diterima |
 | [0003](0003-standar-luar.md) | Standar sendiri, dengan tiga cara berhubungan dengan standar luar | 2026-10-17 | diterima |
 | [0004](0004-cara-menulis.md) | Lokasi, bahasa, dan cara meninjau standar | 2026-10-17 | diterima |
+| [0005](0005-fakta-tanpa-waktu-selesai.md) | Fakta tidak punya waktu selesai | 2026-10-17 | diterima |
+| [0006](0006-ragam-fakta.md) | Enam ragam fakta, diturunkan dari dua pertanyaan | 2026-10-17 | diterima |
+| [0007](0007-asal-usul.md) | Asal-usul: bagiannya bentuk, pilihannya isi | 2026-10-17 | diterima |
+| [0008](0008-hasil-hitungan.md) | Hasil hitungan bukan fakta | 2026-10-17 | diterima |
+| [0009](0009-penghitaman.md) | Penghitaman data pribadi | 2026-10-17 | sementara |
+| [0010](0010-susunan-alamat.md) | Susunan alamat sekarang, akarnya kemudian | 2026-10-17 | diterima |
+| [0011](0011-alamat-dan-identitas.md) | Alamat tanpa versi; identitas hal acak | 2026-10-17 | diterima |
+| [0012](0012-versi-usang-ditarik.md) | Versi berurutan; usang dan ditarik tanpa menghapus | 2026-10-17 | diterima |

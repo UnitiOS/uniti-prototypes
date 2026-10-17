@@ -42,13 +42,13 @@ bahasa dan kata-kata itu. Penjelasan lengkapnya ada di
 |---|---|---|
 | `00-prinsip.md` | Tujuan, cakupan, prinsip, kata aturan | draf |
 | `01-istilah.md` | Daftar istilah | draf |
-| `bentuk/01-fakta.md` | Bentuk satu fakta | belum ditulis |
-| `bentuk/02-alamat.md` | Alamat unik dan permanen | belum ditulis |
+| `bentuk/01-fakta.md` | Bentuk satu fakta | draf |
+| `bentuk/02-alamat.md` | Alamat unik dan permanen | draf |
 | `bentuk/03-nilai.md` | Jenis nilai, arti angka, arti tanggal | belum ditulis |
 | `bentuk/04-konsep.md` | Bentuk sebuah konsep | belum ditulis |
 | `bentuk/05-hubungan.md` | Cara konsep saling berhubungan | belum ditulis |
 | `bentuk/06-aturan-hitung.md` | Cara angka diturunkan dari fakta | belum ditulis |
-| `bentuk/07-perubahan.md` | Cara berubah tanpa merusak yang lama | belum ditulis |
+| `bentuk/07-perubahan.md` | Cara berubah tanpa merusak yang lama | draf |
 | `bentuk/08-bukti.md` | Contoh sebagai kontrak | belum ditulis |
 | `bentuk/09-kepemilikan.md` | Siapa boleh menulis apa, dan cara bentuk berubah | belum ditulis |
 | `isi/` | Kamus pertama, templat kartu konsep, daftar kode | belum ditulis |
@@ -110,6 +110,22 @@ pernah dipakai ulang untuk aturan lain, termasuk bila aturannya kelak dicabut.
 | **draf** | Sedang ditulis, bebas berubah |
 | **usulan** | Lengkap dan sedang ditinjau |
 | **stabil** | Disetujui. Sejak itu hanya boleh **bertambah**: aturan baru boleh ditambahkan, aturan yang ada tidak diubah artinya dan tidak dihapus |
+
+### Tanda [sementara]
+
+Bagian, aturan, atau istilah yang bertanda **[sementara]** sudah ditulis
+bentuknya, tetapi masih bisa berubah karena bergantung pada pihak luar atau
+pada diskusi yang belum selesai, misalnya soal hukum atau tata kelola
+ekosistem. Setiap tanda [sementara] disertai keterangan apa yang masih
+ditunggu. Sebuah dokumen tidak bisa menjadi **stabil** selama masih memuat
+tanda [sementara] yang belum diselesaikan atau dikecualikan secara tertulis.
+
+Daftar yang bertanda [sementara] saat ini:
+
+| Bagian | Menunggu |
+|---|---|
+| `bentuk/01-fakta.md` §2.6, FAKTA-23 s.d. 25: penghitaman | Tinjauan hukum perlindungan data |
+| `bentuk/02-alamat.md`: ‹akar› | Diskusi tentang ekosistem, kekayaan intelektual, dan lisensi. Syarat sebelum v0.1 dibekukan |
 
 ### Mengubah standar
 

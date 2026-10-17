@@ -33,16 +33,39 @@ yang disebut di kolom terakhir.
 | **Waktu berlaku** | valid time | Sejak kapan sebuah fakta benar di dunia | `bentuk/01-fakta` |
 | **Waktu dicatat** | recorded time | Sejak kapan sebuah fakta diketahui dan dicatat | `bentuk/01-fakta` |
 | **Asal-usul** | provenance | Siapa yang menyatakan sebuah fakta, lewat aksi apa, dan dari sumber apa | `bentuk/01-fakta` |
-| **Koreksi** | correction | Fakta baru yang menggantikan fakta lama, tanpa menghapusnya | `bentuk/01-fakta` |
-| **Penarikan** | retraction | Fakta baru yang menyatakan fakta lama tidak berlaku lagi, tanpa memberi penggantinya | `bentuk/01-fakta` |
+| **Identitas** | identifier | Kode acak, unik di seluruh dunia, dan permanen untuk sebuah hal, atau untuk sebuah fakta | `bentuk/01-fakta` |
+| **Jenis** | type | Sifat dasar milik bentuk yang menyatakan konsep tempat sebuah hal tergolong | `bentuk/01-fakta` |
+| **Ragam** | fact kind | Apa yang dilakukan sebuah fakta terhadap fakta lain. Daftarnya tertutup: pernyataan, penggantian, pengakhiran, koreksi, penarikan, penghitaman | `bentuk/01-fakta` |
+| **Sasaran** | target | Fakta lama yang disentuh oleh fakta yang ragamnya bukan pernyataan | `bentuk/01-fakta` |
+| **Pernyataan** | assertion | Ragam fakta yang tidak menyentuh fakta lain | `bentuk/01-fakta` |
+| **Penggantian** | supersession | Ragam fakta: sasaran dulu benar, dan sejak waktu berlaku fakta ini nilainya diganti | `bentuk/01-fakta` |
+| **Pengakhiran** | ending | Ragam fakta: sasaran dulu benar, dan sejak waktu berlaku fakta ini ia tidak berlaku lagi | `bentuk/01-fakta` |
+| **Koreksi** | correction | Ragam fakta: sasaran tidak pernah benar, dan fakta ini menggantikannya sepenuhnya | `bentuk/01-fakta` |
+| **Penarikan** | retraction | Ragam fakta: sasaran tidak pernah benar, dan tidak ada penggantinya | `bentuk/01-fakta` |
+| **Penghitaman** *[sementara]* | redaction | Ragam fakta: sasaran tetap berlaku, tetapi nilainya tidak boleh dibaca lagi | `bentuk/01-fakta` |
+| **Data pribadi** *[sementara]* | personal data | Tanda pada sebuah sifat bahwa nilainya menyangkut pribadi seseorang dan boleh dihitamkan | `bentuk/04-konsep` |
+| **Alasan** | reason | Kenapa sebuah fakta dikoreksi, ditarik, atau dihitamkan. Daftarnya terbuka, di kamus | `bentuk/01-fakta` |
+| **Aksi** | action | Satu tindakan pencatatan yang mencatat satu atau beberapa fakta sekaligus, beserta asal-usulnya | `bentuk/01-fakta` |
+| **Pelaku** | actor | Hal yang menyatakan fakta-fakta dalam sebuah aksi: orang, AI, atau mesin | `bentuk/01-fakta` |
+| **Penyetuju** | approver | Hal yang menyetujui dan bertanggung jawab atas sebuah aksi, bila berbeda dari pelaku | `bentuk/01-fakta` |
+| **Sumber** | source | Dari mana fakta-fakta sebuah aksi datang. Daftarnya terbuka, di kamus | `bentuk/01-fakta` |
+| **Versi acuan** | stated-under version | Versi modul yang dipakai saat sebuah fakta dinyatakan | `bentuk/01-fakta` |
+| **Diketahui per** | as of | Batas waktu dicatat yang dipakai saat membaca fakta | `bentuk/01-fakta` |
+| **Hasil hitungan** | derived value | Angka yang diturunkan dari fakta oleh aturan hitung. Bukan fakta | `bentuk/06-aturan-hitung` |
 
 ## Alamat dan perubahan
 
 | Istilah | Inggris | Arti | Ditegaskan di |
 |---|---|---|---|
-| **Alamat** | address (IRI) | Nama unik dan permanen untuk sebuah konsep, sifat, atau modul, yang memuat pemiliknya | `bentuk/02-alamat` |
+| **Alamat** | address (IRI) | Nama unik dan permanen untuk sebuah pemilik, modul, konsep, sifat, atau pilihan, yang memuat pemiliknya | `bentuk/02-alamat` |
+| **Akar** *[sementara]* | root | Awal alamat yang sama untuk seluruh ekosistem | `bentuk/02-alamat` |
+| **Pilihan** | permissible value | Satu nilai dari daftar nilai yang diizinkan untuk sebuah sifat | `bentuk/03-nilai` |
+| **Rujukan versi** | version reference | Alamat modul ditambah satu nomor versi yang persis, misalnya `rudi/penyewaan@v3` | `bentuk/02-alamat` |
+| **Draf** | draft | Isi yang sedang ditulis dan belum dibekukan. Belum bagian dari ekosistem | `bentuk/07-perubahan` |
 | **Versi** | version | Satu keadaan sebuah modul yang sudah dibekukan dan tidak pernah berubah lagi | `bentuk/07-perubahan` |
 | **Membekukan** | seal | Menjadikan sebuah versi tetap, setelah semua pemeriksaannya lulus | `bentuk/07-perubahan` |
+| **Usang** | deprecated | Tanda bahwa sebuah alamat tidak dianjurkan lagi, dengan menyebut penggantinya bila ada | `bentuk/07-perubahan` |
+| **Ditarik** | withdrawn | Tanda bahwa sebuah versi tidak boleh dipakai atau dipasang lagi karena kesalahan serius; tetap terbaca | `bentuk/07-perubahan` |
 
 ## Isi
 

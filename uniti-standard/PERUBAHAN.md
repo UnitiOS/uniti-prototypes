@@ -4,6 +4,19 @@ Riwayat versi Standar Uniti. Versi terbaru di atas.
 
 ## v0.1 (sedang ditulis)
 
+**Tahap 2 (2026-10-17):** fakta, alamat, perubahan.
+- `bentuk/01-fakta.md`: bagian-bagian fakta, hal dan identitasnya, enam ragam
+  fakta, aksi dan asal-usul, membaca pada dua waktu, penghitaman
+  [sementara], hasil hitungan bukan fakta. Aturan FAKTA-1 s.d. 25.
+- `bentuk/02-alamat.md`: apa yang diberi alamat, susunan
+  `‹akar›/‹pemilik›/‹modul›/‹nama›` dengan akar [sementara], alamat tanpa
+  versi, huruf yang dipakai. Aturan ALAMAT-1 s.d. 12.
+- `bentuk/07-perubahan.md`: draf dan versi, jenis perubahan dihitung mesin,
+  tanpa hapus, usang dan ditarik, memakai versi persis. Aturan UBAH-1 s.d. 15.
+- `keputusan/0005`–`0012`.
+- `README.md`: arti tanda [sementara] dan daftarnya.
+- `01-istilah.md`: istilah fakta, alamat, dan perubahan.
+
 **Tahap 1 (2026-10-17):** kerangka.
 - `README.md`: apa standar ini, cara membaca, peta isi, cara menulis dokumen.
 - `00-prinsip.md`: tujuan, cakupan, tiga lapis, dua belas prinsip, tiga cara
