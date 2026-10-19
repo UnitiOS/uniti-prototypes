@@ -44,6 +44,7 @@ barang, maupun kelas. Setiap sifat dijelaskan dengan **kartu sifat**:
 | **Arti** | Apa yang dinyatakan sifat ini | wajib |
 | **Jenis nilai** | Salah satu dari tujuh jenis nilai ([`03-nilai.md`](03-nilai.md) §2.1) | wajib |
 | **Besaran** | Untuk angka: macam ukurannya ([`03-nilai.md`](03-nilai.md) §2.3) | boleh, hanya untuk angka |
+| **Arah** | Untuk angka: apa arti angka positif ([`03-nilai.md`](03-nilai.md) §2.3) | wajib untuk angka |
 | **Konsep yang dirujuk** | Untuk rujukan: golongan hal yang boleh dirujuk | wajib untuk rujukan |
 | **Daftar pilihan** | Untuk pilihan: daftar yang dipakai | wajib untuk pilihan |
 | **Banyaknya nilai** | **Satu** atau **banyak** nilai yang berlaku pada satu waktu | wajib |
@@ -172,7 +173,7 @@ arti dan karena itu wajib memakai alamat baru:
 | Mengubah arti: wajib alamat baru | Tidak mengubah arti: boleh di alamat yang sama |
 |---|---|
 | Mengganti jenis nilai, besaran, konsep yang dirujuk, atau daftar pilihan sebuah sifat | Mengganti atau menambah label |
-| Mengganti banyaknya nilai (satu ↔ banyak) | Memperjelas arti tanpa mengubahnya |
+| Mengganti banyaknya nilai (satu ↔ banyak), atau arah sebuah angka | Memperjelas arti tanpa mengubahnya |
 | Mengganti atau menambah induk sebuah konsep | Menambah yang termasuk, yang tidak termasuk, jembatan, catatan |
 | Mengganti tanda data pribadi dari ya ke tidak | Menambah sifat yang berlaku untuk konsep |
 | Menutup daftar pilihan yang terbuka | Menjadikan sifat wajib atau tidak wajib untuk sebuah konsep |
@@ -196,7 +197,8 @@ tersendiri, supaya pemakai tahu sebelum memasang versi itu.
   arti, jenis nilai, banyaknya nilai, dan tanda data pribadi.
 - **KONSEP-4.** Sifat rujukan WAJIB menyebut tepat satu konsep yang dirujuk.
   Sifat pilihan WAJIB menyebut tepat satu daftar pilihan.
-- **KONSEP-5.** Besaran BOLEH dinyatakan hanya untuk sifat angka.
+- **KONSEP-5.** Besaran BOLEH dinyatakan hanya untuk sifat angka. Arah WAJIB
+  dinyatakan untuk setiap sifat angka, dan TIDAK BOLEH untuk sifat lain.
 
 **Berlaku untuk**
 

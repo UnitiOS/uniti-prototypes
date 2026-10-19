@@ -54,6 +54,7 @@ yang disebut di kolom terakhir.
 | **Jenis nilai** | datatype | Macam sebuah nilai. Daftarnya tertutup: teks, angka, ya/tidak, tanggal, saat, pilihan, rujukan | `bentuk/03-nilai` |
 | **Besaran** | quantity kind | Macam ukuran sebuah angka, misalnya uang, massa, lama waktu. Ditetapkan oleh sifat | `bentuk/03-nilai` |
 | **Satuan** | unit | Cara mengukur sebuah besaran, misalnya IDR, kg, hari. Dibawa oleh setiap nilai | `bentuk/03-nilai` |
+| **Arah** | direction | Arti angka positif pada sebuah sifat angka: bertambah, berkurang, tanpa arah, atau tingkat | `bentuk/03-nilai` |
 | **Tanggal** | date | Satu hari kalender, tanpa jam | `bentuk/03-nilai` |
 | **Saat** | instant | Satu titik waktu yang persis, selalu dengan zona waktunya | `bentuk/03-nilai` |
 | **Zona waktu baku** | default time zone | Zona waktu sebuah organisasi, dipakai untuk membaca tanggal sebagai awal hari | `bentuk/03-nilai` |
@@ -62,6 +63,10 @@ yang disebut di kolom terakhir.
 | **Daftar terbuka** | open value set | Daftar pilihan yang boleh ditambah siapa pun, di modulnya sendiri | `bentuk/03-nilai` |
 | **Daftar tertutup** | closed value set | Daftar pilihan yang hanya boleh ditambah pemiliknya | `bentuk/03-nilai` |
 | **Rujukan** | reference | Jenis nilai berupa identitas sebuah hal lain | `bentuk/03-nilai` |
+| **Turunan** | derivation | Golongan angka yang dihitung pasti dari fakta oleh aturan hitung | `bentuk/06-aturan-hitung` |
+| **Penetapan** | determination | Golongan angka atau nilai yang dipilih seseorang, misalnya pembayaran ini melunasi faktur yang mana. Dicatat sebagai fakta | `bentuk/06-aturan-hitung` |
+| **Perkiraan** | estimate | Golongan angka hasil model, tebakan, atau pencarian solusi. Dicatat sebagai fakta dengan pelaku mesin atau AI | `bentuk/06-aturan-hitung` |
+| **Tingkat kesesuaian** | conformance level | Tingkat operasi hitung yang didukung sebuah implementasi: 1 dasar, 2 urut dan lipat, 3 rekursi | `bentuk/06-aturan-hitung` |
 | **Hasil hitungan** | derived value | Angka yang diturunkan dari fakta oleh aturan hitung. Bukan fakta | `bentuk/06-aturan-hitung` |
 
 ## Alamat dan perubahan

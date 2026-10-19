@@ -1,0 +1,25 @@
+# Uji
+
+Folder ini berisi uji yang membuktikan bahwa bentuk standar bisa dipakai di
+kenyataan, sesuai prinsip P12: universal harus diuji, bukan diklaim
+([`00-prinsip.md`](../00-prinsip.md)).
+
+Uji di sini **bukan bagian dari standar**. Hasilnya dipakai untuk menulis,
+memperbaiki, dan membekukan dokumen di `bentuk/`.
+
+## Macam uji
+
+| Macam | Artinya |
+|---|---|
+| **Uji kertas** | Kasus nyata ditulis dengan bentuk standar di atas kertas, untuk menemukan apa yang tidak bisa ditulis |
+| **Uji acuan** | Kasus dijalankan oleh penghitung acuan, program kecil yang mengikuti standar persis |
+| **Uji skala** | Kasus dijalankan dengan data dalam jumlah besar |
+| **Uji implementasi kedua** | Kasus dijalankan oleh implementasi lain; hasilnya harus sama persis |
+| **Uji kesesuaian** | Kumpulan contoh resmi yang harus lulus agar sebuah implementasi bisa menyatakan mengikuti standar |
+
+## Daftar uji
+
+| Berkas | Isinya | Macam | Status |
+|---|---|---|---|
+| [`01-hitung.md`](01-hitung.md) | 38 kasus hitungan dari 12 domain | uji kertas | draf |
+| `lintas-domain.md` | Bentuk fakta, alamat, nilai, dan konsep di beberapa domain | uji kertas | belum ditulis |

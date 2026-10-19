@@ -49,12 +49,12 @@ bahasa dan kata-kata itu. Penjelasan lengkapnya ada di
 | `bentuk/03-nilai.md` | Jenis nilai, angka dan satuan, tanggal dan saat, daftar pilihan | draf |
 | `bentuk/04-konsep.md` | Kartu konsep dan kartu sifat, turunan, jenis dan peran | draf |
 | `bentuk/05-hubungan.md` | Cara isi saling menunjuk, termasuk jembatan | draf |
-| `bentuk/06-aturan-hitung.md` | Cara angka diturunkan dari fakta | belum ditulis |
+| `bentuk/06-aturan-hitung.md` | Cara angka diturunkan dari fakta | belum ditulis; uji kertasnya di [`uji/01-hitung.md`](uji/01-hitung.md) |
 | `bentuk/07-perubahan.md` | Cara berubah tanpa merusak yang lama | draf |
 | `bentuk/08-bukti.md` | Contoh sebagai kontrak | belum ditulis |
 | `bentuk/09-kepemilikan.md` | Siapa boleh menulis apa, dan cara bentuk berubah | ditunda, menunggu [`kajian/01-ekosistem.md`](kajian/01-ekosistem.md) |
 | `isi/` | Kamus pertama, templat kartu konsep, daftar kode | belum ditulis |
-| `uji/lintas-domain.md` | Uji bentuk di beberapa domain | belum ditulis |
+| `uji/` | Uji kertas dan uji lainnya; bukan bagian standar ([`uji/README.md`](uji/README.md)) | `01-hitung` draf |
 | `kajian/` | Bahan kajian: ekosistem, kekayaan intelektual, lisensi, tata kelola | bukan standar |
 
 ## Standar dan perangkat lunak

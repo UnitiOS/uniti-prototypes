@@ -4,6 +4,15 @@ Riwayat versi Standar Uniti. Versi terbaru di atas.
 
 ## v0.1 (sedang ditulis)
 
+**Tahap 4, bagian 1 (2026-10-19):** dasar aturan hitung dan uji kertasnya.
+- `keputusan/0025`–`0027`: tiga golongan angka; operasi hitung tertutup dan
+  bertingkat; arah pada setiap angka.
+- `bentuk/03-nilai.md`, `bentuk/04-konsep.md`: arah wajib untuk sifat angka.
+  Aturan NILAI-17 dan 18.
+- `uji/README.md`, `uji/01-hitung.md`: uji kertas 38 kasus dari 12 domain,
+  dengan 17 temuan untuk `06-aturan-hitung`.
+- `01-istilah.md`: arah, turunan, penetapan, perkiraan, tingkat kesesuaian.
+
 **Kajian ekosistem (2026-10-19):** bukan bagian standar.
 - `kajian/README.md`: apa itu bahan kajian dan susunannya.
 - `kajian/01-ekosistem.md`: keputusan yang perlu diambil tentang pemegang

@@ -69,6 +69,20 @@ mata uang dari ISO 4217, satuan lain dari UCUM. Daftarnya dimuat di
 menjadi hari, adalah aturan hitung. Untuk uang, kursnya sendiri dicatat
 sebagai fakta, karena kurs berubah dari hari ke hari.
 
+**Arah.** Setiap sifat angka menyatakan **arah**: apa arti angka positif.
+
+| Arah | Artinya | Contoh |
+|---|---|---|
+| **Bertambah** | Sebuah perubahan; positif berarti sesudahnya ada lebih banyak | uang diterima, barang masuk, poin didapat |
+| **Berkurang** | Sebuah perubahan; positif berarti sesudahnya ada lebih sedikit | uang dibayar, barang keluar, poin dipakai |
+| **Tanpa arah** | Sebuah perubahan yang tidak pernah negatif; arahnya dinyatakan oleh sifat lain dari hal yang sama | jumlah sebuah mutasi, dengan sifat lain "masuk" atau "keluar" |
+| **Tingkat** | Bukan perubahan, melainkan berapa banyak pada satu saat | saldo, harga, nilai ujian, jumlah tamu |
+
+Arah mencegah kesalahan yang paling sering tidak terlihat: angka yang
+dijumlahkan dengan tanda terbalik, atau perubahan yang dijumlahkan dengan
+tingkat. Aturan hitung yang mencampur arah dengan cara yang tidak masuk akal
+dilaporkan oleh mesin ([`06-aturan-hitung.md`](06-aturan-hitung.md)).
+
 ### 2.4 Tanggal, saat, dan waktu berlaku
 
 **Tanggal** dan **saat** adalah dua hal yang berbeda:
@@ -192,6 +206,12 @@ Budi, yang jenisnya Orang, dan Orang adalah turunan dari Pihak.
   WAJIB tergolong ke konsep yang dirujuk sifatnya, atau ke turunannya, menurut
   apa yang diketahui saat aksi dicatat.
 
+**Arah**
+
+- **NILAI-17.** Setiap sifat angka WAJIB menyatakan satu arah: bertambah,
+  berkurang, tanpa arah, atau tingkat.
+- **NILAI-18.** Nilai sifat yang arahnya tanpa arah TIDAK BOLEH negatif.
+
 ## 4. Contoh
 
 **Penyewaan alat, dua mata uang.** Toko Kemah Ceria menyewakan tenda kepada
@@ -239,6 +259,9 @@ lain tidak melihat pilihan itu kecuali memasang modul tersebut.
 - **Besaran di sifat, satuan di nilai.** Mesin tetap bisa menolak nilai yang
   tidak masuk akal, sementara satu sifat bisa dipakai untuk mata uang atau
   satuan apa pun. ([`keputusan/0014`](../keputusan/0014-besaran-dan-satuan.md))
+- **Arah wajib untuk setiap angka.** Percobaan sebelumnya menunjukkan bahwa
+  angka yang salah tanpa terlihat paling sering berasal dari arti tanda yang
+  tidak pernah ditulis. ([`keputusan/0027`](../keputusan/0027-arah-angka.md))
 - **Tanggal dan saat dipisah**, dengan zona waktu baku organisasi, supaya
   "berlaku sejak 1 November" berarti sama bagi semua pembaca.
   ([`keputusan/0015`](../keputusan/0015-tanggal-dan-saat.md))

@@ -46,3 +46,6 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0022](0022-tanda-data-pribadi.md) | Tanda data pribadi | 2026-10-17 | sementara |
 | [0023](0023-daftar-hubungan.md) | Daftar hubungan yang tertutup | 2026-10-17 | diterima |
 | [0024](0024-jembatan.md) | Jembatan oleh siapa pun, sebagai keterangan | 2026-10-17 | diterima |
+| [0025](0025-tiga-golongan-angka.md) | Tiga golongan angka: turunan, penetapan, perkiraan | 2026-10-19 | diterima |
+| [0026](0026-operasi-bertingkat.md) | Operasi hitung tertutup, bertingkat, dan selalu selesai | 2026-10-19 | diterima |
+| [0027](0027-arah-angka.md) | Setiap angka menyatakan arahnya | 2026-10-19 | diterima |
