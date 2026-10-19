@@ -222,7 +222,7 @@ Argumen bernama ditulis sesudah argumen biasa, dengan urutan seperti di tabel.
 | `kelompokkan` | `kelompokkan(k, menurut: x: u)` |
 | `jumlah`, `rata`, `median` | `jumlah(k)`, `jumlah(k, x: u)` |
 | `terkecil`, `terbesar` | `terkecil(k)`, `terkecil(k, x: u)`, `terkecil(a, b)` |
-| `persentil` | `persentil(k, p)`, `persentil(k, x: u, p)` |
+| `persentil` | `persentil(k, p)`, `persentil(k, x: u, p)`, dengan `p` angka tetap tanpa satuan (HITUNG-50) |
 | `semua_benar`, `ada_yang` | `semua_benar(k, x: kondisi)` |
 | `pangkat` | `pangkat(a, n)`, `pangkat(a, n, ke: q)` |
 | `bulatkan` | `bulatkan(n, ke: q, cara: c)`, dengan `c` salah satu dari `biasa`, `ke_atas`, `ke_bawah` |

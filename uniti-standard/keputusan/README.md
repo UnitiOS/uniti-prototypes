@@ -65,3 +65,4 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0041](0041-angka-dalam-hitungan.md) | Angka dalam hitungan: pecahan pasti, pembulatan tertulis, satuan ikut dihitung | 2026-10-19 | diterima |
 | [0042](0042-notasi-acuan.md) | Notasi acuan: satu cara menulis aturan, contoh, dan kartu | 2026-10-19 | diterima |
 | [0043](0043-pelengkap-dari-tata-tulis.md) | Tujuh pelengkap arti yang ditemukan saat menulis tata tulis | 2026-10-19 | diterima |
+| [0044](0044-pelengkap-dari-penghitung-acuan.md) | Pelengkap arti yang ditemukan penghitung acuan | 2026-10-19 | diterima |

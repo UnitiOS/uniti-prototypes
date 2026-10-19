@@ -56,6 +56,11 @@ contoh itu ditulis, ditambah versi persis setiap modul yang dipakainya
 Hal itu diberi **nama setempat**, misalnya `tenda`, `r1`, atau `sari`, yang
 hanya berlaku di dalam contoh itu. Saat contoh dijalankan, mesin memberi
 setiap nama setempat identitas baru yang tidak pernah dipakai di luar contoh.
+Urutan identitas itu mengikuti urutan nama setempatnya, yang dibandingkan
+huruf demi huruf menurut nomor Unicode-nya, sehingga `r10` sebelum `r2`.
+Urutan ini perlu karena pemecah seri memakai identitas sebagai urutan
+terakhir ([`06-aturan-hitung.md`](06-aturan-hitung.md) §2.6). Dengan begitu
+hasil contoh sama setiap kali dijalankan.
 
 **Terpisah dari fakta nyata.** Contoh dijalankan di ruang tersendiri. Fakta
 contoh tidak pernah tercampur dengan fakta nyata sebuah organisasi, dan fakta
@@ -97,6 +102,12 @@ Hasil dibandingkan **persis**:
 Contoh tolak lulus hanya bila aksinya ditolak **oleh syarat yang disebut**.
 Aksi yang ditolak oleh hal lain, misalnya sifat wajib yang terlupa di
 contohnya, membuat contoh itu gagal.
+
+Satu aksi bisa ditolak beberapa kali oleh syarat yang sama, untuk hal atau
+waktu berlaku yang berbeda. Contoh tolak lulus bila **setiap** penolakan
+berasal dari syarat atau aturan bentuk yang disebut, dan, bila hal atau
+waktu berlaku disebut, minimal satu penolakan ada di hal dan waktu itu.
+Penolakan lain tidak perlu ditulis.
 
 ### 2.5 Kapan contoh wajib ada
 
@@ -226,6 +237,9 @@ adalah dasar teknisnya, apa pun keputusan itu.
 - **BUKTI-4.** Contoh terima dan contoh tolak WAJIB menyebut aksi yang dicoba.
   Contoh tolak WAJIB menyebut syarat atau aturan bentuk yang menolaknya.
 - **BUKTI-5.** Hasil yang diharapkan WAJIB dibandingkan persis menurut §2.4.
+- **BUKTI-32.** Contoh tolak WAJIB lulus hanya bila setiap penolakan berasal
+  dari syarat atau aturan bentuk yang disebut, dan, bila hal atau waktu
+  berlaku disebut, minimal satu penolakan ada di hal dan waktu itu.
 - **BUKTI-6.** Contoh WAJIB dijalankan dengan susunan modul versinya sendiri.
 
 **Hal dan data di dalam contoh**
@@ -233,6 +247,9 @@ adalah dasar teknisnya, apa pun keputusan itu.
 - **BUKTI-7.** Hal di dalam contoh WAJIB memakai nama setempat. Saat contoh
   dijalankan, setiap nama setempat WAJIB diberi identitas yang tidak pernah
   dipakai di luar contoh.
+- **BUKTI-31.** Identitas yang diberikan kepada nama setempat WAJIB berurutan
+  menurut nama setempatnya, dibandingkan huruf demi huruf menurut nomor
+  Unicode-nya.
 - **BUKTI-8.** Fakta contoh TIDAK BOLEH tercampur dengan fakta nyata, dan
   fakta nyata TIDAK BOLEH terbaca oleh contoh.
 - **BUKTI-9.** Contoh TIDAK BOLEH memuat data pribadi yang nyata.
@@ -327,6 +344,11 @@ Faktanya sama: tenda unik sudah disewa `r1` untuk 10 sampai 13 Oktober.
 | `bentrok_satu_hari` (tolak) | Catat sewa `r2`, tenda, 12 sampai 14 Oktober | Ditolak oleh `rudi/penyewaan/tidak_bentrok`, hal `r2` |
 | `bersambung_tanpa_bentrok` (terima) | Catat sewa `r2`, tenda, 13 sampai 15 Oktober | Diterima, karena sewa pertama berakhir sebelum 13 Oktober |
 
+Di `bentrok_satu_hari`, syarat itu gagal dua kali: untuk `r2`, dan juga untuk
+`r1`, karena kini ada sewa lain yang beririsan dengannya. Contoh itu tetap
+lulus, karena kedua penolakan oleh syarat yang disebut, dan salah satunya di
+hal `r2` (BUKTI-32).
+
 **Organisasi: contoh tolak dengan penyetuju.** Syarat `disetujui_bila_besar`
 ([`06-aturan-hitung.md`](06-aturan-hitung.md) §2.12). Fakta: `sari` punya
 kontrak dengan jabatan manajer. Aksi: catat pembelian 12.000.000 IDR, pelaku
@@ -402,6 +424,9 @@ ulang dalam bentuk ini.
    Zona waktu baku sebuah contoh dan fakta awal yang tidak diperiksa
    ditambahkan saat tata tulis ditulis
    ([`keputusan/0043`](../keputusan/0043-pelengkap-dari-tata-tulis.md)).
+   Urutan identitas di contoh dan contoh tolak dengan beberapa penolakan
+   ditambahkan dari penghitung acuan
+   ([`keputusan/0044`](../keputusan/0044-pelengkap-dari-penghitung-acuan.md)).
 5. **Siapa yang menandai perilaku berubah di kamus.** Untuk kamus, apakah
    penandaan contoh diganti perlu persetujuan lebih dari satu pihak? Dibahas
    bersama tata kelola ([`kajian/01-ekosistem.md`](../kajian/01-ekosistem.md),

@@ -104,9 +104,16 @@ Nilai sifat *P* dari subjek *S* pada (*T*, *D*) dibaca begini:
 2. Buang setiap fakta yang dikoreksi atau ditarik oleh fakta lain di langkah 1.
 3. Dari yang tersisa, sebuah fakta berlaku pada *T* bila waktu berlakunya paling
    lambat *T*, dan belum diganti atau diakhiri oleh fakta lain yang waktu
-   berlakunya paling lambat *T*.
+   berlakunya paling lambat *T*. Koreksi mengambil tempat sasarannya:
+   penggantian atau pengakhiran atas sasaran itu juga mengganti atau
+   mengakhiri koreksinya.
 4. Fakta yang dihitamkan tetap dihitung berlaku, tetapi nilainya dibaca sebagai
    "dihitamkan".
+
+Contoh langkah 3: tarif 100 sejak 1 Oktober, diganti 150 sejak 1 November,
+lalu tarif 1 Oktober dikoreksi menjadi 120. Tarif Oktober 120, dan tarif
+November 150, bukan dua tarif sekaligus
+([`keputusan/0044`](../keputusan/0044-pelengkap-dari-penghitung-acuan.md)).
 
 Karena aturannya tetap, dua pembaca yang mengajukan pertanyaan yang sama selalu
 mendapat jawaban yang sama, dan apa yang diketahui pada hari mana pun selalu

@@ -35,6 +35,7 @@ MACAM_ALASAN = frozenset({
     "nilai kosong", "bagi nol", "bukan satu", "kumpulan kosong",
     "satuan tidak cocok", "perlu dibulatkan", "bobot tidak sah",
     "melanggar arah", "putaran", "dihitamkan", "dinyatakan aturan",
+    "waktu terbalik", "urutan tidak tentu",
 })
 
 
@@ -151,6 +152,18 @@ class Satuan:
 
 MURNI = Satuan()
 
+BESARAN = frozenset({"uang", "lama_waktu", "massa", "panjang"})
+
+
+def besaran(s: Satuan) -> dict[str, int]:
+    """Besaran sebuah satuan: {uang: 1, lama_waktu: −1} untuk IDR/hari."""
+    peta: dict[str, int] = {}
+    for kode, p in s.unsur:
+        kelompok = kelompok_kode(kode)[0]
+        nama = "uang" if kelompok.startswith("uang:") else _BESARAN[kelompok]
+        peta[nama] = peta.get(nama, 0) + p
+    return {k: p for k, p in peta.items() if p}
+
 
 def satuan(teks: str) -> Satuan:
     """Membaca satuan menurut lampiran A §2.4: `IDR/hari`, `cm³/kg`.
@@ -255,6 +268,8 @@ _BULAN = {
     "agustus": 8, "agu": 8, "september": 9, "sep": 9, "oktober": 10,
     "okt": 10, "november": 11, "nov": 11, "desember": 12, "des": 12,
 }
+
+NAMA_BULAN = frozenset(_BULAN)
 
 # Lampiran A §2.4 [sementara]
 _ZONA_BERNAMA = {"WIB": 7 * 60, "WITA": 8 * 60, "WIT": 9 * 60, "UTC": 0}

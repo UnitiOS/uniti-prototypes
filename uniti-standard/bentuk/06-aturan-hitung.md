@@ -124,15 +124,15 @@ dari balok, bukan dari pola bisnis, dan dibagi tiga **tingkat**.
 | | `banyaknya(k)` | Banyaknya anggota. Kumpulan kosong: 0 |
 | | `terkecil(k, x: u)`, `terbesar(k, x: u)` | Nilai terkecil atau terbesar. Juga boleh untuk dua nilai: `terkecil(a, b)` |
 | | `rata(k, x: u)` | Jumlah dibagi banyaknya |
-| | `median(k, x: u)` | Nilai tengah. Bila banyaknya genap, rata-rata dua nilai tengah |
-| | `persentil(k, x: u, p)` | Nilai pada persentil `p`, dengan `p` lebih dari 0 dan paling besar 1. Caranya peringkat terdekat: anggota ke-⌈p × banyaknya⌉ setelah diurutkan |
-| | `semua_benar(k, x: kondisi)` | Ya bila kondisinya ya untuk setiap anggota. Kumpulan kosong: ya |
-| | `ada_yang(k, x: kondisi)` | Ya bila kondisinya ya untuk minimal satu anggota. Kumpulan kosong: tidak |
+| | `median(k, x: u)` | Nilai tengah, hanya untuk angka. Bila banyaknya genap, rata-rata dua nilai tengah |
+| | `persentil(k, x: u, p)` | Nilai pada persentil `p`. `p` wajib angka tetap, lebih dari 0 dan paling besar 1. Caranya peringkat terdekat: anggota ke-⌈p × banyaknya⌉ setelah diurutkan |
+| | `semua_benar(k, x: kondisi)` | Ya bila kondisinya ya untuk setiap anggota. Kumpulan kosong: ya. Semua anggota selalu dihitung, berbeda dengan `dan` |
+| | `ada_yang(k, x: kondisi)` | Ya bila kondisinya ya untuk minimal satu anggota. Kumpulan kosong: tidak. Semua anggota selalu dihitung, berbeda dengan `atau` |
 | **Hitung** | `+`, `−`, `×`, `÷` | Dengan angka pasti (§2.8) |
-| | `pangkat(a, n)` | `a` pangkat `n`. Bila `n` bukan bilangan bulat, ketelitiannya wajib ditulis: `pangkat(a, n, ke: …)` |
-| | `bulatkan(n, ke: …, cara: …)` | Membulatkan ke kelipatan `ke`. Cara: `biasa` (setengah menjauhi nol), `ke_atas`, `ke_bawah` |
+| | `pangkat(a, n)` | `a` pangkat `n`. Bila `n` bukan bilangan bulat, ketelitiannya wajib ditulis, dan hasilnya dibulatkan biasa ke kelipatan itu: `pangkat(2, 0,5, ke: 0,0001)` = 1,4142 |
+| | `bulatkan(n, ke: …, cara: …)` | Membulatkan ke kelipatan `ke`. Cara: `biasa` (setengah menjauhi nol), `ke_atas` (ke bilangan yang lebih besar), `ke_bawah` (ke bilangan yang lebih kecil). Untuk angka negatif juga begitu: −4,8 ke kelipatan 0,5 menjadi −4,5 dengan `ke_atas` |
 | | `bagi_habis(total, k, bobot: x: u, ke: …, sisa: …)` | Membagi `total` ke anggota `k` menurut bobotnya, dibulatkan ke kelipatan `ke`, dan jumlah bagiannya **tepat sama** dengan total (§2.8). Hasilnya kumpulan berurutan berisi rekaman `{anggota, bagian}`, satu untuk setiap anggota `k` |
-| **Waktu** | `rentang(a, b)` | Rentang dari `a` sampai **sebelum** `b` (§2.7) |
+| **Waktu** | `rentang(a, b)` | Rentang dari `a` sampai **sebelum** `b` (§2.7). Bila `b` sebelum `a`, tidak dapat dihitung karena waktu terbalik |
 | | `selisih(a, b, satuan)` | Lama dari `a` ke `b`, sebagai angka bersatuan lama waktu |
 | | `a + lama`, `a − lama` | Tanggal atau saat yang digeser |
 | | `lama(r, satuan)` | Panjang sebuah rentang, sebagai angka bersatuan lama waktu |
@@ -142,12 +142,12 @@ dari balok, bukan dari pola bisnis, dan dibagi tiga **tingkat**.
 | | `pada(t, u)` | Ungkapan `u` dibaca pada waktu berlaku `t`, bukan pada *T* |
 | | `riwayat(x.s, dalam: r)` | Nilai-nilai sifat yang dicatat `x.s` selama rentang `r`, masing-masing dengan rentang berlakunya, dipotong ke `r` |
 | **Pilih** | `jika … maka … selain itu …` | Hanya cabang yang terpilih yang dihitung |
-| | `=`, `≠`, `<`, `≤`, `>`, `≥` | Perbandingan. Dua rekaman sama bila nama bagian-bagiannya sama dan setiap bagiannya sama. Dua kumpulan berurutan sama bila anggotanya sama, dengan urutan yang sama |
+| | `=`, `≠`, `<`, `≤`, `>`, `≥` | Perbandingan. Dua rekaman sama bila nama bagian-bagiannya sama dan setiap bagiannya sama. Dua kumpulan berurutan sama bila anggotanya sama, dengan urutan yang sama. Bila salah satu kumpulan tidak berurutan, urutan tidak dilihat: keduanya sama bila setiap anggota muncul sama banyak di keduanya |
 | | `dan`, `atau`, `bukan` | Dibaca dari kiri. Bila sisi kiri sudah menentukan hasilnya, sisi kanan tidak dihitung |
 | | `ada(u)` | Ya bila `u` tidak kosong |
-| | `misalkan nama = u` | Memberi nama pada hasil antara, untuk dipakai di ungkapan berikutnya |
+| | `misalkan nama = u` | Memberi nama pada hasil antara, untuk dipakai di ungkapan berikutnya. `u` hanya dihitung bila namanya dipakai |
 | | `tidak_dapat_dihitung(keterangan)` | Menyatakan bahwa hasilnya tidak dapat dihitung (§2.9) |
-| **Satuan** | `ubah(n, ke: satuan, kurs: …)` | Mengubah satuan. Untuk uang, kursnya diambil dari fakta. Dari satuan ke satuan yang sama, tanpa kurs |
+| **Satuan** | `ubah(n, ke: satuan, kurs: …)` | Mengubah satuan. Untuk uang, kursnya diambil dari fakta. `kurs` hanya dihitung bila mata uangnya berbeda, sehingga dari IDR ke IDR kurs tidak pernah dibaca |
 | **Nilai antara** | `{a: …, b: …}`, `r.a`, `r dengan a = …` | Membuat rekaman, membaca bagiannya, membuat salinan dengan satu bagian diganti |
 | | `[…]`, `tambah_akhir(k, x)` | Membuat kumpulan berurutan, menambah satu anggota di akhir |
 | | `r.mulai`, `r.selesai` | Awal sebuah rentang, dan waktu pertama sesudah rentang itu |
@@ -212,6 +212,12 @@ implementasi mana pun, termasuk untuk dua kejadian pada tanggal yang sama. Hal
 yang sama juga berlaku untuk `bagi_habis` dengan sisa terbesar, bila dua
 anggota punya pecahan yang sama.
 
+**Urutan tidak tentu.** Pemecah seri hanya ada untuk hal. Anggota yang bukan
+hal, misalnya kelompok dari `kelompokkan` atau hasil `sumbangan`, di kumpulan
+yang tidak berurutan, tidak punya urutan pasti. Bila urutannya diperlukan,
+yaitu `lipat` dengan anggota yang sama menurut `urut`, atau `bagi_habis` atas
+kumpulan itu, hasilnya tidak dapat dihitung karena urutan tidak tentu.
+
 ### 2.7 Waktu dalam hitungan
 
 **Dua waktu.** Hasil sebuah sifat hitungan selalu ditanyakan pada (*T*, *D*):
@@ -233,6 +239,11 @@ sejak kejadiannya: pengeluaran 9 Oktober belum ikut terhitung dalam saldo per
 6 Oktober, tanpa saringan tanggal. Pedoman rinci untuk setiap konsep ada di
 kamus.
 
+Begitu juga sifat hitungan: bila ditanyakan untuk hal yang pada *T* belum
+atau tidak lagi tergolong ke konsepnya, hasilnya **kosong**, seperti sifat
+tanpa fakta. Total sebuah sewa pada hari sebelum sewa itu dicatat berlaku,
+misalnya, kosong.
+
 **Rentang setengah terbuka.** `rentang(a, b)` berisi `a` sampai **sebelum**
 `b`. Sewa 10–13 Oktober dan sewa 13–15 Oktober tidak beririsan, dan tidak ada
 hari yang terhitung dua kali.
@@ -245,6 +256,11 @@ hari yang terhitung dua kali.
 - `tanggal + 1 bulan` jatuh pada tanggal yang sama di bulan berikutnya. Bila
   tanggal itu tidak ada, jatuh pada hari terakhir bulan itu: 31 Januari + 1
   bulan = 28 atau 29 Februari.
+- Bulan dan tahun **hanya untuk tanggal**. Saat tidak digeser dengan bulan
+  atau tahun, dan selisih dua saat tidak dihitung dalam bulan atau tahun.
+- Tanggal hanya digeser dengan hari utuh, minggu, bulan, atau tahun.
+  `tanggal + 12 jam` tidak punya arti.
+- Selain itu hasilnya tidak dapat dihitung karena satuan tidak cocok.
 - Tanggal yang dibandingkan atau digabung dengan saat dibaca sebagai awal hari
   itu menurut zona waktu baku organisasi ([`03-nilai.md`](03-nilai.md),
   NILAI-10).
@@ -293,6 +309,11 @@ Sewa gedung 10.000.000 dibagi menurut luas 120, 80, dan 100 m² menjadi
 boleh negatif, dan jumlah bobot tidak boleh nol. Untuk total negatif, bagian
 dihitung dari nilai mutlaknya lalu diberi tanda negatif.
 
+Total wajib kelipatan `ke`. 10,5 IDR tidak bisa dibagi habis dengan `ke: 1
+IDR`, sehingga hasilnya tidak dapat dihitung karena perlu dibulatkan. Total
+seperti itu dibulatkan dulu dengan `bulatkan`, karena letak pembulatan adalah
+isi.
+
 **Satuan ikut dihitung.**
 
 | Operasi | Syarat dan hasil satuan |
@@ -307,6 +328,11 @@ dengan satuannya: `lama(masa, hari) ÷ 1 hari` = 3.
 
 Nol tanpa satuan, baik dari kumpulan kosong maupun yang ditulis langsung
 seperti `selain itu 0`, mengikuti satuan angka lain yang dipakai bersamanya.
+Bila nol tanpa satuan menjadi hasil akhir sifat hitungan yang berbesaran,
+satuannya tidak bisa ditentukan, sehingga hasilnya tidak dapat dihitung
+karena satuan tidak cocok. Contohnya `jumlah` atas kumpulan kosong untuk total
+dalam uang. Penulis aturan menulis `0 IDR` bila kumpulannya bisa kosong, dan
+mesin melaporkan aturan seperti itu sebelum dibekukan.
 
 ### 2.9 Kosong dan tidak dapat dihitung
 
@@ -330,21 +356,30 @@ manusia, dan letaknya: aturan, hal, dan *T*.
 | Macam alasan | Contoh |
 |---|---|
 | **nilai kosong** | Harga barang dipakai, tetapi barangnya belum punya harga |
-| **bagi nol** | Rata-rata nilai dari nol siswa |
+| **bagi nol** | Harga per unit, untuk jumlah unit nol |
 | **bukan satu** | `satu` menemukan dua kurs, atau tidak menemukan kurs sama sekali |
 | **kumpulan kosong** | `terkecil`, `terbesar`, `rata`, `median`, atau `persentil` atas kumpulan kosong |
-| **satuan tidak cocok** | 10 USD + 5.000 IDR |
-| **perlu dibulatkan** | Hasil akhir berupa pecahan tak berujung |
+| **satuan tidak cocok** | 10 USD + 5.000 IDR; saat digeser 1 bulan |
+| **perlu dibulatkan** | Hasil akhir berupa pecahan tak berujung; `bagi_habis` dengan total yang bukan kelipatan `ke` |
 | **bobot tidak sah** | `bagi_habis` dengan bobot negatif |
 | **melanggar arah** | Hasil negatif untuk sifat yang arahnya tanpa arah ([`03-nilai.md`](03-nilai.md), NILAI-18) |
 | **putaran** | Rekursi kembali ke hal yang sama |
+| **waktu terbalik** | `rentang(a, b)` dengan `b` sebelum `a` |
+| **urutan tidak tentu** | `lipat` atas kelompok-kelompok yang sama menurut `urut` (§2.6) |
 | **dihitamkan** **[sementara]** | Nilai yang dipakai sudah dihitamkan ([`01-fakta.md`](01-fakta.md) §2.6) |
 | **dinyatakan aturan** | Aturan sendiri memakai `tidak_dapat_dihitung`, misalnya "stok tidak cukup" |
 
 **Menular.** Bila sebagian ungkapan tidak dapat dihitung, seluruh hasilnya
-tidak dapat dihitung, dengan alasan bagian itu. Cabang `jika` yang tidak
-terpilih, dan sisi kanan `dan` atau `atau` yang tidak dihitung, tidak ikut
-menularkan.
+tidak dapat dihitung, dengan alasan bagian itu. Yang tidak dihitung tidak ikut
+menularkan: cabang `jika` yang tidak terpilih, sisi kanan `dan` atau `atau`
+yang tidak perlu, `misalkan` yang namanya tidak dipakai, dan `kurs` di `ubah`
+untuk mata uang yang sama.
+
+**Alasan bagian pertama.** Bila beberapa bagian tidak dapat dihitung dengan
+alasan berbeda, yang dilaporkan adalah alasan bagian pertama menurut urutan
+hitung: urutan tulisan dari kiri, dan anggota kumpulan menurut urutannya,
+atau menurut pemecah seri bila kumpulan itu tidak berurutan (§2.6). Dengan
+begitu dua implementasi melaporkan alasan yang sama.
 
 Contoh: pendapatan September dalam rupiah tidak dapat dihitung, macam alasan
 "bukan satu", keterangan "kurs USD ke IDR pada 30 September belum ada".
@@ -604,7 +639,8 @@ dijalankan ulang oleh siapa pun.
   modul yang dipakainya dengan versi persis.
 - **HITUNG-18.** `lipat` atas kumpulan yang tidak berurutan WAJIB menyebut
   `urut`. Anggota yang sama menurut `urut` WAJIB diurutkan dengan pemecah seri
-  di §2.6.
+  di §2.6. Bila anggota itu bukan hal, hasilnya WAJIB tidak dapat dihitung
+  karena urutan tidak tentu.
 - **HITUNG-19.** Implementasi BOLEH menghitung dengan cara apa pun, selama
   hasilnya sama persis dengan hasil menurut dokumen ini.
 
@@ -614,14 +650,25 @@ dijalankan ulang oleh siapa pun.
 - **HITUNG-21.** Nilai sifat hitungan berupa angka WAJIB bisa ditulis sebagai
   desimal yang berujung. Bila tidak, hasilnya WAJIB tidak dapat dihitung
   karena perlu dibulatkan.
-- **HITUNG-22.** `bulatkan` WAJIB menyebut kelipatan dan caranya. `pangkat`
-  dengan pangkat yang bukan bilangan bulat WAJIB menyebut ketelitiannya.
+- **HITUNG-22.** `bulatkan` WAJIB menyebut kelipatan dan caranya. `ke_atas`
+  WAJIB membulatkan ke bilangan yang lebih besar dan `ke_bawah` ke yang lebih
+  kecil, juga untuk angka negatif. `pangkat` dengan pangkat yang bukan
+  bilangan bulat WAJIB menyebut ketelitiannya, dan hasilnya WAJIB dibulatkan
+  biasa ke kelipatan itu.
 - **HITUNG-23.** Jumlah bagian dari `bagi_habis` WAJIB sama persis dengan
-  totalnya, dan cara pemberian sisanya WAJIB dinyatakan.
+  totalnya, dan cara pemberian sisanya WAJIB dinyatakan. Bila total bukan
+  kelipatan `ke`, hasilnya WAJIB tidak dapat dihitung karena perlu
+  dibulatkan.
 - **HITUNG-24.** Penjumlahan, pengurangan, dan perbandingan WAJIB hanya untuk
   angka yang satuannya sama. Satuan hasil sifat hitungan WAJIB sesuai besaran
   di kartu sifatnya.
 - **HITUNG-25.** Kurs uang WAJIB diambil dari fakta.
+- **HITUNG-50.** `p` di `persentil` WAJIB angka tetap, lebih dari 0 dan paling
+  besar 1.
+- **HITUNG-55.** Bila hasil sifat hitungan yang berbesaran adalah nol tanpa
+  satuan, hasilnya WAJIB tidak dapat dihitung karena satuan tidak cocok. Mesin
+  SEBAIKNYA melaporkan aturan yang bisa menghasilkan nol tanpa satuan sebelum
+  aturan dibekukan.
 
 **Waktu**
 
@@ -629,6 +676,12 @@ dijalankan ulang oleh siapa pun.
   sebelum akhirnya.
 - **HITUNG-27.** Fakta tentang sebuah kejadian SEBAIKNYA berlaku sejak
   kejadiannya.
+- **HITUNG-53.** Bulan dan tahun WAJIB hanya dipakai untuk menggeser tanggal
+  dan untuk selisih dua tanggal. Tanggal WAJIB hanya digeser dengan hari utuh,
+  minggu, bulan, atau tahun. Selain itu, hasilnya WAJIB tidak dapat dihitung
+  karena satuan tidak cocok.
+- **HITUNG-54.** Sifat hitungan yang ditanyakan untuk hal yang pada *T* tidak
+  tergolong ke konsepnya WAJIB menghasilkan kosong.
 
 **Kosong dan tidak dapat dihitung**
 
@@ -638,6 +691,11 @@ dijalankan ulang oleh siapa pun.
   0 atau kosong.
 - **HITUNG-30.** Bila sebagian ungkapan yang dihitung tidak dapat dihitung,
   seluruh ungkapan WAJIB tidak dapat dihitung, dengan alasan bagian itu.
+- **HITUNG-51.** `misalkan` WAJIB hanya dihitung bila namanya dipakai, dan
+  `kurs` di `ubah` WAJIB hanya dihitung bila mata uangnya berbeda. Bagian yang
+  tidak dihitung TIDAK BOLEH membuat hasil tidak dapat dihitung.
+- **HITUNG-52.** Bila beberapa bagian tidak dapat dihitung, alasan yang
+  dilaporkan WAJIB alasan bagian pertama menurut urutan hitung di §2.9.
 
 **Arah**
 
@@ -806,6 +864,9 @@ peringkat yang sama dengan sendirinya, tanpa operasi "urutkan".
   implementasi memberi angka yang sama sampai rupiah terakhir.
   ([`keputusan/0041`](../keputusan/0041-angka-dalam-hitungan.md))
 - **Arah diperiksa mesin.** ([`keputusan/0027`](../keputusan/0027-arah-angka.md))
+- **Celah yang ditemukan mesin ditutup dengan arti yang paling mudah ditebak
+  orang**, lalu dibuktikan dengan penghitung acuan sebelum ditetapkan.
+  ([`keputusan/0044`](../keputusan/0044-pelengkap-dari-penghitung-acuan.md))
 
 ## 7. Standar luar
 
@@ -830,7 +891,11 @@ peringkat yang sama dengan sendirinya, tanpa operasi "urutkan".
    [`lampiran/A-tata-tulis.md`](../lampiran/A-tata-tulis.md), yang masih
    draf. Dokumen ini menjadi usulan bersama lampiran itu. Celah arti yang
    ditemukan saat menulis tata tulis sudah ditetapkan di sini
-   ([`keputusan/0043`](../keputusan/0043-pelengkap-dari-tata-tulis.md)).
+   ([`keputusan/0043`](../keputusan/0043-pelengkap-dari-tata-tulis.md)),
+   begitu juga celah yang ditemukan penghitung acuan
+   ([`keputusan/0044`](../keputusan/0044-pelengkap-dari-penghitung-acuan.md)).
+   Celah yang tersisa dicatat di
+   [`uji/acuan/README.md`](../uji/acuan/README.md).
 2. **Riwayat sifat hitungan.** Apakah `riwayat` perlu bisa dipakai untuk sifat
    hitungan? Untuk aturan yang memakai `T`, nilainya bisa berubah setiap saat,
    sehingga riwayatnya tidak selalu bisa ditulis sebagai daftar.

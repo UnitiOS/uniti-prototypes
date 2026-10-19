@@ -152,9 +152,42 @@ def pangkat(a: object, n: object, ke: object = None) -> Angka:
         return Angka(a.nilai ** e, a.satuan.pangkat(e))
     if ke is None:  # HITUNG-22
         raise KesalahanTulisan("pangkat yang bukan bilangan bulat wajib menyebut ke:")
-    raise BelumDiatur(
-        "pangkat yang bukan bilangan bulat: cara membulatkan ke ketelitian "
-        "`ke` belum ditetapkan")
+    ke = _angka(ke, "pangkat")
+    if not a.satuan.murni:
+        raise BelumDiatur(f"pangkat yang bukan bilangan bulat untuk angka bersatuan {a}")
+    if a.nilai < 0:
+        raise BelumDiatur(f"pangkat yang bukan bilangan bulat untuk angka negatif {a}")
+    if not ke.satuan.murni:
+        raise TidakDapatDihitung("satuan tidak cocok", f"pangkat({a}, {n}, ke: {ke})")
+    if ke.nilai <= 0:
+        raise KesalahanTulisan(f"kelipatan pembulatan harus lebih dari nol: {ke}")
+    if a.nilai == 0:
+        if n.nilai < 0:
+            raise TidakDapatDihitung("bagi nol", f"pangkat({a}, {n})")
+        return Angka(0)
+    return Angka(_akar_dibulatkan(a.nilai, n.nilai, ke.nilai) * ke.nilai)
+
+
+def _akar_dibulatkan(a: Fraction, n: Fraction, ke: Fraction) -> int:
+    """a^n ÷ ke, dibulatkan biasa ke bilangan bulat, dihitung persis
+    (HITUNG-22). Untuk a > 0 dan n = p/q, hasilnya bilangan bulat
+    m terbesar dengan m = 0 atau ((m − ½) × ke)^q ≤ a^p."""
+    p, q = n.numerator, n.denominator
+    batas = a ** p
+
+    def cukup(m: int) -> bool:
+        return m == 0 or ((m - Fraction(1, 2)) * ke) ** q <= batas
+
+    rendah, tinggi = 0, 1
+    while cukup(tinggi):
+        rendah, tinggi = tinggi, tinggi * 2
+    while tinggi - rendah > 1:
+        tengah = (rendah + tinggi) // 2
+        if cukup(tengah):
+            rendah = tengah
+        else:
+            tinggi = tengah
+    return rendah
 
 
 CARA_BULATKAN = ("biasa", "ke_atas", "ke_bawah")
@@ -163,9 +196,8 @@ CARA_BULATKAN = ("biasa", "ke_atas", "ke_bawah")
 def bulatkan(n: object, ke: object, cara: str) -> Angka:
     """Membulatkan ke kelipatan `ke` (06 §2.5, HITUNG-22).
 
-    `biasa`: setengah menjauhi nol. `ke_atas` dan `ke_bawah` dibaca sebagai
-    ke bilangan yang lebih besar dan yang lebih kecil; untuk angka negatif
-    artinya belum ditetapkan, lihat temuan di README.
+    `biasa`: setengah menjauhi nol. `ke_atas` ke bilangan yang lebih besar
+    dan `ke_bawah` ke yang lebih kecil, juga untuk angka negatif (HITUNG-22).
     """
     if cara not in CARA_BULATKAN:
         raise KesalahanTulisan(f"cara bulatkan tidak dikenal: {cara}")
@@ -173,8 +205,6 @@ def bulatkan(n: object, ke: object, cara: str) -> Angka:
     if ke.nilai <= 0:
         raise KesalahanTulisan(f"kelipatan pembulatan harus lebih dari nol: {ke}")
     k = n.nilai / ke.nilai
-    if cara != "biasa" and k < 0:
-        raise BelumDiatur(f"{cara} untuk angka negatif belum ditetapkan")
     if cara == "biasa":
         bulat = math.floor(abs(k) + Fraction(1, 2)) * (1 if k >= 0 else -1)
     elif cara == "ke_atas":
@@ -212,8 +242,8 @@ def bagi_habis(total: object, bobot: Sequence[object], ke: object,
 
     tanda = -1 if total.nilai < 0 else 1
     satuan_ke = abs(total.nilai) / ke.nilai
-    if satuan_ke.denominator != 1:
-        raise BelumDiatur(f"total {total} bukan kelipatan {ke}")
+    if satuan_ke.denominator != 1:  # HITUNG-23
+        raise TidakDapatDihitung("perlu dibulatkan", f"total {total} bukan kelipatan {ke}")
     tepat = [satuan_ke * w.nilai / jumlah_bobot for w in bobot]
     dasar = [math.floor(x) for x in tepat]
     lebih = int(satuan_ke) - sum(dasar)
@@ -231,8 +261,11 @@ def bagi_habis(total: object, bobot: Sequence[object], ke: object,
 # --- Pilih ------------------------------------------------------------------
 
 def sama(a: object, b: object, zona_baku: Zona) -> bool:
-    """`=` untuk semua jenis nilai, termasuk rekaman dan kumpulan berurutan
-    (06 §2.5)."""
+    """`=` untuk semua jenis nilai, termasuk rekaman dan kumpulan (06 §2.5).
+
+    Bila salah satu kumpulan tidak berurutan, keduanya sama bila anggotanya
+    sama, tanpa melihat urutan, dengan banyak kemunculan yang sama (06 §2.5).
+    """
     a = isi(a, "perbandingan")
     b = isi(b, "perbandingan")
     if isinstance(a, Angka) and isinstance(b, Angka):
@@ -246,10 +279,17 @@ def sama(a: object, b: object, zona_baku: Zona) -> bool:
                 and all(sama(a.baca(n), b.baca(n), zona_baku)
                         for n in sorted(a.nama_bagian())))
     if isinstance(a, Kumpulan) and isinstance(b, Kumpulan):
-        if not (a.berurutan and b.berurutan):
-            raise BelumDiatur("sama dengan untuk kumpulan yang tidak berurutan")
-        return len(a) == len(b) and all(
-            sama(x, y, zona_baku) for x, y in zip(a.anggota, b.anggota))
+        if len(a) != len(b):
+            return False
+        if a.berurutan and b.berurutan:
+            return all(sama(x, y, zona_baku) for x, y in zip(a.anggota, b.anggota))
+        sisa = list(b.anggota)
+        for x in a.anggota:
+            i = next((i for i, y in enumerate(sisa) if sama(x, y, zona_baku)), None)
+            if i is None:
+                return False
+            del sisa[i]
+        return True
     if isinstance(a, Rentang) and isinstance(b, Rentang):
         return (sama(a.mulai, b.mulai, zona_baku)
                 and sama(a.selesai, b.selesai, zona_baku))
@@ -346,25 +386,29 @@ def _diurutkan(nilai: Sequence[object], zona_baku: Zona) -> list[object]:
 
 
 def median(nilai: Sequence[object], zona_baku: Zona) -> object:
-    """Bila banyaknya genap, rata-rata dua nilai tengah (06 §2.5)."""
+    """Bila banyaknya genap, rata-rata dua nilai tengah (06 §2.5). Hanya
+    untuk angka (06 §2.5)."""
+    nilai = [_angka(x, "median") for x in nilai]
     _tidak_kosong(nilai, "median")
     urut = _diurutkan(nilai, zona_baku)
     n = len(urut)
     if n % 2:
         return urut[n // 2]
-    a, b = urut[n // 2 - 1], urut[n // 2]
-    if not (isinstance(a, Angka) and isinstance(b, Angka)):
-        raise BelumDiatur("median genap untuk nilai yang bukan angka")
-    return bagi(tambah(a, b, zona_baku), Angka(2))
+    return bagi(tambah(urut[n // 2 - 1], urut[n // 2], zona_baku), Angka(2))
 
 
 def persentil(nilai: Sequence[object], p: object, zona_baku: Zona) -> object:
-    """Peringkat terdekat: anggota ke-⌈p × banyaknya⌉ (06 §2.5)."""
+    """Peringkat terdekat: anggota ke-⌈p × banyaknya⌉ (06 §2.5).
+
+    `p` wajib angka tetap, sehingga sudah diperiksa pembaca sebelum aturan
+    dibekukan (HITUNG-50). Pemeriksaan di sini untuk pemanggilan
+    langsung.
+    """
     p = _angka(p, "persentil")
     if not p.satuan.murni:
         raise KesalahanTulisan(f"p bersatuan: {p}")
     if not 0 < p.nilai <= 1:
-        raise BelumDiatur(f"persentil dengan p = {p}, di luar 0 < p ≤ 1")
+        raise KesalahanTulisan(f"persentil dengan p = {p}, di luar 0 < p ≤ 1")
     _tidak_kosong(nilai, "persentil")
     urut = _diurutkan(nilai, zona_baku)
     return urut[math.ceil(p.nilai * len(urut)) - 1]
@@ -415,7 +459,8 @@ def urutkan(pasangan: Sequence[tuple[object, object]], berurutan: bool,
 
     `seri` memberi kunci pemecah seri sebuah hal, atau None untuk anggota
     yang bukan hal. Anggota bukan hal yang seri hanya bisa dipecah bila
-    kumpulannya berurutan, yaitu menurut urutan asalnya.
+    kumpulannya berurutan, yaitu menurut urutan asalnya; bila tidak, urutan
+    tidak tentu (06 §2.6, HITUNG-18).
     """
     berindeks = list(enumerate(pasangan))
 
@@ -428,8 +473,9 @@ def urutkan(pasangan: Sequence[tuple[object, object]], berurutan: bool,
             return (sp > sq) - (sp < sq)
         if berurutan:
             return p[0] - q[0]
-        raise BelumDiatur("pemecah seri untuk anggota yang bukan hal, di "
-                          "kumpulan yang tidak berurutan")
+        raise TidakDapatDihitung(
+            "urutan tidak tentu",
+            f"{p[1][0]} dan {q[1][0]} seri, bukan hal, di kumpulan yang tidak berurutan")
 
     return [p[1][0] for p in sorted(berindeks, key=functools.cmp_to_key(bandingkan))]
 
@@ -455,14 +501,18 @@ def _kode_waktu(s: Satuan, untuk: str) -> tuple[str, Fraction]:
 
 
 def geser(t: dt.date, lama: Angka, tanda: int) -> dt.date:
-    """Tanggal atau saat digeser sejauh `lama` (06 §2.5 dan §2.7)."""
+    """Tanggal atau saat digeser sejauh `lama` (06 §2.5 dan §2.7).
+
+    Bulan dan tahun hanya untuk tanggal, dan tanggal hanya digeser dengan
+    hari utuh, minggu, bulan, atau tahun (HITUNG-53).
+    """
     kelompok, faktor = _kode_waktu(lama.satuan, "menggeser waktu")
     besar = lama.nilai * faktor * tanda
     if kelompok == "kalender":
         if isinstance(t, dt.datetime):
-            raise BelumDiatur("saat digeser dengan bulan atau tahun")
+            raise TidakDapatDihitung("satuan tidak cocok", f"saat {t} digeser {lama}")
         if besar.denominator != 1:
-            raise BelumDiatur(f"tanggal digeser {lama}, bukan bulan utuh")
+            raise TidakDapatDihitung("satuan tidak cocok", f"tanggal digeser {lama}, bukan bulan utuh")
         return tambah_bulan(t, int(besar))
     if isinstance(t, dt.datetime):
         mikro = besar * 10 ** 6
@@ -471,7 +521,7 @@ def geser(t: dt.date, lama: Angka, tanda: int) -> dt.date:
         return t + dt.timedelta(microseconds=int(mikro))
     hari = besar / 86400
     if hari.denominator != 1:
-        raise BelumDiatur(f"tanggal digeser {lama}, bukan hari utuh")
+        raise TidakDapatDihitung("satuan tidak cocok", f"tanggal digeser {lama}, bukan hari utuh")
     return t + dt.timedelta(days=int(hari))
 
 
@@ -486,7 +536,8 @@ def _bulan_utuh(a: dt.date, b: dt.date) -> int:
 
 def selisih(a: object, b: object, s: Satuan, zona_baku: Zona) -> Angka:
     """Lama dari a ke b. Hari, jam, menit, dan detik dihitung persis; bulan
-    dan tahun dihitung dari bulan kalender yang utuh (06 §2.7)."""
+    dan tahun dihitung dari bulan kalender yang utuh (06 §2.7), hanya antara
+    dua tanggal (HITUNG-53)."""
     a, b = isi(a, "selisih"), isi(b, "selisih")
     if not (adalah_waktu(a) and adalah_waktu(b)):
         raise KesalahanTulisan(f"selisih antara {_jenis(a)} dan {_jenis(b)}")
@@ -494,7 +545,7 @@ def selisih(a: object, b: object, s: Satuan, zona_baku: Zona) -> Angka:
     a, b = _seragam(a, b, zona_baku)
     if kelompok == "kalender":
         if isinstance(a, dt.datetime):
-            raise BelumDiatur("selisih dua saat dalam bulan atau tahun")
+            raise TidakDapatDihitung("satuan tidak cocok", f"selisih dua saat dalam {s}")
         return Angka(int(Fraction(_bulan_utuh(a, b)) / faktor), s)
     jarak = b - a
     detik = (Fraction(jarak.days * 86400 + jarak.seconds)
@@ -507,8 +558,8 @@ def rentang(a: object, b: object, zona_baku: Zona) -> Rentang:
     if not (adalah_waktu(a) and adalah_waktu(b)):
         raise KesalahanTulisan(f"rentang dari {_jenis(a)} ke {_jenis(b)}")
     a, b = _seragam(a, b, zona_baku)
-    if b < a:
-        raise BelumDiatur(f"rentang terbalik: dari {a} sampai sebelum {b}")
+    if b < a:  # 06 §2.5
+        raise TidakDapatDihitung("waktu terbalik", f"rentang dari {a} sampai sebelum {b}")
     return Rentang(a, b)
 
 

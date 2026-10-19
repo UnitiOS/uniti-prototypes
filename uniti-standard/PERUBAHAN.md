@@ -4,6 +4,35 @@ Riwayat versi Standar Uniti. Versi terbaru di atas.
 
 ## v0.1 (sedang ditulis)
 
+**Pelengkap dari penghitung acuan (2026-10-19):** temuan A1 s.d. A20,
+kecuali A18.
+- Usulan untuk setiap temuan lebih dulu dijalankan di `uji/acuan/program/`.
+  128 uji dan 16 contoh tetap lulus, lalu usulan itu ditetapkan.
+- `keputusan/0044`.
+- `bentuk/06-aturan-hitung.md`: `bulatkan` untuk angka negatif, `pangkat`
+  yang bukan bilangan bulat, `persentil` dengan `p` tetap, `median` hanya
+  untuk angka, sama dengan untuk kumpulan tidak berurutan, `semua_benar` dan
+  `ada_yang` menghitung semua anggota, `misalkan` dan `kurs` hanya dihitung
+  bila dipakai, rentang terbalik, bulan dan tahun hanya untuk tanggal, urutan
+  tidak tentu, alasan bagian pertama, sifat hitungan untuk hal yang belum
+  tergolong, nol tanpa satuan, total `bagi_habis` yang bukan kelipatan.
+  Dua macam alasan baru: waktu terbalik dan urutan tidak tentu. HITUNG-18,
+  22, dan 23 dilengkapi; aturan HITUNG-50 s.d. 55.
+- `bentuk/01-fakta.md` §2.5: koreksi mengambil tempat sasarannya.
+- `bentuk/08-bukti.md`: urutan identitas di contoh, contoh tolak dengan
+  beberapa penolakan. Aturan BUKTI-31 dan 32.
+- `lampiran/A-tata-tulis.md` §2.7: `p` di `persentil`.
+- `uji/acuan/README.md`: temuan baru A21 s.d. A28 yang masih terbuka.
+
+**Penghitung acuan, langkah 3 (2026-10-19):** bukan bagian standar.
+- `uji/acuan/program/`: pembaca notasi acuan, penilai pada (*T*, *D*),
+  pemeriksaan aksi oleh aturan bentuk dan syarat, dan penjalan contoh.
+- `uji/acuan/kasus/00-contoh-bentuk.md`: 16 contoh dari `06` §4, `08` §4, dan
+  lampiran A §4, semuanya lulus. Contoh yang di dokumen hanya diceritakan
+  ditulis utuh.
+- 122 uji, termasuk uji bahwa setiap contoh gagal bila hasilnya diubah. Enam
+  temuan baru, A15 s.d. A20.
+
 **Penghitung acuan, langkah 2 (2026-10-19):** bukan bagian standar.
 - `uji/acuan/`: nilai dan operasi dalam Python tanpa pustaka tambahan, dengan
   79 uji kecil per aturan HITUNG, termasuk lima titik batas dari laporan
