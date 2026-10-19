@@ -44,6 +44,11 @@ secara mendasar, yang dibuat adalah alamat baru
 dan daftar pilihan yang mengubah arti dirinci di
 [`04-konsep.md`](04-konsep.md) §2.9.
 
+Jenis perubahan menunjukkan **apa** yang berubah. **Akibatnya** pada angka
+ditunjukkan oleh contoh: contoh dari versi lama dijalankan lagi, dan yang
+tidak lulus dilaporkan sebagai **perilaku berubah**
+([`08-bukti.md`](08-bukti.md) §2.7).
+
 ### 2.3 Usang
 
 Konsep, sifat, pilihan, atau seluruh modul boleh ditandai **usang**, dengan

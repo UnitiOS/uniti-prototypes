@@ -176,8 +176,9 @@ arti dan karena itu wajib memakai alamat baru:
 | Mengganti banyaknya nilai (satu ↔ banyak), atau arah sebuah angka | Memperjelas arti tanpa mengubahnya |
 | Mengganti atau menambah induk sebuah konsep | Menambah yang termasuk, yang tidak termasuk, jembatan, catatan |
 | Mengganti tanda data pribadi dari ya ke tidak | Menambah sifat yang berlaku untuk konsep |
-| Menutup daftar pilihan yang terbuka | Menjadikan sifat wajib atau tidak wajib untuk sebuah konsep |
-| | Membuka daftar pilihan yang tertutup; mengganti tanda data pribadi dari tidak ke ya |
+| Menutup daftar pilihan atau hitungan yang terbuka | Menjadikan sifat wajib atau tidak wajib untuk sebuah konsep |
+| | Membuka daftar pilihan atau hitungan yang tertutup; mengganti tanda data pribadi dari tidak ke ya |
+| | Memperbaiki aturan sebuah sifat hitungan. Akibatnya pada angka dilaporkan sebagai perilaku berubah ([`08-bukti.md`](08-bukti.md) §2.7) |
 
 Menjadikan sebuah sifat wajib tidak mengubah arti fakta yang sudah ada, tetapi
 memperketat aksi berikutnya. Mesin yang menghitung jenis perubahan

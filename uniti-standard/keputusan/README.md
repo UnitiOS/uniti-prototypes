@@ -49,3 +49,17 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0025](0025-tiga-golongan-angka.md) | Tiga golongan angka: turunan, penetapan, perkiraan | 2026-10-19 | diterima |
 | [0026](0026-operasi-bertingkat.md) | Operasi hitung tertutup, bertingkat, dan selalu selesai | 2026-10-19 | diterima |
 | [0027](0027-arah-angka.md) | Setiap angka menyatakan arahnya | 2026-10-19 | diterima |
+| [0028](0028-sifat-hitungan.md) | Sifat hitungan dibaca seperti sifat | 2026-10-19 | diterima |
+| [0029](0029-waktu-dalam-hitungan.md) | Waktu dalam hitungan: dua waktu, tanpa "sekarang", rentang setengah terbuka | 2026-10-19 | diterima |
+| [0030](0030-tidak-dapat-dihitung.md) | Tidak dapat dihitung, bukan 0 | 2026-10-19 | diterima |
+| [0031](0031-hitungan-terbuka.md) | Hitungan terbuka dan sumbangan | 2026-10-19 | diterima |
+| [0032](0032-proyeksi.md) | Proyeksi: hasil hitungan yang disimpan | 2026-10-19 | diterima |
+| [0033](0033-hasil-yang-dilaporkan.md) | Hasil yang dilaporkan dicatat sebagai fakta tentang laporannya | 2026-10-19 | diterima |
+| [0034](0034-syarat.md) | Syarat: aturan ya/tidak yang diperiksa per aksi | 2026-10-19 | diterima |
+| [0035](0035-catatan-penolakan.md) | Catatan penolakan | 2026-10-19 | diterima |
+| [0036](0036-tiga-macam-contoh.md) | Tiga macam contoh | 2026-10-19 | diterima |
+| [0037](0037-contoh-wajib.md) | Contoh wajib, dan menjadi gerbang pembekuan | 2026-10-19 | diterima |
+| [0038](0038-contoh-sebagai-kontrak.md) | Contoh sebagai kontrak antarversi dan antarmodul | 2026-10-19 | diterima |
+| [0039](0039-data-dalam-contoh.md) | Data dalam contoh | 2026-10-19 | diterima |
+| [0040](0040-uji-kesesuaian.md) | Uji kesesuaian untuk implementasi | 2026-10-19 | diterima |
+| [0041](0041-angka-dalam-hitungan.md) | Angka dalam hitungan: pecahan pasti, pembulatan tertulis, satuan ikut dihitung | 2026-10-19 | diterima |

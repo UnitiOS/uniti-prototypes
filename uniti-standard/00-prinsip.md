@@ -153,4 +153,5 @@ Padanannya mengikuti kebiasaan dokumen standar internasional (RFC 2119).
   terhadap fakta yang disimpannya.
 
 Cara membuktikan kesesuaian, berupa sekumpulan uji yang bisa dijalankan siapa
-pun, akan ditetapkan setelah bagian A stabil.
+pun, ditetapkan di [`bentuk/08-bukti.md`](bentuk/08-bukti.md) §2.9. Isi ujinya
+disusun di `uji/` setelah bagian A stabil.

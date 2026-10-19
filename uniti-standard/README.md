@@ -49,9 +49,9 @@ bahasa dan kata-kata itu. Penjelasan lengkapnya ada di
 | `bentuk/03-nilai.md` | Jenis nilai, angka dan satuan, tanggal dan saat, daftar pilihan | draf |
 | `bentuk/04-konsep.md` | Kartu konsep dan kartu sifat, turunan, jenis dan peran | draf |
 | `bentuk/05-hubungan.md` | Cara isi saling menunjuk, termasuk jembatan | draf |
-| `bentuk/06-aturan-hitung.md` | Cara angka diturunkan dari fakta | belum ditulis; uji kertasnya di [`uji/01-hitung.md`](uji/01-hitung.md) |
+| `bentuk/06-aturan-hitung.md` | Sifat hitungan, daftar operasi, syarat, proyeksi | draf; uji kertasnya di [`uji/01-hitung.md`](uji/01-hitung.md) |
 | `bentuk/07-perubahan.md` | Cara berubah tanpa merusak yang lama | draf |
-| `bentuk/08-bukti.md` | Contoh sebagai kontrak | belum ditulis |
+| `bentuk/08-bukti.md` | Contoh sebagai kontrak, dan uji kesesuaian | draf |
 | `bentuk/09-kepemilikan.md` | Siapa boleh menulis apa, dan cara bentuk berubah | ditunda, menunggu [`kajian/01-ekosistem.md`](kajian/01-ekosistem.md) |
 | `isi/` | Kamus pertama, templat kartu konsep, daftar kode | belum ditulis |
 | `uji/` | Uji kertas dan uji lainnya; bukan bagian standar ([`uji/README.md`](uji/README.md)) | `01-hitung` draf |
@@ -129,6 +129,7 @@ Daftar yang bertanda [sementara] saat ini:
 |---|---|
 | `bentuk/01-fakta.md` §2.6, FAKTA-23 s.d. 25: penghitaman | Tinjauan hukum perlindungan data; kajian ekosistem, topik D2 |
 | `bentuk/04-konsep.md` §2.8, KONSEP-20: tanda data pribadi | Tinjauan hukum perlindungan data, bersama penghitaman |
+| `bentuk/06-aturan-hitung.md` §2.9 dan §2.15: nilai yang dihitamkan di dalam hitungan dan proyeksi | Mengikuti penghitaman |
 | `bentuk/02-alamat.md`: ‹akar› | Kajian ekosistem, topik C1 ([`kajian/01-ekosistem.md`](kajian/01-ekosistem.md)). Syarat sebelum v0.1 dibekukan |
 
 ### Mengubah standar

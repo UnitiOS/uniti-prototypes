@@ -24,6 +24,8 @@ Alamat diberikan kepada **isi**:
 | **Sifat** | `rudi/penyewaan/tanggal_sewa` |
 | **Daftar pilihan** | `dewi/jaminan/CaraJaminan` |
 | **Pilihan** dalam sebuah daftar pilihan | `dewi/jaminan/uang_tunai` |
+| **Aturan hitung**: bantu, syarat, sumbangan | `rudi/penyewaan/tidak_bentrok` |
+| **Contoh** | `rudi/penyewaan/sewa_tiga_malam` |
 | **Bagian bentuk**, seperti sifat dasar *jenis* | `standar/jenis` |
 
 **Hal tidak diberi alamat.** Hal punya identitas (lihat
@@ -67,7 +69,7 @@ untuk manusia sebagai `rudi/penyewaan@v3`.
 |---|---|---|
 | ‹pemilik› dan ‹modul› | huruf kecil a–z, angka, tanda hubung di tengah | `kemah-ceria`, `penyewaan` |
 | ‹nama› konsep dan daftar pilihan | diawali huruf besar, lalu huruf dan angka | `Sewa`, `JanjiTemu`, `CaraBayar` |
-| ‹nama› sifat dan pilihan | huruf kecil, angka, garis bawah di tengah | `tanggal_sewa`, `uang_tunai` |
+| ‹nama› sifat, pilihan, aturan hitung, dan contoh | huruf kecil, angka, garis bawah di tengah | `tanggal_sewa`, `uang_tunai`, `tidak_bentrok` |
 
 Alamat hanya memakai huruf Latin dasar, supaya bisa ditulis, diketik, dan
 dibaca oleh sistem mana pun di dunia. Nama dalam bahasa manusia, termasuk
@@ -78,12 +80,13 @@ huruf non-Latin, ditulis sebagai **label** (lihat
 
 **Susunan**
 
-- **ALAMAT-1.** Setiap modul, konsep, sifat, daftar pilihan, dan pilihan WAJIB memiliki alamat
+- **ALAMAT-1.** Setiap modul, konsep, sifat, daftar pilihan, pilihan, aturan
+  hitung, dan contoh WAJIB memiliki alamat
   dengan susunan `‹akar›/‹pemilik›/‹modul›/‹nama›`, kecuali alamat pemilik dan
   modul yang berhenti di bagiannya sendiri.
 - **ALAMAT-2.** Bagian-bagian alamat WAJIB memakai huruf sesuai §2.4.
 - **ALAMAT-3.** Di dalam satu modul, setiap ‹nama› WAJIB unik di antara semua
-  konsep, sifat, daftar pilihan, dan pilihannya.
+  konsep, sifat, daftar pilihan, pilihan, aturan hitung, dan contohnya.
 - **ALAMAT-4.** Alamat TIDAK BOLEH memuat nomor versi.
 
 **Keunikan dan kepemilikan**

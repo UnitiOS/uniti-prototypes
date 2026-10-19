@@ -54,7 +54,7 @@ yang disebut di kolom terakhir.
 | **Jenis nilai** | datatype | Macam sebuah nilai. Daftarnya tertutup: teks, angka, ya/tidak, tanggal, saat, pilihan, rujukan | `bentuk/03-nilai` |
 | **Besaran** | quantity kind | Macam ukuran sebuah angka, misalnya uang, massa, lama waktu. Ditetapkan oleh sifat | `bentuk/03-nilai` |
 | **Satuan** | unit | Cara mengukur sebuah besaran, misalnya IDR, kg, hari. Dibawa oleh setiap nilai | `bentuk/03-nilai` |
-| **Arah** | direction | Arti angka positif pada sebuah sifat angka: bertambah, berkurang, tanpa arah, atau tingkat | `bentuk/03-nilai` |
+| **Arah** | direction | Arti angka positif pada sebuah sifat angka: bertambah, berkurang, tanpa arah, atau posisi | `bentuk/03-nilai` |
 | **Tanggal** | date | Satu hari kalender, tanpa jam | `bentuk/03-nilai` |
 | **Saat** | instant | Satu titik waktu yang persis, selalu dengan zona waktunya | `bentuk/03-nilai` |
 | **Zona waktu baku** | default time zone | Zona waktu sebuah organisasi, dipakai untuk membaca tanggal sebagai awal hari | `bentuk/03-nilai` |
@@ -105,8 +105,29 @@ yang disebut di kolom terakhir.
 | **Berlaku untuk** | applies to | Hubungan yang menyatakan sebuah sifat boleh dipakai untuk hal dari sebuah konsep, dan apakah ia wajib | `bentuk/05-hubungan` |
 | **Jembatan** | mapping | Keterangan bahwa sebuah isi sama persis, lebih luas, lebih sempit, atau mirip artinya dengan isi di standar luar atau di modul lain | `bentuk/05-hubungan` |
 | **Daftar kode** | code list | Daftar nilai baku dari standar luar yang dipakai langsung, misalnya kode mata uang | `isi/daftar-kode` |
-| **Aturan hitung** | derivation rule | Cara sebuah angka diturunkan dari fakta, misalnya jumlah atau selisih | `bentuk/06-aturan-hitung` |
-| **Contoh** | example | Beberapa fakta beserta hasil yang harus keluar darinya, sebagai bukti bahwa logika sebuah isi benar | `bentuk/08-bukti` |
+| **Aturan hitung** | derivation rule | Cara sebuah nilai diturunkan dari fakta. Berupa sifat hitungan, bantu, syarat, atau sumbangan | `bentuk/06-aturan-hitung` |
+| **Sifat hitungan** | derived property | Sifat yang nilainya selalu dihitung dari aturannya, dibaca seperti sifat lain, dan tidak pernah dicatat | `bentuk/06-aturan-hitung` |
+| **Bantu** | helper | Aturan untuk hasil antara, yang hanya dipakai oleh aturan lain | `bentuk/06-aturan-hitung` |
+| **Syarat** | constraint | Aturan ya/tidak untuk sebuah konsep, yang diperiksa per aksi. Aksi yang membuatnya tidak terpenuhi ditolak | `bentuk/06-aturan-hitung` |
+| **Hitungan terbuka** / **tertutup** | open / closed derivation | Sifat hitungan yang boleh, atau tidak boleh, menerima sumbangan dari modul lain | `bentuk/06-aturan-hitung` |
+| **Sumbangan** | contribution | Bagian dari hitungan terbuka milik orang lain, ditulis di modul penyumbangnya | `bentuk/06-aturan-hitung` |
+| **Ungkapan** | expression | Isi sebuah aturan, disusun hanya dari operasi di daftar operasi | `bentuk/06-aturan-hitung` |
+| **Daftar operasi** | operation list | Daftar tertutup operasi yang boleh dipakai aturan hitung, dibagi tiga tingkat | `bentuk/06-aturan-hitung` |
+| **Nilai antara** | intermediate value | Kumpulan, rekaman, atau rentang yang dipakai di dalam aturan. Tidak pernah menjadi nilai sifat | `bentuk/06-aturan-hitung` |
+| **Rentang** | interval | Dari satu waktu sampai sebelum waktu lain (setengah terbuka) | `bentuk/06-aturan-hitung` |
+| **Pemecah seri** | tie-breaker | Urutan baku untuk anggota yang sama: waktu berlaku, waktu dicatat, lalu identitas | `bentuk/06-aturan-hitung` |
+| **Pecahan pasti** | exact rational | Cara angka dihitung di dalam aturan, tanpa pembulatan, misalnya tepat sepertiga | `bentuk/06-aturan-hitung` |
+| **Kosong** | empty | Hasil ungkapan bila tidak ada nilai, misalnya sifat tanpa fakta | `bentuk/06-aturan-hitung` |
+| **Tidak dapat dihitung** | not computable | Hasil yang tidak bisa ditentukan, beserta macam alasan, keterangan, dan letaknya. Tidak pernah menjadi 0 | `bentuk/06-aturan-hitung` |
+| **Susunan modul** | module set | Versi persis modul-modul yang menentukan sebuah hasil hitungan | `bentuk/06-aturan-hitung` |
+| **Proyeksi** | projection | Hasil hitungan yang disimpan untuk mempercepat pembacaan. Boleh dibuang dan dibangun ulang | `bentuk/06-aturan-hitung` |
+| **Penolakan** | rejection | Keterangan bahwa sebuah aksi ditolak, oleh syarat apa, dari modul mana, dan kenapa | `bentuk/06-aturan-hitung` |
+| **Catatan penolakan** | rejection record | Catatan tentang aksi yang ditolak. Bisa dibaca kembali, tetapi bukan fakta | `bentuk/06-aturan-hitung` |
+| **Contoh** | example | Beberapa fakta, ditambah satu pertanyaan atau satu aksi, dan hasil yang harus keluar darinya, sebagai bukti bahwa logika sebuah isi benar | `bentuk/08-bukti` |
+| **Contoh hitung** / **terima** / **tolak** | computation / acceptance / rejection example | Tiga macam contoh: hasil sebuah sifat hitungan; aksi yang diterima; aksi yang ditolak oleh syarat tertentu | `bentuk/08-bukti` |
+| **Nama setempat** | local name | Nama sebuah hal yang hanya berlaku di dalam satu contoh, sebagai ganti identitas | `bentuk/08-bukti` |
+| **Perilaku berubah** | behaviour change | Laporan mesin bahwa sebuah contoh dari versi lama tidak lulus lagi di versi baru, dan ditandai diganti | `bentuk/08-bukti` |
+| **Uji kesesuaian** | conformance suite | Kumpulan contoh milik standar untuk menguji apakah sebuah implementasi mengikuti standar | `bentuk/08-bukti` |
 
 ## Aturan
 

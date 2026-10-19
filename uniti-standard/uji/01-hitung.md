@@ -27,8 +27,9 @@ Uji ini **belum membuktikan**:
 
 Ketiganya adalah langkah berikutnya (§7).
 
-**Notasi di sini sementara.** Notasi resmi ditetapkan di
-`bentuk/06-aturan-hitung.md`. Yang diuji adalah **operasinya**, bukan cara
+**Notasi di sini sementara.** Notasi acuan kini ditetapkan di
+[`bentuk/06-aturan-hitung.md`](../bentuk/06-aturan-hitung.md) §2.4; uji ini
+memakai bentuk yang lebih ringkas. Yang diuji adalah **operasinya**, bukan cara
 penulisannya.
 
 ---
@@ -45,9 +46,10 @@ ditambah yang ternyata perlu selama uji. Tambahan itu ditandai **★** (lihat
 | | `aksi_ini.pelaku`, `aksi_ini.penyetuju` (hanya di syarat) | 1 |
 | **Kumpulkan** | `semua(Konsep, x: kondisi)`: semua hal yang ada pada T dan memenuhi kondisi | 1 |
 | | ★ `satu(kumpulan)`: satu-satunya anggota; selain itu tidak dapat dihitung | 1 |
+| | ★ `tiap(kumpulan, x: …)`, `gabung(kumpulan, x: …)` (temuan T18) | 1 |
 | **Ringkas** | `jumlah`, `banyaknya`, `terkecil`, `terbesar`, `rata`, `median`, `persentil` | 1 |
 | | ★ `semua_benar`, `ada_yang` | 1 |
-| | ★ `kelompokkan(kumpulan, menurut: …, jumlah: …)` | 1 |
+| | ★ `kelompokkan(kumpulan, menurut: …)`: kelompok berisi kunci dan anggota | 1 |
 | **Hitung** | `+ − × ÷`; `pangkat`; `bulatkan(n, ke: …, cara: biasa / ke_atas / ke_bawah)` | 1 |
 | | `bagi_habis(total, kumpulan, bobot: …, ke: …, sisa: terbesar / ke_awal / ke_akhir)` | 1 |
 | **Waktu** | `selisih(a, b, satuan, konvensi)`; tanggal + lama | 1 |
@@ -56,11 +58,11 @@ ditambah yang ternyata perlu selama uji. Tambahan itu ditandai **★** (lihat
 | | ★ `pada(t, …)`: ungkapan dibaca pada waktu berlaku t | 1 |
 | | ★ `riwayat(x.sifat, dalam: r)`: nilai-nilai yang berlaku selama r, masing-masing dengan rentangnya | 1 |
 | **Pilih** | `jika … maka … selain itu …`; perbandingan; `dan`, `atau`, `bukan`; `ada(…)` | 1 |
-| | ★ `misalkan nama = …` | 1 |
+| | ★ `misalkan nama = …`; `tidak_dapat_dihitung(…)` (temuan T18) | 1 |
 | **Satuan** | `ubah(n, ke: satuan, kurs: …)` | 1 |
+| **Nilai antara** | ★ rekaman `{a: …, b: …}`, `r dengan a = …`, kumpulan `[…]`, `tambah_akhir` | 1 |
 | **Syarat** | `sebelum(…)`: nilai sebelum aksi yang sedang diperiksa | 1 |
 | **Urut dan lipat** | `lipat(kumpulan, urut: …, awal: …, langkah: (keadaan, x): …)` | 2 |
-| | ★ rekaman `{a: …, b: …}`, `r dengan a = …`, kumpulan `[…]`, `tambah_akhir` | 2 |
 | **Rekursi terbatas** | sifat hitungan yang memakai dirinya sendiri pada hal **lain** yang dirujuk; berhenti dan melapor bila berputar | 3 |
 
 Bentuk penulisan:
@@ -102,7 +104,7 @@ hasil yang diharapkan, dan operasi yang dipakai.
 
 **Aturan.**
 ```
-hitungan Kas.saldo : angka (uang, tingkat):
+hitungan Kas.saldo : angka (uang, posisi):
   jumlah(semua(Penerimaan, p: p.kas = ini), p: p.jumlah)
   − jumlah(semua(Pengeluaran, k: k.kas = ini), k: k.jumlah)
 ```
@@ -177,10 +179,10 @@ bantu Aset.penyusutan : kumpulan {periode, jumlah}:
                    langkah: 1 bulan),
              bobot: 1, ke: 1 IDR, sisa: ke_akhir)
 
-hitungan Aset.akumulasi_penyusutan : angka (uang, tingkat):
+hitungan Aset.akumulasi_penyusutan : angka (uang, posisi):
   jumlah(ini.penyusutan, b: jika b.periode.mulai ≤ T maka b.jumlah selain itu 0)
 
-hitungan Aset.nilai_buku : angka (uang, tingkat):
+hitungan Aset.nilai_buku : angka (uang, posisi):
   ini.harga − ini.akumulasi_penyusutan
 ```
 
@@ -235,7 +237,7 @@ modul penjualan); disewa 2 untuk 5–8 Okt (modul penyewaan milik Rudi).
 
 **Aturan.**
 ```
-hitungan uniti/persediaan/Barang.tersedia : angka (tingkat), terbuka:
+hitungan uniti/persediaan/Barang.tersedia : angka (posisi), terbuka:
   jumlah(sumbangan)
 
 sumbangan pembelian ke Barang.tersedia:
@@ -271,7 +273,7 @@ bantu Barang.fifo : rekaman {lapisan, hpp}:
           selain itu keluarkan(k, m.jumlah))
 
 bantu keluarkan(k, n) : rekaman {lapisan, hpp}:
-  misalkan h = lipat(k.lapisan, urut: posisi,
+  misalkan h = lipat(k.lapisan,
                      awal: {perlu: n, lapisan: [], hpp: k.hpp},
                      langkah: (a, l):
                        misalkan ambil = terkecil(l.jumlah, a.perlu)
@@ -281,11 +283,11 @@ bantu keluarkan(k, n) : rekaman {lapisan, hpp}:
                                   maka tambah_akhir(a.lapisan,
                                          l dengan jumlah = l.jumlah − ambil)
                                   selain itu a.lapisan })
-  jika h.perlu > 0 maka tidak dapat dihitung("stok tidak cukup")
+  jika h.perlu > 0 maka tidak_dapat_dihitung("stok tidak cukup")
   selain itu {lapisan: h.lapisan, hpp: h.hpp}
 
 hitungan Barang.hpp : angka (uang, bertambah):  ini.fifo.hpp
-hitungan Barang.nilai_persediaan : angka (uang, tingkat):
+hitungan Barang.nilai_persediaan : angka (uang, posisi):
   jumlah(ini.fifo.lapisan, l: l.jumlah × l.harga)
 ```
 
@@ -485,7 +487,7 @@ dimaksud dibangun dari balok, bukan dari pola bisnis.
 #### J1. Bunga majemuk · tingkat 1
 
 ```
-hitungan Pinjaman.nilai_akhir : angka (uang, tingkat):
+hitungan Pinjaman.nilai_akhir : angka (uang, posisi):
   bulatkan(ini.pokok × pangkat(1 + ini.bunga_bulanan, ini.tenor_bulan),
            ke: 1 IDR, cara: biasa)
 ```
@@ -539,7 +541,7 @@ Setiap klaim dibayar `terkecil(80% × klaim, sisa_plafon)`.
 #### C2. Waktu tunggu pasien · tingkat 1
 
 ```
-hitungan Klinik.waktu_tunggu_median(periode) : angka (lama waktu, tingkat):
+hitungan Klinik.waktu_tunggu_median(periode) : angka (lama waktu, posisi):
   median(semua(Kunjungan, k: k.tanggal dalam periode),
          k: selisih(k.datang, k.dipanggil, menit))
 ```
@@ -551,7 +553,7 @@ menit**.
 #### E1. Nilai akhir berbobot · tingkat 1
 
 ```
-hitungan Siswa.nilai_akhir(mapel) : angka (tingkat):
+hitungan Siswa.nilai_akhir(mapel) : angka (posisi):
   bulatkan(0,3 × tugas + 0,3 × uts + 0,4 × uas, ke: 1, cara: biasa)
 ```
 0,3 × 85 + 0,3 × 78 + 0,4 × 90 = 84,9 → **85**.
@@ -559,7 +561,7 @@ hitungan Siswa.nilai_akhir(mapel) : angka (tingkat):
 #### E2. Peringkat kelas, dengan nilai sama · tingkat 1
 
 ```
-hitungan Siswa.peringkat : angka (tingkat):
+hitungan Siswa.peringkat : angka (posisi):
   1 + banyaknya(semua(Siswa, s: s.kelas = ini.kelas
                                dan s.nilai_rata > ini.nilai_rata))
 ```
@@ -586,12 +588,19 @@ bantu Barang.bahan_dasar : kumpulan {barang, jumlah}:
   misalkan baris = semua(BarisBOM, b: b.induk = ini)
   jika banyaknya(baris) = 0
   maka [{barang: ini, jumlah: 1}]
-  selain itu kelompokkan(
-         gabung(baris, b: kalikan(b.komponen.bahan_dasar, b.jumlah)),
-         menurut: x: x.barang, jumlah: x: x.jumlah)
+  selain itu tiap(kelompokkan(
+                    gabung(baris, b: kalikan(b.komponen.bahan_dasar, b.jumlah)),
+                    menurut: x: x.barang),
+                  g: {barang: g.kunci, jumlah: jumlah(g.anggota, x: x.jumlah)})
 
-hitungan PerintahProduksi.kebutuhan : …:
+bantu kalikan(daftar, n) : kumpulan {barang, jumlah}:
+  tiap(daftar, x: x dengan jumlah = x.jumlah × n)
+
+bantu PerintahProduksi.kebutuhan : kumpulan {barang, jumlah}:
   kalikan(ini.produk.bahan_dasar, ini.jumlah)
+
+hitungan PerintahProduksi.kebutuhan_bahan(barang) : angka (posisi):
+  jumlah(ini.kebutuhan, x: jika x.barang = barang maka x.jumlah selain itu 0)
 ```
 Per sepeda: 4 pipa, 2 ban, 64 jari-jari. Untuk 10 sepeda: **40 pipa, 20 ban,
 640 jari-jari**.
@@ -602,7 +611,7 @@ dapat dihitung: putaran** (sepeda → roda → sepeda), bukan macet.
 #### M2. Biaya standar bertingkat · tingkat 3
 
 ```
-hitungan Barang.biaya_standar : angka (uang, tingkat):
+hitungan Barang.biaya_standar : angka (uang, posisi):
   ini.biaya_sendiri
   + jumlah(semua(BarisBOM, b: b.induk = ini),
            b: b.jumlah × b.komponen.biaya_standar)
@@ -770,6 +779,7 @@ Ke-12 mesin hitung yang dicatat di percobaan PoC semuanya tertangani:
 | T15 | **Tanggal kejadian.** Fakta tentang kejadian berlaku sejak kejadiannya, sehingga pembacaan pada T sudah membuang kejadian yang belum terjadi. Sifat `tanggal` tetap dipakai untuk saringan periode. Perlu pedoman di kamus | K1, K2 |
 | T16 | **Tidak dapat dihitung menular**: satu bagian yang tidak dapat dihitung membuat seluruh hasil tidak dapat dihitung, beserta alasannya, kecuali dijaga dengan `jika ada(…)` | K2, P2 |
 | T17 | **Satu kejadian yang dicatat di dua modul** tetap terhitung dua kali. Ini masalah data, tidak bisa dicegah bentuk | P1 |
+| T18 | **`tiap`, `gabung`, dan `tidak_dapat_dihitung`** dipakai di M1 dan P2 tetapi belum tercantum di daftar operasi. Ditemukan saat menulis `06-aturan-hitung`, dan kini tercantum. `kelompokkan` disederhanakan menjadi kelompok berisi kunci dan anggota, dan hasil M1 yang berupa kumpulan dipindah ke `bantu` | M1, P2 |
 
 ---
 

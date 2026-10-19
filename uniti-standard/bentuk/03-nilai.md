@@ -76,12 +76,12 @@ sebagai fakta, karena kurs berubah dari hari ke hari.
 | **Bertambah** | Sebuah perubahan; positif berarti sesudahnya ada lebih banyak | uang diterima, barang masuk, poin didapat |
 | **Berkurang** | Sebuah perubahan; positif berarti sesudahnya ada lebih sedikit | uang dibayar, barang keluar, poin dipakai |
 | **Tanpa arah** | Sebuah perubahan yang tidak pernah negatif; arahnya dinyatakan oleh sifat lain dari hal yang sama | jumlah sebuah mutasi, dengan sifat lain "masuk" atau "keluar" |
-| **Tingkat** | Bukan perubahan, melainkan berapa banyak pada satu saat | saldo, harga, nilai ujian, jumlah tamu |
+| **Posisi** | Bukan perubahan, melainkan berapa banyak pada satu saat | saldo, harga, nilai ujian, jumlah tamu |
 
 Arah mencegah kesalahan yang paling sering tidak terlihat: angka yang
 dijumlahkan dengan tanda terbalik, atau perubahan yang dijumlahkan dengan
-tingkat. Aturan hitung yang mencampur arah dengan cara yang tidak masuk akal
-dilaporkan oleh mesin ([`06-aturan-hitung.md`](06-aturan-hitung.md)).
+posisi. Aturan hitung yang mencampur arah dengan cara yang tidak masuk akal
+dilaporkan oleh mesin ([`06-aturan-hitung.md`](06-aturan-hitung.md) §2.10).
 
 ### 2.4 Tanggal, saat, dan waktu berlaku
 
@@ -209,7 +209,7 @@ Budi, yang jenisnya Orang, dan Orang adalah turunan dari Pihak.
 **Arah**
 
 - **NILAI-17.** Setiap sifat angka WAJIB menyatakan satu arah: bertambah,
-  berkurang, tanpa arah, atau tingkat.
+  berkurang, tanpa arah, atau posisi.
 - **NILAI-18.** Nilai sifat yang arahnya tanpa arah TIDAK BOLEH negatif.
 
 ## 4. Contoh
@@ -293,8 +293,9 @@ lain tidak melihat pilihan itu kecuali memasang modul tersebut.
    mana yang dipakai, dan
    bagaimana zona waktu baku dicatat dan diubah?
 4. **Batas nilai.** Apakah batas seperti "minimal 0" atau "maksimal 100
-   karakter" bagian dari sifat, atau dinyatakan sebagai aturan
-   ([`06-aturan-hitung.md`](06-aturan-hitung.md))?
+   karakter" bagian dari sifat, atau dinyatakan sebagai aturan? Batas angka
+   kini bisa ditulis sebagai syarat ([`06-aturan-hitung.md`](06-aturan-hitung.md)
+   §2.12); untuk panjang teks belum ada operasinya.
 5. **Pilihan berurutan.** Apakah daftar pilihan boleh menyatakan urutan,
    misalnya rendah, sedang, tinggi, supaya bisa dibandingkan?
 6. **Rujukan ke hal di organisasi lain.** Bergantung pada pertanyaan terbuka

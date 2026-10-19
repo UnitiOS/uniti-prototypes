@@ -15,7 +15,7 @@ dijumlahkan seperti mutasi.
   - **berkurang**: perubahan; positif berarti sesudahnya ada lebih sedikit;
   - **tanpa arah**: perubahan yang tidak pernah negatif; arahnya dinyatakan
     oleh sifat lain dari hal yang sama;
-  - **tingkat**: bukan perubahan, melainkan berapa banyak pada satu saat.
+  - **posisi**: bukan perubahan, melainkan berapa banyak pada satu saat.
 - Mengganti arah mengubah arti, sehingga wajib alamat baru.
 - Aturan hitung yang mencampur arah dengan cara yang tidak masuk akal
   dilaporkan mesin (dirinci di `06-aturan-hitung`).
@@ -28,3 +28,5 @@ dijumlahkan seperti mutasi.
 
 **Akibat**
 - Kartu sifat angka bertambah satu bagian wajib.
+- Arah keempat semula disebut "tingkat". Namanya diganti menjadi "posisi"
+  supaya tidak tertukar dengan tingkat operasi hitung (keputusan 0026).

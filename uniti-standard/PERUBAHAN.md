@@ -4,6 +4,25 @@ Riwayat versi Standar Uniti. Versi terbaru di atas.
 
 ## v0.1 (sedang ditulis)
 
+**Tahap 4, bagian 2 (2026-10-19):** aturan hitung dan bukti.
+- `bentuk/06-aturan-hitung.md`: tiga golongan angka, sifat hitungan, bantu,
+  syarat, dan sumbangan; daftar operasi tiga tingkat; nilai antara dan pemecah
+  seri; waktu dalam hitungan; pecahan pasti dan satuan; kosong dan tidak dapat
+  dihitung; pemeriksaan arah; hitungan terbuka; syarat per aksi dan catatan
+  penolakan; hasil hitungan, proyeksi, dan hasil yang dilaporkan. Aturan
+  HITUNG-1 s.d. 48.
+- `bentuk/08-bukti.md`: tiga macam contoh, nama setempat, hasil yang
+  dibandingkan persis, kewajiban contoh, gerbang pembekuan, contoh sebagai
+  kontrak antarversi dan antarmodul, uji kesesuaian. Aturan BUKTI-1 s.d. 28.
+- `keputusan/0028`–`0041`.
+- `bentuk/02-alamat.md`: aturan hitung dan contoh diberi alamat.
+- `bentuk/03-nilai.md`, `04-konsep.md`, `07-perubahan.md`, `00-prinsip.md`:
+  rujukan ke 06 dan 08; hitungan terbuka di tabel perubahan yang mengubah arti.
+- `uji/01-hitung.md`: temuan T18; M1 dan P2 disesuaikan dengan daftar operasi.
+- `01-istilah.md`: istilah aturan hitung dan bukti.
+- Arah "tingkat" diganti nama menjadi "posisi", supaya tidak tertukar dengan
+  tingkat operasi hitung (`03-nilai`, `keputusan/0027`, `uji/01-hitung`).
+
 **Tahap 4, bagian 1 (2026-10-19):** dasar aturan hitung dan uji kertasnya.
 - `keputusan/0025`–`0027`: tiga golongan angka; operasi hitung tertutup dan
   bertingkat; arah pada setiap angka.
