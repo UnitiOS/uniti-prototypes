@@ -51,6 +51,17 @@ yang disebut di kolom terakhir.
 | **Sumber** | source | Dari mana fakta-fakta sebuah aksi datang. Daftarnya terbuka, di kamus | `bentuk/01-fakta` |
 | **Versi acuan** | stated-under version | Versi modul yang dipakai saat sebuah fakta dinyatakan | `bentuk/01-fakta` |
 | **Diketahui per** | as of | Batas waktu dicatat yang dipakai saat membaca fakta | `bentuk/01-fakta` |
+| **Jenis nilai** | datatype | Macam sebuah nilai. Daftarnya tertutup: teks, angka, ya/tidak, tanggal, saat, pilihan, rujukan | `bentuk/03-nilai` |
+| **Besaran** | quantity kind | Macam ukuran sebuah angka, misalnya uang, massa, lama waktu. Ditetapkan oleh sifat | `bentuk/03-nilai` |
+| **Satuan** | unit | Cara mengukur sebuah besaran, misalnya IDR, kg, hari. Dibawa oleh setiap nilai | `bentuk/03-nilai` |
+| **Tanggal** | date | Satu hari kalender, tanpa jam | `bentuk/03-nilai` |
+| **Saat** | instant | Satu titik waktu yang persis, selalu dengan zona waktunya | `bentuk/03-nilai` |
+| **Zona waktu baku** | default time zone | Zona waktu sebuah organisasi, dipakai untuk membaca tanggal sebagai awal hari | `bentuk/03-nilai` |
+| **Kode bahasa** | language tag | Kode bahasa sebuah teks menurut BCP 47, misalnya `id` atau `en` | `bentuk/03-nilai` |
+| **Daftar pilihan** | value set | Sekumpulan pilihan yang diizinkan, dengan alamatnya sendiri. Terbuka atau tertutup | `bentuk/03-nilai` |
+| **Daftar terbuka** | open value set | Daftar pilihan yang boleh ditambah siapa pun, di modulnya sendiri | `bentuk/03-nilai` |
+| **Daftar tertutup** | closed value set | Daftar pilihan yang hanya boleh ditambah pemiliknya | `bentuk/03-nilai` |
+| **Rujukan** | reference | Jenis nilai berupa identitas sebuah hal lain | `bentuk/03-nilai` |
 | **Hasil hitungan** | derived value | Angka yang diturunkan dari fakta oleh aturan hitung. Bukan fakta | `bentuk/06-aturan-hitung` |
 
 ## Alamat dan perubahan
@@ -59,23 +70,35 @@ yang disebut di kolom terakhir.
 |---|---|---|---|
 | **Alamat** | address (IRI) | Nama unik dan permanen untuk sebuah pemilik, modul, konsep, sifat, atau pilihan, yang memuat pemiliknya | `bentuk/02-alamat` |
 | **Akar** *[sementara]* | root | Awal alamat yang sama untuk seluruh ekosistem | `bentuk/02-alamat` |
-| **Pilihan** | permissible value | Satu nilai dari daftar nilai yang diizinkan untuk sebuah sifat | `bentuk/03-nilai` |
+| **Pilihan** | permissible value | Satu nilai dari sebuah daftar pilihan, dengan alamatnya sendiri | `bentuk/03-nilai` |
 | **Rujukan versi** | version reference | Alamat modul ditambah satu nomor versi yang persis, misalnya `rudi/penyewaan@v3` | `bentuk/02-alamat` |
 | **Draf** | draft | Isi yang sedang ditulis dan belum dibekukan. Belum bagian dari ekosistem | `bentuk/07-perubahan` |
 | **Versi** | version | Satu keadaan sebuah modul yang sudah dibekukan dan tidak pernah berubah lagi | `bentuk/07-perubahan` |
 | **Membekukan** | seal | Menjadikan sebuah versi tetap, setelah semua pemeriksaannya lulus | `bentuk/07-perubahan` |
 | **Usang** | deprecated | Tanda bahwa sebuah alamat tidak dianjurkan lagi, dengan menyebut penggantinya bila ada | `bentuk/07-perubahan` |
 | **Ditarik** | withdrawn | Tanda bahwa sebuah versi tidak boleh dipakai atau dipasang lagi karena kesalahan serius; tetap terbaca | `bentuk/07-perubahan` |
+| **Memasang** | install | Memakai satu versi modul di sebuah organisasi untuk mencatat dan membaca fakta. Isi dan hubungan sebuah modul hanya berlaku bagi organisasi yang memasangnya | `bentuk/09-kepemilikan` *(sementara)* |
 
 ## Isi
 
 | Istilah | Inggris | Arti | Ditegaskan di |
 |---|---|---|---|
-| **Konsep** | concept (class) | Satu jenis hal, misalnya "transaksi" atau "pasien" | `bentuk/04-konsep` |
-| **Kartu konsep** | concept card | Keterangan baku sebuah konsep: arti, contoh, bukan-contoh, hubungan, label, jembatan | `bentuk/04-konsep` |
+| **Konsep** | concept (class) | Satu golongan hal, misalnya "transaksi" atau "orang" | `bentuk/04-konsep` |
+| **Kartu konsep** | concept card | Keterangan baku sebuah konsep: alamat, label, arti, yang termasuk, yang tidak termasuk, induk, sifat, jembatan | `bentuk/04-konsep` |
+| **Kartu sifat** | property card | Keterangan baku sebuah sifat: alamat, label, arti, jenis nilai, banyaknya nilai, tanda data pribadi, dan lainnya | `bentuk/04-konsep` |
+| **Yang termasuk** / **yang tidak termasuk** | examples / non-examples | Hal nyata yang tergolong, atau mirip tetapi tidak tergolong, ke sebuah konsep. Bukan *contoh* dalam arti bukti | `bentuk/04-konsep` |
+| **Induk** | parent (superclass) | Konsep yang lebih umum dari sebuah konsep turunan. Paling banyak satu | `bentuk/04-konsep` |
+| **Konsep turunan** | subclass | Konsep yang menyatakan sebuah induk, dan mewarisi semua sifatnya | `bentuk/04-konsep` |
+| **Peran** | role | Kedudukan sebuah hal terhadap hal lain, misalnya pelanggan atau karyawan. Dicatat sebagai rujukan, bukan sebagai jenis | `bentuk/04-konsep` |
+| **Banyaknya nilai** | cardinality | Apakah sebuah sifat memegang satu atau banyak nilai pada satu waktu | `bentuk/04-konsep` |
+| **Wajib** (sifat) | required | Sifat yang harus punya nilai untuk hal dari sebuah konsep. Diperiksa per aksi | `bentuk/04-konsep` |
+| **Label utama** / **label lain** | preferred / alternative label | Satu nama utama per bahasa, dan nama-nama lain yang boleh dipakai | `bentuk/04-konsep` |
 | **Label** | label | Nama sebuah konsep atau sifat dalam bahasa manusia tertentu | `bentuk/04-konsep` |
-| **Hubungan** | relation | Cara satu konsep berkaitan dengan konsep lain. Daftar jenisnya tertutup | `bentuk/05-hubungan` |
-| **Jembatan** | mapping | Hubungan yang menyatakan sebuah konsep Uniti sama atau mirip artinya dengan konsep di standar luar atau di modul lain | `bentuk/05-hubungan` |
+| **Hubungan** | relation | Cara satu isi menunjuk isi lain. Daftarnya tertutup, dalam dua golongan: susunan dan makna | `bentuk/05-hubungan` |
+| **Hubungan susunan** | structural relation | Jenis dari, berlaku untuk, merujuk ke, memakai daftar, masuk daftar | `bentuk/05-hubungan` |
+| **Hubungan makna** | semantic relation | Diganti oleh, dan empat jembatan | `bentuk/05-hubungan` |
+| **Berlaku untuk** | applies to | Hubungan yang menyatakan sebuah sifat boleh dipakai untuk hal dari sebuah konsep, dan apakah ia wajib | `bentuk/05-hubungan` |
+| **Jembatan** | mapping | Keterangan bahwa sebuah isi sama persis, lebih luas, lebih sempit, atau mirip artinya dengan isi di standar luar atau di modul lain | `bentuk/05-hubungan` |
 | **Daftar kode** | code list | Daftar nilai baku dari standar luar yang dipakai langsung, misalnya kode mata uang | `isi/daftar-kode` |
 | **Aturan hitung** | derivation rule | Cara sebuah angka diturunkan dari fakta, misalnya jumlah atau selisih | `bentuk/06-aturan-hitung` |
 | **Contoh** | example | Beberapa fakta beserta hasil yang harus keluar darinya, sebagai bukti bahwa logika sebuah isi benar | `bentuk/08-bukti` |

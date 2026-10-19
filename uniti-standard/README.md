@@ -44,9 +44,9 @@ bahasa dan kata-kata itu. Penjelasan lengkapnya ada di
 | `01-istilah.md` | Daftar istilah | draf |
 | `bentuk/01-fakta.md` | Bentuk satu fakta | draf |
 | `bentuk/02-alamat.md` | Alamat unik dan permanen | draf |
-| `bentuk/03-nilai.md` | Jenis nilai, arti angka, arti tanggal | belum ditulis |
-| `bentuk/04-konsep.md` | Bentuk sebuah konsep | belum ditulis |
-| `bentuk/05-hubungan.md` | Cara konsep saling berhubungan | belum ditulis |
+| `bentuk/03-nilai.md` | Jenis nilai, angka dan satuan, tanggal dan saat, daftar pilihan | draf |
+| `bentuk/04-konsep.md` | Kartu konsep dan kartu sifat, turunan, jenis dan peran | draf |
+| `bentuk/05-hubungan.md` | Cara isi saling menunjuk, termasuk jembatan | draf |
 | `bentuk/06-aturan-hitung.md` | Cara angka diturunkan dari fakta | belum ditulis |
 | `bentuk/07-perubahan.md` | Cara berubah tanpa merusak yang lama | draf |
 | `bentuk/08-bukti.md` | Contoh sebagai kontrak | belum ditulis |
@@ -125,6 +125,7 @@ Daftar yang bertanda [sementara] saat ini:
 | Bagian | Menunggu |
 |---|---|
 | `bentuk/01-fakta.md` §2.6, FAKTA-23 s.d. 25: penghitaman | Tinjauan hukum perlindungan data |
+| `bentuk/04-konsep.md` §2.8, KONSEP-20: tanda data pribadi | Tinjauan hukum perlindungan data, bersama penghitaman |
 | `bentuk/02-alamat.md`: ‹akar› | Diskusi tentang ekosistem, kekayaan intelektual, dan lisensi. Syarat sebelum v0.1 dibekukan |
 
 ### Mengubah standar

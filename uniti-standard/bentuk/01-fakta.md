@@ -43,9 +43,10 @@ dokumen. Setiap hal punya **identitas**:
 Kode yang bermakna bagi manusia, seperti nomor pelanggan, kode barang, atau
 nomor induk, adalah **sifat** dari hal itu, bukan identitasnya.
 
-Konsep tempat sebuah hal tergolong (misalnya "Sewa" atau "Pasien") dinyatakan
+Konsep tempat sebuah hal tergolong (misalnya "Sewa" atau "Orang") dinyatakan
 dengan satu sifat dasar milik bentuk, yaitu **jenis**. Jenis adalah fakta
-seperti fakta lainnya.
+seperti fakta lainnya. Jenis adalah apa hal itu sebenarnya; peran seperti
+pelanggan atau pasien bukan jenis (lihat [`04-konsep.md`](04-konsep.md) §2.5).
 
 ### 2.3 Ragam fakta
 
@@ -277,7 +278,5 @@ yang dipindai, lalu guru menyetujuinya. Aksinya: pelaku "asisten AI", penyetuju
 2. **Satu hal di dua organisasi.** Bila Budi tercatat di dua organisasi, ia
    punya dua identitas. Bentuk fakta "sama dengan" antarorganisasi, dan siapa
    yang boleh menyatakannya, belum ditentukan.
-3. **Hal dengan lebih dari satu jenis.** Apakah sebuah hal boleh tergolong ke
-   beberapa konsep sekaligus? Dibahas di [`04-konsep.md`](04-konsep.md).
-4. **Fakta tentang fakta.** Selain asal-usul, apakah perlu bentuk untuk
+3. **Fakta tentang fakta.** Selain asal-usul, apakah perlu bentuk untuk
    menyatakan sesuatu tentang fakta lain, misalnya "fakta ini dipersengketakan"?

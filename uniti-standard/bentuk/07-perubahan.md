@@ -40,7 +40,9 @@ membandingkan keduanya alamat demi alamat. Pembuat tidak menyatakannya sendiri.
 **Tidak ada jenis "hapus".** Alamat yang sudah dibekukan tetap ada di setiap
 versi berikutnya, paling jauh ditandai usang. Bila arti sebuah alamat berubah
 secara mendasar, yang dibuat adalah alamat baru
-([`02-alamat.md`](02-alamat.md), ALAMAT-9).
+([`02-alamat.md`](02-alamat.md), ALAMAT-9). Perubahan mana pada konsep, sifat,
+dan daftar pilihan yang mengubah arti dirinci di
+[`04-konsep.md`](04-konsep.md) §2.9.
 
 ### 2.3 Usang
 
@@ -173,9 +175,5 @@ dipindahkan atau diubah.
 1. **Di mana penanda usang dan ditarik dicatat.** Pernyataan itu perlu catatan
    milik ekosistem, bukan milik satu organisasi. Dibahas bersama
    [`09-kepemilikan.md`](09-kepemilikan.md) dan diskusi tentang ekosistem.
-2. **Batas antara "ubah" dan "mengubah arti".** Perubahan mana yang mengubah
-   arti dan karenanya wajib alamat baru? Misalnya menjadikan sebuah sifat wajib
-   diisi, atau mempersempit pilihan nilainya. Dirinci di
-   [`04-konsep.md`](04-konsep.md) dan [`03-nilai.md`](03-nilai.md).
-3. **Perubahan bentuk itu sendiri.** Cara Standar Uniti berubah versinya diatur
+2. **Perubahan bentuk itu sendiri.** Cara Standar Uniti berubah versinya diatur
    di [`09-kepemilikan.md`](09-kepemilikan.md).

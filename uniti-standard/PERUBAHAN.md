@@ -4,6 +4,23 @@ Riwayat versi Standar Uniti. Versi terbaru di atas.
 
 ## v0.1 (sedang ditulis)
 
+**Tahap 3 (2026-10-17):** nilai, konsep, hubungan.
+- `bentuk/03-nilai.md`: tujuh jenis nilai, angka pasti, besaran dan satuan,
+  tanggal dan saat, kode bahasa, daftar pilihan terbuka dan tertutup, rujukan.
+  Aturan NILAI-1 s.d. 16.
+- `bentuk/04-konsep.md`: kartu konsep dan kartu sifat, sifat yang berlaku untuk
+  konsep, satu induk, jenis dan peran, label, pemeriksaan per aksi, tanda data
+  pribadi [sementara], perubahan yang mengubah arti. Aturan KONSEP-1 s.d. 22.
+- `bentuk/05-hubungan.md`: daftar hubungan susunan dan makna, siapa boleh
+  menyatakannya, jembatan. Aturan HUBUNGAN-1 s.d. 12.
+- `keputusan/0013`–`0024`.
+- `bentuk/01-fakta.md`: jenis bukan peran; pertanyaan terbuka tentang hal
+  dengan beberapa jenis dijawab di `04-konsep`.
+- `bentuk/02-alamat.md`: daftar pilihan diberi alamat.
+- `bentuk/07-perubahan.md`: batas "ubah" dan "mengubah arti" dijawab di
+  `04-konsep` §2.9.
+- `README.md`, `01-istilah.md`: status, tanda [sementara], dan istilah baru.
+
 **Tahap 2 (2026-10-17):** fakta, alamat, perubahan.
 - `bentuk/01-fakta.md`: bagian-bagian fakta, hal dan identitasnya, enam ragam
   fakta, aksi dan asal-usul, membaca pada dua waktu, penghitaman

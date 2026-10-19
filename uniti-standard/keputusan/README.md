@@ -34,3 +34,15 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0010](0010-susunan-alamat.md) | Susunan alamat sekarang, akarnya kemudian | 2026-10-17 | diterima |
 | [0011](0011-alamat-dan-identitas.md) | Alamat tanpa versi; identitas hal acak | 2026-10-17 | diterima |
 | [0012](0012-versi-usang-ditarik.md) | Versi berurutan; usang dan ditarik tanpa menghapus | 2026-10-17 | diterima |
+| [0013](0013-jenis-nilai.md) | Tujuh jenis nilai; uang dan ukuran sebagai angka bersatuan | 2026-10-17 | diterima |
+| [0014](0014-besaran-dan-satuan.md) | Besaran di sifat, satuan di nilai | 2026-10-17 | diterima |
+| [0015](0015-tanggal-dan-saat.md) | Tanggal dan saat | 2026-10-17 | diterima |
+| [0016](0016-daftar-pilihan.md) | Daftar pilihan terbuka atau tertutup | 2026-10-17 | diterima |
+| [0017](0017-sifat-berdiri-sendiri.md) | Sifat berdiri sendiri, dan boleh ditambahkan ke konsep milik orang lain | 2026-10-17 | diterima |
+| [0018](0018-jenis-dan-peran.md) | Jenis dan peran | 2026-10-17 | diterima |
+| [0019](0019-satu-induk.md) | Satu induk | 2026-10-17 | diterima |
+| [0020](0020-wajib-per-aksi.md) | Sifat wajib diperiksa per aksi | 2026-10-17 | diterima |
+| [0021](0021-kartu-konsep.md) | Kartu konsep dan kartu sifat | 2026-10-17 | diterima |
+| [0022](0022-tanda-data-pribadi.md) | Tanda data pribadi | 2026-10-17 | sementara |
+| [0023](0023-daftar-hubungan.md) | Daftar hubungan yang tertutup | 2026-10-17 | diterima |
+| [0024](0024-jembatan.md) | Jembatan oleh siapa pun, sebagai keterangan | 2026-10-17 | diterima |
