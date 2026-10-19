@@ -35,6 +35,8 @@ bahasa dan kata-kata itu. Penjelasan lengkapnya ada di
 5. `uji/`: bukti bahwa bentuknya bisa dipakai di domain yang berbeda-beda.
 6. `keputusan/`: alasan di balik setiap keputusan, termasuk alternatif yang
    ditolak.
+7. `kajian/`: bahan kajian untuk hal yang belum bisa diputuskan, seperti hukum,
+   tata kelola, dan kepemilikan. **Bukan bagian dari standar.**
 
 ## Peta isi
 
@@ -50,9 +52,10 @@ bahasa dan kata-kata itu. Penjelasan lengkapnya ada di
 | `bentuk/06-aturan-hitung.md` | Cara angka diturunkan dari fakta | belum ditulis |
 | `bentuk/07-perubahan.md` | Cara berubah tanpa merusak yang lama | draf |
 | `bentuk/08-bukti.md` | Contoh sebagai kontrak | belum ditulis |
-| `bentuk/09-kepemilikan.md` | Siapa boleh menulis apa, dan cara bentuk berubah | belum ditulis |
+| `bentuk/09-kepemilikan.md` | Siapa boleh menulis apa, dan cara bentuk berubah | ditunda, menunggu [`kajian/01-ekosistem.md`](kajian/01-ekosistem.md) |
 | `isi/` | Kamus pertama, templat kartu konsep, daftar kode | belum ditulis |
 | `uji/lintas-domain.md` | Uji bentuk di beberapa domain | belum ditulis |
+| `kajian/` | Bahan kajian: ekosistem, kekayaan intelektual, lisensi, tata kelola | bukan standar |
 
 ## Standar dan perangkat lunak
 
@@ -124,9 +127,9 @@ Daftar yang bertanda [sementara] saat ini:
 
 | Bagian | Menunggu |
 |---|---|
-| `bentuk/01-fakta.md` §2.6, FAKTA-23 s.d. 25: penghitaman | Tinjauan hukum perlindungan data |
+| `bentuk/01-fakta.md` §2.6, FAKTA-23 s.d. 25: penghitaman | Tinjauan hukum perlindungan data; kajian ekosistem, topik D2 |
 | `bentuk/04-konsep.md` §2.8, KONSEP-20: tanda data pribadi | Tinjauan hukum perlindungan data, bersama penghitaman |
-| `bentuk/02-alamat.md`: ‹akar› | Diskusi tentang ekosistem, kekayaan intelektual, dan lisensi. Syarat sebelum v0.1 dibekukan |
+| `bentuk/02-alamat.md`: ‹akar› | Kajian ekosistem, topik C1 ([`kajian/01-ekosistem.md`](kajian/01-ekosistem.md)). Syarat sebelum v0.1 dibekukan |
 
 ### Mengubah standar
 

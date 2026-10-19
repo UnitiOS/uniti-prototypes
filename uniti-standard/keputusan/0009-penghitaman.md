@@ -5,8 +5,9 @@ Status: diterima sebagai sementara; ditinjau ulang setelah dibahas dengan pihak
 yang paham hukum perlindungan data
 
 **Latar**
-Hukum perlindungan data (misalnya UU Pelindungan Data Pribadi 2022 di
-Indonesia) memberi seseorang hak meminta data pribadinya dihapus. Prinsip
+Hukum pelindungan data di banyak negara (misalnya GDPR di Uni Eropa, dan
+hukum serupa di negara lain) memberi seseorang hak meminta data pribadinya
+dihapus. Prinsip
 Uniti menyatakan fakta tidak pernah hilang (`00-prinsip` P5). Keduanya
 bertabrakan.
 

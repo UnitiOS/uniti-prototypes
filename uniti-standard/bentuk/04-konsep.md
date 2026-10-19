@@ -340,7 +340,7 @@ tidak wajib. Sekolah yang ingin wali kelas wajib membuat turunan
 | Banyaknya nilai dan wajib | `sh:maxCount` dan `sh:minCount` di SHACL (W3C) |
 | Pemeriksaan per aksi | validasi SHACL atas satu kumpulan data |
 | Jenis dan peran | pembedaan *kind* dan *role* di OntoClean dan UFO (penelitian ontologi) |
-| Data pribadi | *personal data* di GDPR dan UU No. 27/2022 tentang Pelindungan Data Pribadi |
+| Data pribadi | *personal data* di GDPR (Uni Eropa) dan hukum pelindungan data serupa di banyak negara; ISO/IEC 29100 |
 
 ## 8. Pertanyaan terbuka
 

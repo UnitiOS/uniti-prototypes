@@ -4,6 +4,13 @@ Riwayat versi Standar Uniti. Versi terbaru di atas.
 
 ## v0.1 (sedang ditulis)
 
+**Kajian ekosistem (2026-10-19):** bukan bagian standar.
+- `kajian/README.md`: apa itu bahan kajian dan susunannya.
+- `kajian/01-ekosistem.md`: keputusan yang perlu diambil tentang pemegang
+  ekosistem, kekayaan intelektual, lisensi, ‹akar›, nama pemilik, data dan
+  hukum, beserta alasan, pilihan, dan bahan risetnya.
+- `bentuk/09-kepemilikan.md` ditunda sampai topik-topik kajian diputuskan.
+
 **Tahap 3 (2026-10-17):** nilai, konsep, hubungan.
 - `bentuk/03-nilai.md`: tujuh jenis nilai, angka pasti, besaran dan satuan,
   tanggal dan saat, kode bahasa, daftar pilihan terbuka dan tertutup, rujukan.

@@ -266,7 +266,8 @@ lain tidak melihat pilihan itu kecuali memasang modul tersebut.
 2. **Ketelitian angka.** Apakah sifat boleh menetapkan jumlah angka di belakang
    koma, misalnya mengikuti ketelitian setiap mata uang di ISO 4217?
 3. **Organisasi dengan beberapa zona waktu.** Bila cabang-cabang sebuah
-   organisasi berada di WIB dan WITA, zona waktu baku mana yang dipakai, dan
+   organisasi berada di Jakarta (UTC+7) dan Tokyo (UTC+9), zona waktu baku
+   mana yang dipakai, dan
    bagaimana zona waktu baku dicatat dan diubah?
 4. **Batas nilai.** Apakah batas seperti "minimal 0" atau "maksimal 100
    karakter" bagian dari sifat, atau dinyatakan sebagai aturan
