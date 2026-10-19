@@ -63,7 +63,8 @@ nilainya **wajib membawa satuan** dari besaran itu.
 
 Daftar besaran dan satuan adalah **isi**, diambil dari daftar kode baku:
 mata uang dari ISO 4217, satuan lain dari UCUM. Daftarnya dimuat di
-`isi/daftar-kode`.
+`isi/daftar-kode`. Setiap satuan adalah pilihan dari daftar kode itu, sehingga
+satuan juga bisa menjadi nilai pilihan, misalnya mata uang asal sebuah kurs.
 
 **Tidak ada konversi otomatis.** Mengubah 10 USD menjadi rupiah, atau 36 jam
 menjadi hari, adalah aturan hitung. Untuk uang, kursnya sendiri dicatat

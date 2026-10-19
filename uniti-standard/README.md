@@ -30,7 +30,8 @@ bahasa dan kata-kata itu. Penjelasan lengkapnya ada di
    seluruh standar.
 2. [`01-istilah.md`](01-istilah.md): arti setiap istilah. Istilah dipakai
    dengan arti yang sama di semua dokumen.
-3. `bentuk/`: bagian A, dibaca berurutan.
+3. `bentuk/`: bagian A, dibaca berurutan. Cara menulisnya ada di
+   `lampiran/`.
 4. `isi/`: bagian B.
 5. `uji/`: bukti bahwa bentuknya bisa dipakai di domain yang berbeda-beda.
 6. `keputusan/`: alasan di balik setiap keputusan, termasuk alternatif yang
@@ -53,6 +54,7 @@ bahasa dan kata-kata itu. Penjelasan lengkapnya ada di
 | `bentuk/07-perubahan.md` | Cara berubah tanpa merusak yang lama | draf |
 | `bentuk/08-bukti.md` | Contoh sebagai kontrak, dan uji kesesuaian | draf |
 | `bentuk/09-kepemilikan.md` | Siapa boleh menulis apa, dan cara bentuk berubah | ditunda, menunggu [`kajian/01-ekosistem.md`](kajian/01-ekosistem.md) |
+| `lampiran/A-tata-tulis.md` | Notasi acuan: cara menulis aturan, contoh, dan kartu | draf |
 | `isi/` | Kamus pertama, templat kartu konsep, daftar kode | belum ditulis |
 | `uji/` | Uji kertas dan uji lainnya; bukan bagian standar ([`uji/README.md`](uji/README.md)) | `01-hitung` draf |
 | `kajian/` | Bahan kajian: ekosistem, kekayaan intelektual, lisensi, tata kelola | bukan standar |
@@ -66,8 +68,10 @@ apa pun.**
   standar.
 - Bila perangkat lunak berbeda dengan standar, yang benar adalah **standar**,
   dan perangkat lunaknya yang harus diperbaiki.
-- Format penulisan tertentu (misalnya berkas YAML atau RDF) boleh dijelaskan di
-  lampiran, tapi bukan bagian dari standar. Bentuknya sama, apa pun formatnya.
+- Notasi acuan, cara menulis yang dipakai di dokumen standar dan di uji
+  kesesuaian, dirinci di [`lampiran/A-tata-tulis.md`](lampiran/A-tata-tulis.md).
+  Format lain (misalnya YAML atau RDF) boleh dipakai bila artinya sama persis.
+  Bentuknya sama, apa pun formatnya.
 
 ---
 
@@ -130,6 +134,7 @@ Daftar yang bertanda [sementara] saat ini:
 | `bentuk/01-fakta.md` §2.6, FAKTA-23 s.d. 25: penghitaman | Tinjauan hukum perlindungan data; kajian ekosistem, topik D2 |
 | `bentuk/04-konsep.md` §2.8, KONSEP-20: tanda data pribadi | Tinjauan hukum perlindungan data, bersama penghitaman |
 | `bentuk/06-aturan-hitung.md` §2.9 dan §2.15: nilai yang dihitamkan di dalam hitungan dan proyeksi | Mengikuti penghitaman |
+| `lampiran/A-tata-tulis.md` §2.4: daftar satuan, besaran, dan zona waktu | Daftar resminya di `isi/daftar-kode` (tahap 6) |
 | `bentuk/02-alamat.md`: ‹akar› | Kajian ekosistem, topik C1 ([`kajian/01-ekosistem.md`](kajian/01-ekosistem.md)). Syarat sebelum v0.1 dibekukan |
 
 ### Mengubah standar

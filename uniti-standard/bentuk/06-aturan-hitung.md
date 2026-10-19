@@ -95,7 +95,8 @@ syarat Sewa.tidak_bentrok:
 Notasi di dokumen ini adalah **notasi acuan**, dipakai di standar, di contoh,
 dan di uji. Yang distandarkan adalah operasinya dan artinya. Format
 penyimpanan lain, misalnya YAML atau RDF, boleh dipakai bila artinya sama
-persis, dan dijelaskan di lampiran.
+persis. Cara menulisnya dirinci di
+[`lampiran/A-tata-tulis.md`](../lampiran/A-tata-tulis.md).
 
 ### 2.5 Daftar operasi
 
@@ -111,8 +112,9 @@ dari balok, bukan dari pola bisnis, dan dibagi tiga **tingkat**.
 | | `x.s` | Nilai sifat `s` dari hal `x` pada *T*. Bila tidak ada nilai, hasilnya **kosong** (§2.9). Untuk sifat yang banyak nilainya, hasilnya kumpulan, yang boleh tanpa anggota |
 | | `x.a.b` | Ikuti rujukan: nilai sifat `b` dari hal yang dirujuk `x.a` |
 | | `T` | Waktu berlaku yang ditanyakan (§2.7) |
-| | `satuan(n)` | Satuan sebuah angka |
+| | `satuan(n)` | Satuan sebuah angka, sebagai pilihan dari daftar kode satuan ([`03-nilai.md`](03-nilai.md) §2.3) |
 | | nilai tetap | Angka, teks, tanggal, pilihan, atau lama yang ditulis langsung: `10.000.000 IDR`, `manajer`, `1 bulan` |
+| | `sumbangan` | Hanya di aturan hitungan terbuka: kumpulan hasil semua sumbangan untuk `ini`, dari modul yang dipasang (§2.11). Kumpulan ini tidak berurutan |
 | **Kumpulkan** | `semua(K, x: kondisi)` | Semua hal yang tergolong ke konsep `K` atau turunannya pada *T*, dan memenuhi kondisi. Kondisi boleh dihilangkan |
 | | `satu(k)` | Satu-satunya anggota kumpulan `k`. Bila anggotanya tidak tepat satu, tidak dapat dihitung |
 | | `tiap(k, x: u)` | Kumpulan baru: `u` untuk setiap anggota `x` |
@@ -129,7 +131,7 @@ dari balok, bukan dari pola bisnis, dan dibagi tiga **tingkat**.
 | **Hitung** | `+`, `−`, `×`, `÷` | Dengan angka pasti (§2.8) |
 | | `pangkat(a, n)` | `a` pangkat `n`. Bila `n` bukan bilangan bulat, ketelitiannya wajib ditulis: `pangkat(a, n, ke: …)` |
 | | `bulatkan(n, ke: …, cara: …)` | Membulatkan ke kelipatan `ke`. Cara: `biasa` (setengah menjauhi nol), `ke_atas`, `ke_bawah` |
-| | `bagi_habis(total, k, bobot: x: u, ke: …, sisa: …)` | Membagi `total` ke anggota `k` menurut bobotnya, dibulatkan ke kelipatan `ke`, dan jumlah bagiannya **tepat sama** dengan total (§2.8) |
+| | `bagi_habis(total, k, bobot: x: u, ke: …, sisa: …)` | Membagi `total` ke anggota `k` menurut bobotnya, dibulatkan ke kelipatan `ke`, dan jumlah bagiannya **tepat sama** dengan total (§2.8). Hasilnya kumpulan berurutan berisi rekaman `{anggota, bagian}`, satu untuk setiap anggota `k` |
 | **Waktu** | `rentang(a, b)` | Rentang dari `a` sampai **sebelum** `b` (§2.7) |
 | | `selisih(a, b, satuan)` | Lama dari `a` ke `b`, sebagai angka bersatuan lama waktu |
 | | `a + lama`, `a − lama` | Tanggal atau saat yang digeser |
@@ -140,7 +142,7 @@ dari balok, bukan dari pola bisnis, dan dibagi tiga **tingkat**.
 | | `pada(t, u)` | Ungkapan `u` dibaca pada waktu berlaku `t`, bukan pada *T* |
 | | `riwayat(x.s, dalam: r)` | Nilai-nilai sifat yang dicatat `x.s` selama rentang `r`, masing-masing dengan rentang berlakunya, dipotong ke `r` |
 | **Pilih** | `jika … maka … selain itu …` | Hanya cabang yang terpilih yang dihitung |
-| | `=`, `≠`, `<`, `≤`, `>`, `≥` | Perbandingan |
+| | `=`, `≠`, `<`, `≤`, `>`, `≥` | Perbandingan. Dua rekaman sama bila nama bagian-bagiannya sama dan setiap bagiannya sama. Dua kumpulan berurutan sama bila anggotanya sama, dengan urutan yang sama |
 | | `dan`, `atau`, `bukan` | Dibaca dari kiri. Bila sisi kiri sudah menentukan hasilnya, sisi kanan tidak dihitung |
 | | `ada(u)` | Ya bila `u` tidak kosong |
 | | `misalkan nama = u` | Memberi nama pada hasil antara, untuk dipakai di ungkapan berikutnya |
@@ -148,6 +150,7 @@ dari balok, bukan dari pola bisnis, dan dibagi tiga **tingkat**.
 | **Satuan** | `ubah(n, ke: satuan, kurs: …)` | Mengubah satuan. Untuk uang, kursnya diambil dari fakta. Dari satuan ke satuan yang sama, tanpa kurs |
 | **Nilai antara** | `{a: …, b: …}`, `r.a`, `r dengan a = …` | Membuat rekaman, membaca bagiannya, membuat salinan dengan satu bagian diganti |
 | | `[…]`, `tambah_akhir(k, x)` | Membuat kumpulan berurutan, menambah satu anggota di akhir |
+| | `r.mulai`, `r.selesai` | Awal sebuah rentang, dan waktu pertama sesudah rentang itu |
 | **Syarat** | `sebelum(u)` | Ungkapan `u` dibaca seperti sebelum aksi yang sedang diperiksa. Hanya di syarat |
 | | `aksi_ini.pelaku`, `aksi_ini.penyetuju` | Asal-usul aksi yang sedang diperiksa. Hanya di syarat |
 
@@ -193,8 +196,9 @@ dibentuk di aturan, seperti `Sewa.masa` di §2.4.
 
 **Urutan kumpulan.** Kumpulan dari `semua` dan `kelompokkan` tidak punya
 urutan, sehingga `lipat` atasnya wajib menyebut `urut`. Kumpulan dari `deret`,
-`riwayat`, `[…]`, dan `tambah_akhir` sudah berurutan, dan `urut` boleh
-dihilangkan. Ringkasan seperti `jumlah` tidak bergantung pada urutan.
+`riwayat`, `bagi_habis`, `[…]`, dan `tambah_akhir` sudah berurutan, dan `urut`
+boleh dihilangkan. Hasil `bagi_habis` mengikuti urutan kumpulan yang dibagi,
+atau pemecah seri bila kumpulan itu tidak berurutan. Ringkasan seperti `jumlah` tidak bergantung pada urutan.
 
 **Pemecah seri.** Bila dua anggota sama menurut `urut`, urutannya ditentukan
 oleh, berturut-turut:
@@ -383,7 +387,8 @@ sumbangan rudi/penyewaan/sedang_disewa ke Barang.tersedia:
   − jumlah(semua(Sewa, s: s.barang = ini dan T dalam s.masa), s: s.jumlah)
 ```
 
-- Aturan pemilik menyatakan cara sumbangan digabung. Cara gabungnya wajib
+- Aturan pemilik membaca sumbangan dengan operasi `sumbangan`, dan menyatakan
+  cara sumbangan digabung. Cara gabungnya wajib
   tidak bergantung pada urutan: `jumlah`, `terkecil`, `terbesar`,
   `semua_benar`, atau `ada_yang`. Pemilik boleh juga menulis bagiannya
   sendiri di luar sumbangan.
@@ -650,6 +655,8 @@ dijalankan ulang oleh siapa pun.
 - **HITUNG-35.** Sumbangan WAJIB berlaku hanya bagi organisasi yang memasang
   modul penyumbangnya.
 - **HITUNG-36.** Hitungan yang terbuka TIDAK BOLEH ditutup.
+- **HITUNG-49.** `sumbangan` TIDAK BOLEH dipakai di luar aturan sifat hitungan
+  yang terbuka.
 
 **Syarat**
 
@@ -819,9 +826,11 @@ peringkat yang sama dengan sendirinya, tanpa operasi "urutkan".
 
 ## 8. Pertanyaan terbuka
 
-1. **Tata tulis lengkap.** Urutan operator, cara menulis angka dan satuan, dan
-   cara menulis nama lengkap perlu dirinci di lampiran sebelum dokumen ini
-   menjadi usulan.
+1. **Tata tulis lengkap.** Dirinci di
+   [`lampiran/A-tata-tulis.md`](../lampiran/A-tata-tulis.md), yang masih
+   draf. Dokumen ini menjadi usulan bersama lampiran itu. Celah arti yang
+   ditemukan saat menulis tata tulis sudah ditetapkan di sini
+   ([`keputusan/0043`](../keputusan/0043-pelengkap-dari-tata-tulis.md)).
 2. **Riwayat sifat hitungan.** Apakah `riwayat` perlu bisa dipakai untuk sifat
    hitungan? Untuk aturan yang memakai `T`, nilainya bisa berubah setiap saat,
    sehingga riwayatnya tidak selalu bisa ditulis sebagai daftar.

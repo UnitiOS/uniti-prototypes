@@ -43,6 +43,7 @@ Contoh adalah isi, ditulis di modul, dan punya alamat
 | **Aksi** | Untuk contoh terima dan tolak: aksi yang dicoba, dengan fakta-faktanya | wajib untuk contoh terima dan tolak |
 | **Hasil yang diharapkan** | Lihat §2.4 | wajib |
 | **Domain** | Domain asal contoh, misalnya penyewaan atau klinik | wajib untuk kamus |
+| **Zona waktu baku** | Zona yang dipakai untuk membaca tanggal sebagai saat di dalam contoh ([`03-nilai.md`](03-nilai.md), NILAI-10). Bila tidak ditulis, UTC | boleh |
 | **Status** | Berlaku atau diganti (§2.7) | wajib |
 
 Contoh dijalankan dengan **susunan modul versinya sendiri**: modul tempat
@@ -65,6 +66,11 @@ pencatat ([`01-fakta.md`](01-fakta.md), FAKTA-15). Di dalam contoh, waktu
 dicatat ditulis, karena contoh menggambarkan apa yang sudah terjadi. Dengan
 begitu contoh bisa menguji pembacaan pada dua waktu, misalnya pengeluaran yang
 terlambat dicatat.
+
+**Fakta awal tidak diperiksa.** Fakta-fakta awal dianggap sudah tercatat.
+Fakta itu tidak diperiksa oleh syarat maupun oleh sifat wajib, sehingga contoh
+cukup memuat fakta yang dibutuhkan. Yang diperiksa hanya aksi di contoh terima
+dan contoh tolak.
 
 **Aksi boleh diringkas.** Bagian aksi yang tidak penting untuk sebuah contoh
 boleh tidak ditulis. Bagian itu diisi dengan **aksi contoh baku**: pelaku
@@ -237,6 +243,11 @@ adalah dasar teknisnya, apa pun keputusan itu.
   pemrogram.
 - **BUKTI-12.** Hasil yang diharapkan SEBAIKNYA dihitung tanpa menjalankan
   aturan yang dicontohkan.
+- **BUKTI-29.** Contoh yang tidak menyebut zona waktu baku WAJIB dijalankan
+  dengan zona UTC.
+- **BUKTI-30.** Fakta awal sebuah contoh TIDAK BOLEH diperiksa oleh syarat
+  atau sifat wajib. Hanya aksi di contoh terima dan contoh tolak yang
+  diperiksa.
 
 **Kewajiban contoh**
 
@@ -288,23 +299,25 @@ adalah dasar teknisnya, apa pun keputusan itu.
 **Penyewaan: contoh hitung.**
 
 ```
-Contoh      rudi/penyewaan/sewa_tiga_malam
-Macam       hitung
-Nama        Sewa tiga malam
-Penjelasan  Tenda bertarif 50.000 sehari disewa dari 6 sampai 9 Oktober.
-            Tiga malam, jadi totalnya 150.000.
-
-Fakta       semua dicatat 6 Okt 10.00, oleh aksi contoh baku
-  tenda   jenis           Barang            berlaku 1 Okt
-  tenda   tarif_harian    50.000 IDR/hari   berlaku 1 Okt
-  r1      jenis           Sewa              berlaku 6 Okt
-  r1      barang          tenda             berlaku 6 Okt
-  r1      mulai           6 Okt             berlaku 6 Okt
-  r1      selesai         9 Okt             berlaku 6 Okt
-
-Tanya       r1.total_bayar    T: 6 Okt    D: 6 Okt 12.00
-Hasil       150.000 IDR
+contoh rudi/penyewaan/sewa_tiga_malam
+  macam        hitung
+  nama         Sewa tiga malam
+  penjelasan   Tenda bertarif 50.000 sehari disewa dari 6 sampai 9 Oktober.
+               Tiga malam, jadi totalnya 150.000.
+  zona         WIB
+  fakta        dicatat 6 Okt 2026 10.00
+    tenda  jenis         Barang           berlaku 1 Okt 2026
+    tenda  tarif_harian  50.000 IDR/hari  berlaku 1 Okt 2026
+    r1     jenis         Sewa             berlaku 6 Okt 2026
+    r1     barang        tenda            berlaku 6 Okt 2026
+    r1     mulai         6 Okt 2026       berlaku 6 Okt 2026
+    r1     selesai       9 Okt 2026       berlaku 6 Okt 2026
+  tanya        r1.total_bayar   T: 6 Okt 2026   D: 6 Okt 2026 12.00
+  hasil        150.000 IDR
 ```
+
+Fakta-fakta awal dicatat oleh aksi contoh baku. Cara menulis contoh dirinci di
+[`lampiran/A-tata-tulis.md`](../lampiran/A-tata-tulis.md) §2.9.
 
 **Penyewaan: contoh tolak dan contoh terima** untuk syarat `tidak_bentrok`.
 Faktanya sama: tenda unik sudah disewa `r1` untuk 10 sampai 13 Oktober.
@@ -384,8 +397,11 @@ ulang dalam bentuk ini.
    boleh berupa pembuat data, bukan daftar fakta?
 3. **Contoh untuk jembatan.** Apakah jembatan "sama persis" antar dua modul
    perlu dibuktikan dengan contoh?
-4. **Format penyimpanan contoh.** Bentuk tulisan di §4 adalah notasi acuan.
-   Format untuk mesin dijelaskan di lampiran, bersama notasi aturan hitung.
+4. **Format penyimpanan contoh.** Bentuk tulisan di §4 adalah notasi acuan,
+   dirinci di [`lampiran/A-tata-tulis.md`](../lampiran/A-tata-tulis.md) §2.9.
+   Zona waktu baku sebuah contoh dan fakta awal yang tidak diperiksa
+   ditambahkan saat tata tulis ditulis
+   ([`keputusan/0043`](../keputusan/0043-pelengkap-dari-tata-tulis.md)).
 5. **Siapa yang menandai perilaku berubah di kamus.** Untuk kamus, apakah
    penandaan contoh diganti perlu persetujuan lebih dari satu pihak? Dibahas
    bersama tata kelola ([`kajian/01-ekosistem.md`](../kajian/01-ekosistem.md),

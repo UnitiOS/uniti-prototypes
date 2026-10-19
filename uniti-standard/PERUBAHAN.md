@@ -4,6 +4,24 @@ Riwayat versi Standar Uniti. Versi terbaru di atas.
 
 ## v0.1 (sedang ditulis)
 
+**Tata tulis (2026-10-19):** langkah 1 penghitung acuan.
+- `lampiran/A-tata-tulis.md`: notasi acuan untuk aturan, contoh, dan kartu;
+  nilai tetap, satuan [sementara], nama dan alamat, urutan baca, bentuk
+  panggilan setiap operasi, bentuk lengkap dan ringkas, satu fakta per baris
+  di contoh. Aturan TULIS-1 s.d. 21. Daftar satuan sementara memuat
+  1 tahun = 12 bulan.
+- `keputusan/0042`, `0043`.
+- `bentuk/06-aturan-hitung.md`: hasil `bagi_habis`, bagian rentang, sama
+  dengan untuk rekaman dan kumpulan, operasi `sumbangan`, satuan sebagai
+  pilihan. Aturan HITUNG-49.
+- `bentuk/08-bukti.md`: zona waktu baku contoh, fakta awal tidak diperiksa.
+  Aturan BUKTI-29 dan 30.
+- `bentuk/03-nilai.md`: satuan adalah pilihan dari daftar kode.
+- `bentuk/06-aturan-hitung.md`, `bentuk/08-bukti.md`: rujukan ke lampiran A;
+  contoh di `08` §4 ditulis ulang dengan tahun dan zona waktu.
+- `README.md`, `01-istilah.md`: lampiran di peta isi; istilah notasi acuan,
+  pengikat, nama antara, kata kunci, bentuk lengkap dan ringkas.
+
 **Pemeriksaan angka (2026-10-19):** bukan bagian standar.
 - `uji/periksa/01-hitung.md`: 34 kasus uji kertas dihitung ulang oleh agen AI
   terpisah, tanpa melihat aturan dan jawaban. Satu angka salah (P1, tanpa

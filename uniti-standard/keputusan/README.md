@@ -63,3 +63,5 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0039](0039-data-dalam-contoh.md) | Data dalam contoh | 2026-10-19 | diterima |
 | [0040](0040-uji-kesesuaian.md) | Uji kesesuaian untuk implementasi | 2026-10-19 | diterima |
 | [0041](0041-angka-dalam-hitungan.md) | Angka dalam hitungan: pecahan pasti, pembulatan tertulis, satuan ikut dihitung | 2026-10-19 | diterima |
+| [0042](0042-notasi-acuan.md) | Notasi acuan: satu cara menulis aturan, contoh, dan kartu | 2026-10-19 | diterima |
+| [0043](0043-pelengkap-dari-tata-tulis.md) | Tujuh pelengkap arti yang ditemukan saat menulis tata tulis | 2026-10-19 | diterima |
