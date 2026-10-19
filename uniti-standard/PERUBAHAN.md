@@ -4,6 +4,11 @@ Riwayat versi Standar Uniti. Versi terbaru di atas.
 
 ## v0.1 (sedang ditulis)
 
+**Penghitung acuan, langkah 2 (2026-10-19):** bukan bagian standar.
+- `uji/acuan/`: nilai dan operasi dalam Python tanpa pustaka tambahan, dengan
+  79 uji kecil per aturan HITUNG, termasuk lima titik batas dari laporan
+  pemeriksaan angka. 14 temuan tentang hal yang belum diatur standar.
+
 **Tata tulis (2026-10-19):** langkah 1 penghitung acuan.
 - `lampiran/A-tata-tulis.md`: notasi acuan untuk aturan, contoh, dan kartu;
   nilai tetap, satuan [sementara], nama dan alamat, urutan baca, bentuk
