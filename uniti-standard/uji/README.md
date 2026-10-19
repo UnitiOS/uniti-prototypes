@@ -11,6 +11,7 @@ memperbaiki, dan membekukan dokumen di `bentuk/`.
 
 | Macam | Artinya |
 |---|---|
+| **Pemeriksaan angka** | Hasil yang diharapkan dihitung ulang oleh pihak lain, tanpa melihat aturan dan jawabannya |
 | **Uji kertas** | Kasus nyata ditulis dengan bentuk standar di atas kertas, untuk menemukan apa yang tidak bisa ditulis |
 | **Uji acuan** | Kasus dijalankan oleh penghitung acuan, program kecil yang mengikuti standar persis |
 | **Uji skala** | Kasus dijalankan dengan data dalam jumlah besar |
@@ -22,5 +23,6 @@ memperbaiki, dan membekukan dokumen di `bentuk/`.
 | Berkas | Isinya | Macam | Status |
 |---|---|---|---|
 | [`01-hitung.md`](01-hitung.md) | 38 kasus hitungan dari 12 domain | uji kertas | draf |
+| [`periksa/01-hitung.md`](periksa/01-hitung.md) | Pemeriksaan angka uji kertas oleh pemeriksa terpisah | pemeriksaan angka | putaran 1 selesai |
 | `lintas-domain.md` | Bentuk fakta, alamat, nilai, dan konsep di beberapa domain | uji kertas | belum ditulis |
 | `kesesuaian/` | Uji kesesuaian untuk implementasi, per bagian dan per tingkat ([`bentuk/08-bukti.md`](../bentuk/08-bukti.md) §2.9) | uji kesesuaian | belum ditulis |

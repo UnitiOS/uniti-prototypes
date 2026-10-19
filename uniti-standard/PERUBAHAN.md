@@ -4,6 +4,13 @@ Riwayat versi Standar Uniti. Versi terbaru di atas.
 
 ## v0.1 (sedang ditulis)
 
+**Pemeriksaan angka (2026-10-19):** bukan bagian standar.
+- `uji/periksa/01-hitung.md`: 34 kasus uji kertas dihitung ulang oleh agen AI
+  terpisah, tanpa melihat aturan dan jawaban. Satu angka salah (P1, tanpa
+  modul sewa: 7, bukan 8).
+- `uji/01-hitung.md`: angka P1 diperbaiki; kebijakan yang tersirat di K4, K6,
+  dan J3 ditulis jelas.
+
 **Tahap 4, bagian 2 (2026-10-19):** aturan hitung dan bukti.
 - `bentuk/06-aturan-hitung.md`: tiga golongan angka, sifat hitungan, bantu,
   syarat, dan sumbangan; daftar operasi tiga tingkat; nilai antara dan pemecah

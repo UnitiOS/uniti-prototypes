@@ -18,9 +18,11 @@ daftar operasi, tanpa bahasa pemrograman bebas?**
 
 Uji ini **belum membuktikan**:
 
-1. **Kebenaran angka.** Hasil yang diharapkan di sini dihitung oleh penulis
-   uji. Sebelum dipakai sebagai uji resmi, setiap angka harus dihitung ulang
-   oleh pihak lain tanpa melihat aturannya.
+1. **Kebenaran angka, sepenuhnya.** Hasil yang diharapkan di sini sudah
+   dihitung ulang oleh agen AI yang terpisah, tanpa melihat aturan dan jawaban
+   ([`periksa/01-hitung.md`](periksa/01-hitung.md)). Satu angka ternyata salah
+   dan sudah diperbaiki. Pemeriksaan oleh akuntan manusia tetap dianjurkan
+   sebelum kasus ini dipakai sebagai uji resmi.
 2. **Skala.** Belum ada kasus yang dijalankan dengan data besar.
 3. **Kesamaan antarimplementasi.** Belum ada aturan yang dijalankan oleh dua
    implementasi.
@@ -193,7 +195,9 @@ hitungan Aset.nilai_buku : angka (uang, posisi):
 - Nilai buku per 30 Jun 2026: **10.000.002**.
 
 **Catatan.** Ke mana sisa pembulatan diberikan (bulan terakhir, bulan pertama,
-atau tersebar) adalah pilihan isi, dan **harus** dinyatakan. Dua akuntan bisa
+atau tersebar) adalah pilihan isi, dan **harus** dinyatakan. Begitu pula kapan
+satu bulan diakui: di sini penuh sejak tanggal 1-nya, bukan setelah bulan itu
+selesai. Dua akuntan bisa
 memilih cara berbeda; standar memastikan pilihannya tertulis.
 
 #### K5. Alokasi biaya menurut luas · tingkat 1
@@ -226,7 +230,8 @@ akhir, lalu dijumlahkan untuk periode yang sudah dimulai pada T.
 **Hasil yang diharapkan.**
 - Per bulan 833.333; bulan terakhir 833.337.
 - Diakui per 30 Jun 2026 (Februari s.d. Juni): **4.166.665**.
-- Diterima di muka per 30 Jun 2026: **5.833.335**.
+- Belum diakui per 30 Jun 2026: **5.833.335**. Angka ini adalah pendapatan
+  diterima di muka bila seluruh kontrak sudah dibayar di depan.
 
 ### B. Persediaan
 
@@ -250,7 +255,7 @@ sumbangan rudi/penyewaan ke Barang.tersedia:
 
 **Hasil yang diharapkan.** Per 6 Okt: 10 − 3 − 2 = **5**. Per 9 Okt: **7**.
 
-**Catatan.** Organisasi yang tidak memasang modul Rudi mendapat 8 untuk
+**Catatan.** Organisasi yang tidak memasang modul Rudi mendapat 7 untuk
 kedua tanggal itu. Satu penerimaan yang dicatat dua kali di dua modul
 berbeda tetap akan terhitung dua kali. Itu masalah data, bukan bentuk, dan
 tidak bisa dicegah oleh aturan apa pun.
@@ -522,7 +527,9 @@ dibagikan dengan `lipat` di dalamnya, atas cicilan menurut jatuh tempo.
 **Hasil yang diharapkan.** Sesudah pembayaran pertama: C1 lunas, C2 sisa
 500.000. Sesudah pembayaran kedua: C2 lunas, C3 sisa **700.000**.
 
-**Catatan.** Bila staf atau pelanggan **memilih** cicilan mana yang dibayar,
+**Catatan.** Kebijakan di sini mengizinkan cicilan yang belum jatuh tempo
+ikut dilunasi, seperti C3. Kebijakan lain ditulis dengan aturan lain.
+Bila staf atau pelanggan **memilih** cicilan mana yang dibayar,
 itu **penetapan**, dan dicatat sebagai fakta, bukan dihitung.
 
 ### G. Klinik
@@ -785,8 +792,9 @@ Ke-12 mesin hitung yang dicatat di percobaan PoC semuanya tertangani:
 
 ## 7. Langkah berikutnya
 
-1. **Pemeriksaan angka independen.** Setiap hasil yang diharapkan dihitung
-   ulang oleh pihak lain, misalnya akuntan, tanpa melihat aturannya.
+1. **Pemeriksaan angka independen.** Putaran 1 selesai oleh agen AI yang
+   terpisah ([`periksa/01-hitung.md`](periksa/01-hitung.md)). Pemeriksaan
+   oleh akuntan manusia masih dianjurkan.
 2. **Penghitung acuan.** Program kecil yang menjalankan semua kasus persis
    menurut `06-aturan-hitung`.
 3. **Uji skala.** Jutaan fakta buatan; hitung penuh, pembaruan bertahap, dan
