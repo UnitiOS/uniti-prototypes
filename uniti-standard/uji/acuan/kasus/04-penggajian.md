@@ -149,7 +149,7 @@ dengan `bulatkan` dari pustaka.
 
 ```uniti
 modul kertas/g3@v1
-  pakai uniti/hitung@v0
+  pakai uniti/hitung@v1
 
 konsep Karyawan
 konsep Kontrak

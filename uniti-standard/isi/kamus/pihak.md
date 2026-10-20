@@ -11,7 +11,7 @@ Kamus ini belum memuat sifat apa pun. Belum ada sifat pihak yang dipakai
 kasus dari dua domain, termasuk nama ([`isi/README.md`](../README.md) §3).
 
 ```uniti
-modul uniti/pihak@v0
+modul uniti/pihak@v1
 
 konsep Pihak
   label.id     Pihak

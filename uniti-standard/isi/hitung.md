@@ -16,7 +16,7 @@ dijalankan penghitung acuan bersama kasus, dan ujinya ada di
 ## Pustaka
 
 ```uniti
-modul uniti/hitung@v0
+modul uniti/hitung@v1
 
 daftar CaraBulat, tertutup
   label.id     Cara membulatkan
@@ -137,7 +137,7 @@ setiap bantu dicontohkan lewat sifat hitungan.
 
 ```uniti
 modul contoh/pemakai@v1
-  pakai uniti/hitung@v0
+  pakai uniti/hitung@v1
 
 konsep Kelompok
 konsep Data

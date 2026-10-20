@@ -327,15 +327,17 @@ karena keduanya menyentuh alamat yang permanen:
 Bukan penghalang, dan tidak mengubah arti. Dikerjakan bersama terjemahan di
 tahap 8. Daftarnya tertutup:
 
-- **R1.** Rujukan ke `09-kepemilikan` diganti menjadi "diatur di v0.2"
-  (0048).
-- **R2.** Modul `uniti/*` dibekukan sebagai v1, dan rujukan `@v0` di kasus
-  diganti.
+- **R1.** Sudah dikerjakan (0055). Rujukan ke `09-kepemilikan` diganti
+  menjadi "diatur di v0.2" (0048).
+- **R2.** Sudah dikerjakan (0055). Modul `uniti/*` dibekukan sebagai v1, dan
+  rujukan `@v0` di kasus diganti.
 - **R3.** Contoh di 01 §4 menyebut jamnya: "per 6 Oktober pukul 12.00".
   Sudah dikerjakan bersama 0053, karena 01 sedang diubah.
-- **R4.** Contoh lampiran A §4 memakai `barang` dari kamus. Kata "lalu" di
-  lampiran A §2.5 dihapus, supaya tidak terbaca sebagai urutan pencarian.
-- **R5.** 00 §7 mengikuti 0052: uji kesesuaian disusun di tahap 8.
+- **R4.** Sudah dikerjakan (0055). Contoh lampiran A §4 memakai `barang` dari
+  kamus. Kata "lalu" di lampiran A §2.5 dihapus, supaya tidak terbaca sebagai
+  urutan pencarian.
+- **R5.** Sudah dikerjakan (0055). 00 §7 mengikuti 0052: uji kesesuaian
+  disusun di tahap 8.
 
 ### 6.4 Perbaikan dasar
 

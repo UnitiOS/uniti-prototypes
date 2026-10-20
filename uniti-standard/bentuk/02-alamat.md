@@ -40,13 +40,13 @@ Alamat diberikan kepada **isi**:
 
 | Bagian | Artinya |
 |---|---|
-| **‹akar›** **[sementara]** | Awal alamat yang sama untuk seluruh ekosistem. Belum ditentukan (§8) |
+| **‹akar›** **[sementara]** | Awal alamat yang sama untuk seluruh ekosistem. Untuk sementara `https://uniti.example` (§2.5) |
 | **‹pemilik›** | Nama pemilik yang terdaftar di ekosistem, misalnya `rudi`, `kemahceria`, `uniti` |
 | **‹modul›** | Nama modul milik pemilik itu, misalnya `penyewaan` |
 | **‹nama›** | Nama konsep, sifat, daftar pilihan, atau pilihan di dalam modul itu |
 
-Contoh lengkap, dengan akar yang belum ditentukan:
-`‹akar›/rudi/penyewaan/Sewa`.
+Contoh lengkap: `‹akar›/rudi/penyewaan/Sewa`, yang dengan akar sementara
+menjadi `https://uniti.example/rudi/penyewaan/Sewa`.
 
 Tiga pemilik dicadangkan oleh standar: **`standar`** untuk bagian-bagian
 bentuk, **`uniti`** untuk kamus bersama, dan **`contoh`** untuk isi yang
@@ -77,6 +77,21 @@ dibaca oleh sistem mana pun di dunia. Nama dalam bahasa manusia, termasuk
 huruf non-Latin, ditulis sebagai **label** (lihat
 [`04-konsep.md`](04-konsep.md)), dan label boleh berubah kapan saja.
 
+### 2.5 Akar sementara
+
+Domain untuk akar belum ada. Sampai domain itu ada, akarnya
+**`https://uniti.example`**. Akhiran `.example` disediakan khusus untuk contoh
+(RFC 2606) dan tidak bisa dimiliki siapa pun, jadi akar ini tidak mungkin
+tertukar dengan alamat sungguhan.
+
+Supaya akar bisa diganti tanpa menyentuh isi dan fakta, alamat disimpan dan
+ditulis **tanpa akar**, misalnya `rudi/penyewaan/Sewa`. Akar dipasang di
+depannya hanya saat alamat ditulis lengkap, misalnya untuk dibuka (ALAMAT-12).
+Mengganti akar berarti mengganti satu nilai itu saja.
+
+Akar boleh diganti **satu kali**, sebelum v0.1 menjadi stabil. Sesudah itu
+akar tidak pernah berubah lagi, seperti bagian alamat yang lain.
+
 ## 3. Aturan
 
 **Susunan**
@@ -93,7 +108,7 @@ huruf non-Latin, ditulis sebagai **label** (lihat
 **Keunikan dan kepemilikan**
 
 - **ALAMAT-5.** Nama pemilik WAJIB unik di seluruh ekosistem. Cara mendaftarkan
-  dan memegangnya diatur di [`09-kepemilikan.md`](09-kepemilikan.md).
+  dan memegangnya diatur di v0.2 ([`keputusan/0048`](../keputusan/0048-kepemilikan-ke-v02.md)).
 - **ALAMAT-6.** Hanya pemilik yang BOLEH membuat alamat di bawah namanya.
 - **ALAMAT-7.** Nama pemilik `standar`, `uniti`, dan `contoh` dicadangkan, dan
   TIDAK BOLEH didaftarkan oleh pihak lain.
@@ -118,6 +133,16 @@ huruf non-Latin, ditulis sebagai **label** (lihat
 
 - **ALAMAT-12.** Alamat SEBAIKNYA bisa dibuka, oleh manusia maupun mesin, untuk
   menampilkan kartu isinya: arti, label, pemilik, dan versi-versinya.
+
+**Akar**
+
+- **ALAMAT-13.** Alamat di fakta, modul, dan kamus WAJIB disimpan dan ditulis
+  tanpa ‹akar›.
+- **ALAMAT-14.** Implementasi WAJIB memperlakukan ‹akar› sebagai satu nilai
+  untuk seluruh ekosistem, dan memasangnya hanya saat alamat ditulis lengkap.
+- **ALAMAT-15.** **[sementara]** ‹akar› adalah `https://uniti.example`. ‹akar›
+  BOLEH diganti satu kali, sebelum v0.1 menjadi stabil. Sesudah itu ‹akar›
+  TIDAK BOLEH berubah.
 
 ## 4. Contoh
 
@@ -156,6 +181,8 @@ kunjungan sejak versi 1 tetap terbaca.
   mendukung gagasan satu ekosistem dengan semua isinya di bawah satu akar,
   sementara pemegang akar dan lisensinya masih perlu dibahas terpisah.
   ([`keputusan/0010`](../keputusan/0010-susunan-alamat.md))
+- **Alamat ditulis tanpa akar**, supaya akar sementara bisa diganti dengan
+  domain yang sebenarnya tanpa menyentuh satu fakta pun. ([`keputusan/0055`](../keputusan/0055-dikunci-dalam-bahasa-inggris.md))
 
 ## 7. Standar luar
 
@@ -168,9 +195,9 @@ kunjungan sejak versi 1 tetap terbaca.
 
 ## 8. Pertanyaan terbuka
 
-1. **‹akar› [sementara], syarat sebelum v0.1 dibekukan.** Domain apa yang
-   dipakai, siapa yang memegangnya, dan di bawah lisensi apa isi ekosistem
-   dibagikan. Ini bagian dari diskusi tentang Uniti sebagai ekosistem dan
+1. **‹akar› [sementara], syarat sebelum v0.1 stabil.** Domain apa yang
+   menggantikan akar sementara (ALAMAT-15), siapa yang memegangnya, dan di
+   bawah lisensi apa isi ekosistem dibagikan. Ini bagian dari diskusi tentang Uniti sebagai ekosistem dan
    kekayaan intelektualnya.
 2. **Isi pribadi sebuah organisasi.** Apakah modul pribadi memakai akar yang
    sama, atau boleh memakai akar milik organisasi itu sendiri?

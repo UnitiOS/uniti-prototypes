@@ -12,7 +12,7 @@ Hanya jumlah yang wajib. Tanggal dan cara bayar boleh dicatat, tetapi tidak
 wajib, karena tidak semua kasus mencatatnya.
 
 ```uniti
-modul uniti/pembayaran@v0
+modul uniti/pembayaran@v1
 
 konsep Pembayaran
   label.id     Pembayaran

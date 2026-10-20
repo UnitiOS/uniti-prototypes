@@ -88,8 +88,8 @@ hanya membaca kurs bila mata uangnya berbeda.
 
 ```uniti
 modul kertas/k2@v1
-  pakai uniti/hitung@v0
-  pakai uniti/satuan@v0
+  pakai uniti/hitung@v1
+  pakai uniti/satuan@v1
 
 konsep Organisasi
 konsep Penjualan
@@ -246,7 +246,7 @@ bulan terakhir.
 
 ```uniti
 modul kertas/k4@v1
-  pakai uniti/hitung@v0
+  pakai uniti/hitung@v1
 
 konsep Aset
 
@@ -328,7 +328,7 @@ Departemen diurutkan dengan `menurut_anggota` sebelum dibagi, karena
 
 ```uniti
 modul kertas/k5@v1
-  pakai uniti/hitung@v0
+  pakai uniti/hitung@v1
 
 konsep Biaya
 konsep Departemen
@@ -438,7 +438,7 @@ lalu dijumlahkan untuk bulan yang sudah dimulai pada *T*.
 
 ```uniti
 modul kertas/k6@v1
-  pakai uniti/hitung@v0
+  pakai uniti/hitung@v1
 
 konsep Kontrak
 

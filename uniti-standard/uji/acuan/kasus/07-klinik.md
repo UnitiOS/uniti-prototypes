@@ -111,7 +111,7 @@ Waktu tunggu setiap kunjungan dibentuk dulu dengan `tiap`.
 
 ```uniti
 modul kertas/c2@v1
-  pakai uniti/hitung@v0
+  pakai uniti/hitung@v1
 
 konsep Klinik
 konsep Kunjungan

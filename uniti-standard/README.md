@@ -84,7 +84,7 @@ bisa dibandingkan satu sama lain dan mudah dibaca orang maupun mesin:
 
 ```
 # Nama bentuk
-Status: draf | usulan | stabil
+Status: draf | usulan | dikunci | stabil
 
 1. Tujuan          Masalah apa yang diselesaikan bentuk ini (2–3 kalimat)
 2. Definisi        Apa bentuknya, setegas mungkin
@@ -116,6 +116,7 @@ pernah dipakai ulang untuk aturan lain, termasuk bila aturannya kelak dicabut.
 |---|---|
 | **draf** | Sedang ditulis, bebas berubah |
 | **usulan** | Lengkap dan sedang ditinjau |
+| **dikunci** | Usulan yang tidak lagi ditambah. Perubahan hanya untuk penghalang yang ditemukan saat membangun sistem pertama, masing-masing dengan keputusan sendiri ([`keputusan/0052`](keputusan/0052-uji-singkat-lalu-dikunci.md)) |
 | **stabil** | Disetujui. Sejak itu hanya boleh **bertambah**: aturan baru boleh ditambahkan, aturan yang ada tidak diubah artinya dan tidak dihapus |
 
 ### Tanda [sementara]
@@ -134,7 +135,7 @@ Daftar yang bertanda [sementara] saat ini:
 | `bentuk/01-fakta.md` §2.6, FAKTA-23 s.d. 25: penghitaman | Tinjauan hukum perlindungan data; kajian ekosistem, topik D2 |
 | `bentuk/04-konsep.md` §2.8, KONSEP-20: tanda data pribadi | Tinjauan hukum perlindungan data, bersama penghitaman |
 | `bentuk/06-aturan-hitung.md` §2.9 dan §2.15: nilai yang dihitamkan di dalam hitungan dan proyeksi | Mengikuti penghitaman |
-| `bentuk/02-alamat.md`: ‹akar› | Kajian ekosistem, topik C1 ([`kajian/01-ekosistem.md`](kajian/01-ekosistem.md)). Syarat sebelum v0.1 dibekukan |
+| `bentuk/02-alamat.md` §2.5, ALAMAT-15: ‹akar› sementara `https://uniti.example` | Domain yang sebenarnya; kajian ekosistem, topik C1 ([`kajian/01-ekosistem.md`](kajian/01-ekosistem.md)). Diganti satu kali sebelum v0.1 stabil |
 
 ### Mengubah standar
 
@@ -146,6 +147,9 @@ Riwayat versi standar ada di [`PERUBAHAN.md`](PERUBAHAN.md).
 
 ### Bahasa
 
-Standar ditulis dalam **bahasa Indonesia** selama dibentuk, lalu diterjemahkan
-ke **bahasa Inggris** saat stabil. Padanan bahasa Inggris setiap istilah sudah
-dicantumkan sejak awal di [`01-istilah.md`](01-istilah.md).
+Standar ditulis dalam **bahasa Indonesia** selama dibentuk. Saat v0.1 dikunci,
+seluruhnya diterjemahkan ke **bahasa Inggris** dan pindah ke direktorinya
+sendiri. Teks Indonesia ini menjadi arsip
+([`keputusan/0055`](keputusan/0055-dikunci-dalam-bahasa-inggris.md)). Padanan
+bahasa Inggris setiap istilah sudah dicantumkan sejak awal di
+[`01-istilah.md`](01-istilah.md).

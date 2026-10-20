@@ -139,9 +139,9 @@ class Jembatan(unittest.TestCase):
             susun(teks)
 
     def test_pilihan_modul_yang_tidak_dipasang(self):  # HUBUNGAN-5
-        teks = HUBUNGAN.replace("modul klinik-sehat/laporan@v1\n  pakai uniti/pembayaran@v0\n"
+        teks = HUBUNGAN.replace("modul klinik-sehat/laporan@v1\n  pakai uniti/pembayaran@v1\n"
                                 "  pakai klinik-sehat/kasir@v1\n  pakai apotek-ria/kasir@v1\n",
-                                "modul klinik-sehat/laporan@v1\n  pakai uniti/pembayaran@v0\n"
+                                "modul klinik-sehat/laporan@v1\n  pakai uniti/pembayaran@v1\n"
                                 "  pakai klinik-sehat/kasir@v1\n")
         hasil = status(teks)
         self.assertEqual(hasil[("klinik-sehat/laporan/bpjs_gabungan_oktober", "v1")],

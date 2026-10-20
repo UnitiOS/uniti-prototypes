@@ -24,12 +24,12 @@ masuk lewat aturan masuk kamus (§3).
 |---|---|---|---|
 | B1 | `isi/README.md` | Berkas ini: peta isi dan aturan masuk kamus | — |
 | B2 | [`templat-kartu.md`](templat-kartu.md) | Templat kartu konsep, kartu sifat, daftar pilihan, sifat hitungan, syarat, dan bantu, dalam notasi acuan | — |
-| B3 | [`daftar-kode.md`](daftar-kode.md) | Daftar kode luar yang dipakai: mata uang (ISO 4217), satuan (UCUM, hanya yang dipakai), dan bahasa (BCP 47), ditambah daftar besaran | `uniti/satuan@v0` |
-| B4 | [`hitung.md`](hitung.md) | Pustaka hitung, dipindah dari `uji/acuan/pustaka/hitung.md` dan ditulis dalam bentuk lengkap. Aturannya tidak berubah | `uniti/hitung@v0` |
-| B5 | [`kamus/`](kamus/) | Kamus pertama: tiga modul di §4 | `uniti/pihak@v0`, `uniti/barang@v0`, `uniti/pembayaran@v0` |
+| B3 | [`daftar-kode.md`](daftar-kode.md) | Daftar kode luar yang dipakai: mata uang (ISO 4217), satuan (UCUM, hanya yang dipakai), dan bahasa (BCP 47), ditambah daftar besaran | `uniti/satuan@v1` |
+| B4 | [`hitung.md`](hitung.md) | Pustaka hitung, dipindah dari `uji/acuan/pustaka/hitung.md` dan ditulis dalam bentuk lengkap. Aturannya tidak berubah | `uniti/hitung@v1` |
+| B5 | [`kamus/`](kamus/) | Kamus pertama: tiga modul di §4 | `uniti/pihak@v1`, `uniti/barang@v1`, `uniti/pembayaran@v1` |
 | B6 | Uji | Penghitung acuan memeriksa bentuk lengkap, membaca daftar kode, dan menjalankan kasus [`17-kamus.md`](../uji/acuan/kasus/17-kamus.md) | — |
 
-Semua modul isi berversi v0 sampai dibekukan di tahap 7.
+Semua modul isi dibekukan sebagai v1 saat v0.1 dikunci (tahap 8).
 
 ## 3. Aturan masuk kamus
 

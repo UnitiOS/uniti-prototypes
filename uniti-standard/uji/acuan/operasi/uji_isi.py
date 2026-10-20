@@ -49,14 +49,14 @@ class DaftarKode(unittest.TestCase):
             baca("modul a/b@v1\n\ndaftar Kode, kode\n  pilihan:\n    in_i\n")
 
     def test_daftar_kode_tidak_bisa_ditambah_pihak_lain(self):  # NILAI-13
-        lain = "```uniti\nmodul a/b@v1\n  pakai uniti/satuan@v0\n\npilihan eur ke uniti/satuan/Satuan\n```\n"
+        lain = "```uniti\nmodul a/b@v1\n  pakai uniti/satuan@v1\n\npilihan eur ke uniti/satuan/Satuan\n```\n"
         with self.assertRaisesRegex(KesalahanTulisan, "NILAI-13"):
             susun(DAFTAR_KODE, lain)
 
 
 _KURS = """```uniti
 modul a/kurs@v1
-  pakai uniti/satuan@v0
+  pakai uniti/satuan@v1
 
 konsep Tarif
 

@@ -9,7 +9,7 @@ Satuan ikut dihitung: cm × cm × cm ÷ (cm³/kg) = kg.
 
 ```uniti
 modul kertas/x1@v1
-  pakai uniti/hitung@v0
+  pakai uniti/hitung@v1
 
 konsep Layanan
 konsep Paket

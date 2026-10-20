@@ -28,7 +28,7 @@ mencatat bahasa sebagai nilai, jadi daftarnya belum diberi alamat.
 ## 3. Daftar satuan
 
 ```uniti
-modul uniti/satuan@v0
+modul uniti/satuan@v1
 
 daftar Satuan, kode
   label.id     Satuan

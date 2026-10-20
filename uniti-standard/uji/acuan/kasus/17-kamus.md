@@ -20,9 +20,9 @@ jadi keduanya menghitung pembayaran sebagai uang masuk.
 
 ```uniti
 modul kemah-ceria/sewa@v1
-  pakai uniti/pihak@v0
-  pakai uniti/barang@v0
-  pakai uniti/pembayaran@v0
+  pakai uniti/pihak@v1
+  pakai uniti/barang@v1
+  pakai uniti/pembayaran@v1
 
 konsep Sewa
 
@@ -92,8 +92,8 @@ contoh pembayaran_tanpa_jumlah
   hasil        ditolak oleh KONSEP-18, hal b4
 
 modul tunas-bangsa/spp@v1
-  pakai uniti/pihak@v0
-  pakai uniti/pembayaran@v0
+  pakai uniti/pihak@v1
+  pakai uniti/pembayaran@v1
 
 sifat siswa : rujukan Orang
 

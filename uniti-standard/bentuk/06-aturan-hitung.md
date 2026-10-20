@@ -1012,7 +1012,7 @@ peringkat yang sama dengan sendirinya, tanpa operasi "urutkan".
    ([`03-nilai.md`](03-nilai.md) §8)?
 8. **Susunan modul di masa lalu.** Hasil bergantung pada modul yang dipasang.
    Untuk membaca hasil per *D* yang sudah lewat, kapan sebuah modul dipasang
-   perlu tercatat. Dibahas bersama [`09-kepemilikan.md`](09-kepemilikan.md).
+   perlu tercatat. Dibahas bersama kepemilikan, di v0.2 ([`keputusan/0048`](../keputusan/0048-kepemilikan-ke-v02.md)).
 9. **Masa simpan catatan penolakan.** Catatan penolakan bisa memuat data
    pribadi dari aksi yang dicoba. Berapa lama disimpan, dan apakah bisa
    dihitamkan ([`kajian/01-ekosistem.md`](../kajian/01-ekosistem.md), D2)?

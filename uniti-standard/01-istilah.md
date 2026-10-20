@@ -17,8 +17,8 @@ yang disebut di kolom terakhir.
 | **Bentuk** | form | Cara mencatat apa pun, yang sama untuk semua domain. Lapis yang distandarkan secara ketat | `00-prinsip` |
 | **Isi** | content | Apa pun yang ditulis dalam bentuk: konsep, sifat, aturan hitung, contoh. Kamus dan modul adalah isi | `00-prinsip` |
 | **Kamus** | shared vocabulary | Isi yang dipakai bersama oleh banyak organisasi di banyak domain | `isi/README` |
-| **Modul** | module | Satu wadah isi milik satu pemilik, dengan versi. Kamus juga disampaikan sebagai modul | `bentuk/09-kepemilikan` *(sementara)* |
-| **Pemilik** | owner | Pihak yang berhak menulis isi di bawah sebuah alamat | `bentuk/09-kepemilikan` |
+| **Modul** | module | Satu wadah isi milik satu pemilik, dengan versi. Kamus juga disampaikan sebagai modul | v0.2 (`keputusan/0048`) |
+| **Pemilik** | owner | Pihak yang berhak menulis isi di bawah sebuah alamat | v0.2 (`keputusan/0048`) |
 | **Implementasi** | implementation | Perangkat lunak yang melaksanakan standar | `00-prinsip` |
 
 ## Fakta
@@ -74,7 +74,7 @@ yang disebut di kolom terakhir.
 | Istilah | Inggris | Arti | Ditegaskan di |
 |---|---|---|---|
 | **Alamat** | address (IRI) | Nama unik dan permanen untuk sebuah pemilik, modul, konsep, sifat, atau pilihan, yang memuat pemiliknya | `bentuk/02-alamat` |
-| **Akar** *[sementara]* | root | Awal alamat yang sama untuk seluruh ekosistem | `bentuk/02-alamat` |
+| **Akar** *[sementara]* | root | Awal alamat yang sama untuk seluruh ekosistem. Untuk sementara `https://uniti.example` | `bentuk/02-alamat` |
 | **Pilihan** | permissible value | Satu nilai dari sebuah daftar pilihan, dengan alamatnya sendiri | `bentuk/03-nilai` |
 | **Rujukan versi** | version reference | Alamat modul ditambah satu nomor versi yang persis, misalnya `rudi/penyewaan@v3` | `bentuk/02-alamat` |
 | **Draf** | draft | Isi yang sedang ditulis dan belum dibekukan. Belum bagian dari ekosistem | `bentuk/07-perubahan` |
@@ -82,7 +82,7 @@ yang disebut di kolom terakhir.
 | **Membekukan** | seal | Menjadikan sebuah versi tetap, setelah semua pemeriksaannya lulus | `bentuk/07-perubahan` |
 | **Usang** | deprecated | Tanda bahwa sebuah alamat tidak dianjurkan lagi, dengan menyebut penggantinya bila ada | `bentuk/07-perubahan` |
 | **Ditarik** | withdrawn | Tanda bahwa sebuah versi tidak boleh dipakai atau dipasang lagi karena kesalahan serius; tetap terbaca | `bentuk/07-perubahan` |
-| **Memasang** | install | Memakai satu versi modul di sebuah organisasi untuk mencatat dan membaca fakta. Isi dan hubungan sebuah modul hanya berlaku bagi organisasi yang memasangnya | `bentuk/09-kepemilikan` *(sementara)* |
+| **Memasang** | install | Memakai satu versi modul di sebuah organisasi untuk mencatat dan membaca fakta. Isi dan hubungan sebuah modul hanya berlaku bagi organisasi yang memasangnya | v0.2 (`keputusan/0048`) |
 
 ## Isi
 

@@ -158,7 +158,7 @@ tetap lulus.
 
 ```uniti
 modul uniti/penyusutan@v3
-  pakai uniti/hitung@v0
+  pakai uniti/hitung@v1
 
 konsep Aset
 
@@ -207,7 +207,7 @@ contoh penyusutan_februari
   hasil        333.333 IDR
 
 modul uniti/penyusutan@v4
-  pakai uniti/hitung@v0
+  pakai uniti/hitung@v1
 
 konsep Aset
 

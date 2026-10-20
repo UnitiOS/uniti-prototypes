@@ -10,7 +10,7 @@ bulat tanpa satuan.
 
 ```uniti
 modul kertas/j1@v1
-  pakai uniti/hitung@v0
+  pakai uniti/hitung@v1
 
 konsep Pinjaman
 
@@ -48,7 +48,7 @@ Oktober adalah rentang 1 Oktober sampai sebelum 1 November.
 
 ```uniti
 modul kertas/j2@v1
-  pakai uniti/hitung@v0
+  pakai uniti/hitung@v1
 
 konsep Pinjaman
 konsep Pembayaran

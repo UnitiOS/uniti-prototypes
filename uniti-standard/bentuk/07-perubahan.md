@@ -179,6 +179,6 @@ dipindahkan atau diubah.
 
 1. **Di mana penanda usang dan ditarik dicatat.** Pernyataan itu perlu catatan
    milik ekosistem, bukan milik satu organisasi. Dibahas bersama
-   [`09-kepemilikan.md`](09-kepemilikan.md) dan diskusi tentang ekosistem.
+   kepemilikan di v0.2 ([`keputusan/0048`](../keputusan/0048-kepemilikan-ke-v02.md)) dan diskusi tentang ekosistem.
 2. **Perubahan bentuk itu sendiri.** Cara Standar Uniti berubah versinya diatur
-   di [`09-kepemilikan.md`](09-kepemilikan.md).
+   di v0.2 ([`keputusan/0048`](../keputusan/0048-kepemilikan-ke-v02.md)).

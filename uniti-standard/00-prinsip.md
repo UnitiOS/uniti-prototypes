@@ -154,4 +154,4 @@ Padanannya mengikuti kebiasaan dokumen standar internasional (RFC 2119).
 
 Cara membuktikan kesesuaian, berupa sekumpulan uji yang bisa dijalankan siapa
 pun, ditetapkan di [`bentuk/08-bukti.md`](bentuk/08-bukti.md) §2.9. Isi ujinya
-disusun di `uji/` setelah bagian A stabil.
+disusun saat v0.1 dikunci ([`keputusan/0052`](keputusan/0052-uji-singkat-lalu-dikunci.md)).

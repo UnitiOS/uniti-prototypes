@@ -120,7 +120,7 @@ aturan, contoh, parameter, dan nama antara memakai huruf kecil
 
 **Nama singkat dan alamat lengkap.** Sebuah isi boleh disebut dengan nama
 singkatnya (`Sewa`) atau alamat lengkapnya (`rudi/penyewaan/Sewa`). Nama
-singkat dicari di modul tempat tulisan itu berada, lalu di modul-modul yang
+singkat dicari di modul tempat tulisan itu berada dan di modul-modul yang
 dipakainya. Bila nama singkat ditemukan di lebih dari satu modul, alamat
 lengkap wajib dipakai. ‹akar› tidak ditulis.
 
@@ -264,7 +264,7 @@ ALAMAT-11):
 
 ```
 modul rudi/penyewaan@v3
-  pakai uniti/barang@v2
+  pakai uniti/barang@v1
 ```
 
 Semua bagian sesudahnya milik modul itu, sampai ada `modul` berikutnya.
@@ -561,7 +561,7 @@ Yang tidak tertulis di ringkasan ini, dan diatur di teks:
 
 ```
 modul rudi/penyewaan@v3
-  pakai uniti/barang@v2
+  pakai uniti/barang@v1
 
 konsep Sewa
   label.id     Sewa
@@ -570,11 +570,6 @@ konsep Sewa
   termasuk.id  Sewa tenda untuk tiga malam.
   tidak_termasuk.id
                Penjualan tenda, karena barangnya berpindah pemilik.
-
-sifat barang : rujukan Barang
-  label.id     Barang yang disewa
-  arti.id      Barang yang dipakai penyewa selama masa sewa.
-  pribadi      tidak
 
 sifat mulai : tanggal
   label.id     Mulai

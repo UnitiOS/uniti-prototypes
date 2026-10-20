@@ -15,7 +15,7 @@ sebagai `Pembayaran` (KONSEP-12), lengkap dengan sifat-sifat induknya.
 
 ```uniti
 modul klinik-sehat/kasir@v1
-  pakai uniti/pembayaran@v0
+  pakai uniti/pembayaran@v1
 
 konsep PembayaranKunjungan
   label.id     Pembayaran kunjungan
@@ -26,13 +26,13 @@ pilihan bpjs ke uniti/pembayaran/CaraBayar
   sama_persis  apotek-ria/kasir/bpjs
 
 modul apotek-ria/kasir@v1
-  pakai uniti/pembayaran@v0
+  pakai uniti/pembayaran@v1
 
 pilihan bpjs ke uniti/pembayaran/CaraBayar
   label.id     BPJS Kesehatan
 
 modul klinik-sehat/laporan@v1
-  pakai uniti/pembayaran@v0
+  pakai uniti/pembayaran@v1
   pakai klinik-sehat/kasir@v1
   pakai apotek-ria/kasir@v1
 

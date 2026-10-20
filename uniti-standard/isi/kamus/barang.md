@@ -8,7 +8,7 @@ atau biaya produksi, ditulis di modul pemakainya dengan "berlaku untuk"
 ([`04-konsep`](../../bentuk/04-konsep.md) §2.3).
 
 ```uniti
-modul uniti/barang@v0
+modul uniti/barang@v1
 
 konsep Barang
   label.id     Barang

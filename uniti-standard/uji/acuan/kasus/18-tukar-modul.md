@@ -27,7 +27,7 @@ bersama itu.
 
 ```uniti
 modul komunitas-sewa/dasar@v1
-  pakai uniti/barang@v0
+  pakai uniti/barang@v1
 
 konsep Sewa
 konsep Pengembalian
@@ -62,7 +62,7 @@ konsep Pesanan
   induk        Sewa
 
 modul sewakilat/kasir@v1
-  pakai uniti/barang@v0
+  pakai uniti/barang@v1
 
 konsep Booking
 konsep Kembali
@@ -73,7 +73,7 @@ berlaku untuk Kembali:
   booking      wajib
 
 modul kemah-ceria/toko@v1
-  pakai uniti/barang@v0
+  pakai uniti/barang@v1
   pakai komunitas-sewa/dasar@v1
   pakai rudi/penyewaan@v1
   pakai sewapro/kasir@v1

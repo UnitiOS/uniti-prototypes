@@ -11,7 +11,7 @@ ketiganya dicatat pada satu penilaian per siswa dan mata pelajaran.
 
 ```uniti
 modul kertas/e1@v1
-  pakai uniti/hitung@v0
+  pakai uniti/hitung@v1
 
 konsep Siswa
 konsep MataPelajaran
@@ -124,7 +124,7 @@ dicatat sebagai fakta, dan hasilnya ditulis sebagai persen.
 
 ```uniti
 modul kertas/e3@v1
-  pakai uniti/hitung@v0
+  pakai uniti/hitung@v1
 
 konsep Siswa
 

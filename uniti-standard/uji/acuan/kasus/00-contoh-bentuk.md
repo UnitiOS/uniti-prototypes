@@ -10,18 +10,8 @@ Sebagian contoh di dokumen bentuk hanya diceritakan, misalnya contoh terima
 semuanya ditulis sebagai contoh utuh. Hasil yang diharapkan diambil dari
 dokumennya, bukan dari keluaran penghitung (BUKTI-12).
 
-Contoh di lampiran A memakai `uniti/barang@v2`, versi kamus yang dibayangkan.
-Kamus pertama yang sebenarnya ada di [`isi/kamus/`](../../../isi/kamus/), dengan
-versi v0. Jadi modul `uniti/barang@v2` di bawah hanya tumpuan, supaya modul
-penyewaan punya konsep `Barang` untuk dipakai.
-
-## Tumpuan
-
-```uniti
-modul uniti/barang@v2
-
-konsep Barang
-```
+Contoh di lampiran A memakai konsep `Barang` dan sifat `barang` dari kamus
+[`isi/kamus/barang.md`](../../../isi/kamus/barang.md), `uniti/barang@v1`.
 
 ## Penyewaan
 
@@ -29,7 +19,7 @@ Modul dan contoh dari lampiran A §4, tanpa perubahan.
 
 ```uniti
 modul rudi/penyewaan@v3
-  pakai uniti/barang@v2
+  pakai uniti/barang@v1
 
 konsep Sewa
   label.id     Sewa
@@ -38,11 +28,6 @@ konsep Sewa
   termasuk.id  Sewa tenda untuk tiga malam.
   tidak_termasuk.id
                Penjualan tenda, karena barangnya berpindah pemilik.
-
-sifat barang : rujukan Barang
-  label.id     Barang yang disewa
-  arti.id      Barang yang dipakai penyewa selama masa sewa.
-  pribadi      tidak
 
 sifat mulai : tanggal
   label.id     Mulai
@@ -163,7 +148,7 @@ Dua kebijakan dari 06 §4, di modul terpisah yang memakai modul penyewaan.
 ```uniti
 modul contoh/tarif@v1
   pakai rudi/penyewaan@v3
-  pakai uniti/barang@v2
+  pakai uniti/barang@v1
 
 hitungan Sewa.total_bayar_a : angka (uang, bertambah), tertutup:
   pada(ini.masa, ini.barang.tarif_harian) × lama(ini.masa, hari)

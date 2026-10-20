@@ -78,3 +78,4 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0052](0052-uji-singkat-lalu-dikunci.md) | Tahap 7 menjadi uji singkat, lalu v0.1 dikunci, dan sistem pertama dibangun baru | 2026-10-20 | diterima |
 | [0053](0053-membaca-fakta-yang-dibetulkan.md) | Membaca fakta yang riwayatnya dibetulkan | 2026-10-20 | diterima |
 | [0054](0054-pilihan-acuan-ke-teks.md) | Pilihan penghitung acuan yang dipindah ke teks | 2026-10-20 | diterima |
+| [0055](0055-dikunci-dalam-bahasa-inggris.md) | v0.1 dikunci dalam bahasa Inggris, di direktorinya sendiri | 2026-10-20 | diterima |
