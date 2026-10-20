@@ -4,10 +4,8 @@ Dua macam penolakan: oleh aturan bentuk (04 §2.7: KONSEP-6, KONSEP-18,
 NILAI-16) dan oleh syarat (06 §2.12). Fakta awal sebuah contoh tidak
 diperiksa (BUKTI-30); yang diperiksa hanya aksi.
 
-Langkah 2 di 06 §2.12, waktu-waktu sesudah aksi tempat syarat dibaca lagi,
-diuji lebih jauh di langkah 6. Di sini syarat dibaca pada setiap waktu
-berlaku aksi, dan pada setiap waktu berlaku sesudahnya dari fakta tentang
-hal yang disentuh aksi atau hal yang tergolong ke konsep syarat itu.
+Hal dan waktu tempat syarat dibaca: 06 §2.12 langkah 1 sampai 3, HITUNG-38
+dan HITUNG-57 (keputusan 0047).
 """
 
 from __future__ import annotations
@@ -110,39 +108,47 @@ class Pemeriksa:
     # Syarat (06 §2.12)
 
     def _syarat(self) -> list[Penolakan]:
+        # HITUNG-38 dan HITUNG-57 (A18, A31). Syarat yang membaca aksi
+        # dibaca hanya untuk hal yang disentuh aksi, pada waktu berlaku aksi.
+        # Syarat lain dibaca untuk setiap hal dari konsepnya, pada waktu
+        # berlaku aksi dan pada setiap waktu berlaku fakta yang lebih kemudian;
+        # hal yang hasilnya tidak berubah tidak pernah menolak (langkah 3).
         tolak: list[Penolakan] = []
         waktu_aksi = list(dict.fromkeys(f.berlaku for f in self.fakta_aksi))
         awal = min(waktu_aksi, key=self.sesudah.saat)
         disentuh = {f.hal for f in self.fakta_aksi}
+        waktu_lain = waktu_aksi + [
+            f.berlaku for f in self.sesudah.fakta
+            if f.dicatat <= self.aksi.dicatat
+            and self.sesudah.saat(f.berlaku) > self.sesudah.saat(awal)]
+        waktu_lain = sorted(dict.fromkeys(waktu_lain), key=self.sesudah.saat)
         for m in self.terpasang:
             for s in m.isi.values():
                 if not (isinstance(s, Aturan) and s.macam == "syarat"):
                     continue
                 konsep = self.susunan.cari(s.modul, s.konsep, (Konsep,)).alamat
-                hal_konsep = {h for h in self.sesudah.hal_hal()
-                              if any(self.susunan.adalah(f.nilai, konsep, self.terpasang)
-                                     for f in self.sesudah.fakta
-                                     if f.hal == h and f.sifat == JENIS)}
-                waktu = waktu_aksi + [
-                    f.berlaku for f in self.sesudah.fakta
-                    if f.dicatat <= self.aksi.dicatat and (f.hal in disentuh or f.hal in hal_konsep)
-                    and self.sesudah.saat(f.berlaku) > self.sesudah.saat(awal)]
-                waktu = sorted(dict.fromkeys(waktu), key=self.sesudah.saat)
-                for T in waktu:
-                    tolak += self._syarat_pada(s, konsep, T)
+                if membaca_aksi(s.ungkapan):
+                    for T in sorted(waktu_aksi, key=self.sesudah.saat):
+                        tolak += self._syarat_pada(s, konsep, T, disentuh)
+                else:
+                    for T in waktu_lain:
+                        tolak += self._syarat_pada(s, konsep, T)
         return tolak
 
-    def _syarat_pada(self, s: Aturan, konsep: str, T: object) -> list[Penolakan]:
+    def _syarat_pada(self, s: Aturan, konsep: str, T: object,
+                     hanya: set[Hal] | None = None) -> list[Penolakan]:
         tolak = []
         sebelum_ada = set(self.penilai_sebelum.hal_dari(konsep, T))
         for h in self.penilai.hal_dari(konsep, T):
+            if hanya is not None and h not in hanya:
+                continue
             sesudah, alasan = self._baca(self.penilai, s, h, T)
             if sesudah:
                 continue
             # Ditolak bila sebelum aksi bernilai ya atau belum ada (langkah 3).
             # Syarat yang membaca aksi tidak punya nilai sebelum aksi, jadi
-            # dibaca sebagai belum ada (usulan A31, belum diputuskan).
-            if (h in sebelum_ada and not membaca_aksi(s.ungkapan)
+            # dianggap belum ada (HITUNG-57).
+            if (h in sebelum_ada and hanya is None
                     and not self._baca(self.penilai_sebelum, s, h, T)[0]):
                 continue
             tolak.append(Penolakan(s.alamat, h, T, s.modul.nama_lengkap,

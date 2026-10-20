@@ -387,7 +387,8 @@ kasusnya berdiri sendiri, dikurangi sewa yang sedang berjalan.
 
 Uji kertas mengharapkan penolakan menyebut 21 Oktober. Penolakan menyebut waktu
 berlaku tempat syarat dibaca, yaitu waktu berlaku aksi; 21 Oktober adalah
-hari di dalam ungkapan syarat itu, dan tidak sampai ke penolakan (temuan A30).
+hari di dalam ungkapan syarat itu, dan tidak sampai ke penolakan (temuan A30,
+keputusan 0047).
 
 ```uniti
 modul kertas/p4@v1
@@ -464,5 +465,5 @@ contoh stok_kurang_satu_hari
     r2   jumlah   2             berlaku 15 Okt 2026
     r2   mulai    20 Okt 2026   berlaku 15 Okt 2026
     r2   selesai  22 Okt 2026   berlaku 15 Okt 2026
-  hasil        ditolak oleh barang_cukup, hal r2
+  hasil        ditolak oleh barang_cukup, hal r2, pada 15 Okt 2026
 ```

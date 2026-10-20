@@ -1,6 +1,6 @@
 # Penghitung acuan
 
-Status: langkah 5 dari 6 selesai; temuan A1 s.d. A20 ditetapkan di keputusan 0044, kecuali A18; program mengikuti keputusan 0045; temuan yang belum diputuskan digolongkan menurut keputusan 0046
+Status: langkah 6 dari 6 selesai; A18, A30, dan A31 ditetapkan di keputusan 0047; temuan A1 s.d. A20 ditetapkan di keputusan 0044, kecuali A18; program mengikuti keputusan 0045; temuan yang belum diputuskan digolongkan menurut keputusan 0046
 
 Program kecil yang menjalankan aturan hitung **persis** menurut
 [`bentuk/06-aturan-hitung.md`](../../bentuk/06-aturan-hitung.md), membaca
@@ -75,6 +75,7 @@ temuan di bawah), **kesalahan tulisan**, atau **diganti** (BUKTI-21).
 | `pustaka/hitung.md` | Draf pustaka hitung yang pertama, dengan 7 contoh. Pindah ke `isi/` di tahap 6 | 3 |
 | `kasus/00-contoh-bentuk.md` | Contoh dari `06` §4, `08` §4, dan lampiran A §4 | 3 |
 | `kasus/01-keuangan.md` s.d. `13-di-luar-hitungan.md` | 38 kasus uji kertas dari 12 domain, ditulis ulang dalam notasi acuan dengan inti dan pustaka hitung, satu modul per kasus | 4 |
+| `kasus/14-syarat-mundur.md` | Syarat dengan koreksi mundur, dan syarat yang membaca aksi | 6 |
 | `kasus/uji_kasus.py` | Setiap contoh di kasus dan pustaka lulus, dan gagal bila hasil yang diharapkannya diubah | 3 |
 | `percobaan/` | Inti hitung dan pustaka hitung, yang menjadi dasar keputusan 0045, dengan operasi lama sebagai pembanding. Dijalankan terpisah: `python -m percobaan.inti` | — |
 
@@ -87,7 +88,7 @@ temuan di bawah), **kesalahan tulisan**, atau **diganti** (BUKTI-21).
 | 3 | Pembaca dan penilai; contoh di `08` §4 | selesai: 16 contoh lulus, 128 uji lulus sesudah usulan temuan dijalankan. Sesudah keputusan 0045: 23 contoh dan 143 uji lulus |
 | 4 | 38 kasus uji kertas dalam notasi acuan | selesai: 86 contoh lulus. Seluruhnya 109 contoh dan 145 uji lulus |
 | 5 | Contoh batas tambahan | selesai: 10 contoh batas lulus. Seluruhnya 119 contoh dan 145 uji lulus |
-| 6 | Syarat dan perubahan mundur | belum |
+| 6 | Syarat dan perubahan mundur | selesai: 6 contoh lulus sesudah usulan A18 dan A31 dijalankan, lalu ditetapkan di keputusan 0047. Seluruhnya 125 contoh dan 145 uji lulus |
 
 Di langkah 3, contoh yang di dokumen bentuk hanya diceritakan ditulis utuh:
 contoh terima `bersambung_tanpa_bentrok`, contoh tolak dan terima untuk
@@ -164,6 +165,32 @@ berubah. Batasnya diuji pada kedaluwarsa poin Maret, 10 Mar 2027.
 Semua contoh lulus tanpa mengubah program atau standar, dan tidak ada temuan
 baru.
 
+Di langkah 6, 06 §2.12 langkah 2 dan 3 diuji dengan enam contoh di
+`kasus/14-syarat-mundur.md`. Dengan program sebelumnya, tiga contoh gagal:
+
+| Contoh | Yang diharapkan | Program sebelumnya | Temuan |
+|---|---|---|---|
+| `koreksi_mundur_melanggar` | Penerimaan 1 Oktober dikoreksi, stok negatif pada penjualan 5 Oktober: ditolak pada 5 Oktober | Diterima, karena penjualan tidak disentuh koreksi, sehingga 5 Oktober tidak dibaca | A18 |
+| `koreksi_jauh_di_masa_lalu` | Koreksi Januari, stok negatif pada penjualan ketiga sesudahnya: ditolak pada 20 September | Diterima, karena alasan yang sama | A18 |
+| `kecil_sesudah_besar_yang_lama` | Pembelian kecil tanpa penyetuju diterima, walaupun ada pembelian besar yang lama | Ditolak oleh pembelian lama itu, karena syarat dibaca untuk setiap pembelian, dengan penyetuju aksi ini | A18 dan A31 |
+
+Usulan yang dijalankan di `syarat.Pemeriksa._syarat`, lalu ditetapkan di [`keputusan/0047`](../../keputusan/0047-syarat-dan-perubahan-mundur.md):
+
+- **Syarat yang membaca aksi** (`sebelum`, `aksi_ini`) adalah tentang aksi
+  itu sendiri. Ia dibaca hanya untuk hal yang disentuh aksi, pada waktu
+  berlaku aksi, dan sebelum aksi dianggap belum ada (A31).
+- **Syarat lain** dibaca untuk setiap hal dari konsepnya, pada setiap waktu
+  berlaku aksi dan setiap waktu berlaku fakta yang lebih kemudian (A18).
+  Hal atau waktu yang hasilnya sama sebelum dan sesudah aksi tidak pernah
+  menolak (langkah 3), jadi implementasi boleh melewatinya bila bisa
+  membuktikan hasilnya sama.
+
+Dengan usulan itu keenam contoh dan semua kasus lama lulus. Waktu tanpa
+perubahan fakta tetap tidak dibaca; syarat untuk hari-hari seperti itu
+ditulis dengan `deret`, seperti P4. Tidak ada temuan baru. Contoh penolakan
+di 06 §2.12 juga diperbaiki (A30), dan contoh tolak P4 kini menyebut
+waktunya.
+
 ## Temuan
 
 Keadaan yang belum ditetapkan standar, ditemukan saat menulis program. A1
@@ -226,7 +253,7 @@ dan contoh gagal dengan jelas. *D* di contoh itu tetap `20 Mar 2026 12.00`.
 | A15 | Kapan `misalkan` dihitung: lebih dulu dan berurutan, atau hanya saat dipakai. Bedanya terlihat bila nilai `misalkan` tidak dapat dihitung tetapi tidak dipakai, misalnya kurs yang hanya perlu untuk mata uang lain, atau bila dua bagian gagal dengan alasan berbeda (A11) | `hitung.Penilai._misalkan` | Hanya saat dipakai, seperti cabang `jika` dan `kurs` di `ubah` (A13) | ditetapkan: HITUNG-51 |
 | A16 | Satu aksi bisa ditolak beberapa kali oleh syarat yang sama. Di `bentrok_satu_hari`, sewa baru `r2` gagal, tetapi `r1` juga gagal, karena kini ada sewa lain yang beririsan. 08 §2.4 belum menyebut kapan contoh tolak lulus bila penolakannya lebih dari satu. Program: lulus bila semua penolakan oleh syarat yang disebut, dan hal serta waktu yang disebut ada di antara penolakan itu | `contoh._bandingkan_aksi` | Tulis aturan program ini di 08 §2.4 | ditetapkan: BUKTI-32, dengan `bentrok_satu_hari` sebagai contohnya di 08 §4 |
 | A17 | Penggantian atau pengakhiran yang sasarannya kemudian dikoreksi. Contoh: tarif 100 sejak 1 Okt, diganti 150 sejak 1 Nov, lalu tarif 1 Okt dikoreksi menjadi 120. Menurut 01 §2.5 apa adanya, koreksi itu tidak pernah diganti, sehingga pada November ada dua tarif | `hitung.Gudang.berlaku` | Koreksi mengambil tempat sasarannya: penggantian dan pengakhiran atas sasaran itu berlaku juga untuk koreksinya | ditetapkan: 01 §2.5 langkah 3 |
-| A18 | 06 §2.12 langkah 2 membaca syarat lagi pada waktu berlaku sesudah aksi, "tempat fakta tentang hal yang terpengaruh berubah", tetapi hal yang terpengaruh belum didefinisikan dengan cara yang bisa dihitung. Program memakai himpunan yang lebih luas: hal yang disentuh aksi dan semua hal dari konsep syarat itu | `syarat.Pemeriksa._syarat` | Diputuskan sesudah langkah 6 | belum diputuskan; lolos gerbang, langkah 6 (0046) |
+| A18 | 06 §2.12 langkah 2 membaca syarat lagi pada waktu berlaku sesudah aksi, "tempat fakta tentang hal yang terpengaruh berubah", tetapi hal yang terpengaruh belum didefinisikan dengan cara yang bisa dihitung. Program memakai himpunan yang lebih luas: hal yang disentuh aksi dan semua hal dari konsep syarat itu | `syarat.Pemeriksa._syarat` | Syarat yang tidak membaca aksi dibaca untuk setiap hal dari konsepnya, pada waktu berlaku aksi dan setiap waktu berlaku fakta yang lebih kemudian. Diuji di langkah 6 | ditetapkan: 06 §2.12 langkah 2, HITUNG-38 (0047) |
 | A19 | Sifat hitungan ditanyakan untuk hal yang pada *T* belum tergolong ke konsepnya, misalnya total sewa pada *T* sebelum fakta jenis sewanya berlaku | `hitung.Penilai.hitung` | Hasilnya kosong, seperti sifat tanpa fakta | ditetapkan: HITUNG-54 |
 | A20 | Hasil sifat hitungan berbesaran yang berupa nol tanpa satuan, misalnya `jumlah` atas kumpulan kosong untuk total dalam uang. Satuannya tidak bisa ditentukan | `hitung.Penilai._periksa_satu` | Tidak dapat dihitung karena satuan tidak cocok; penulis aturan menulis `0 IDR` bila hasil kosong mungkin terjadi, dan mesin melaporkannya sebelum dibekukan | ditetapkan: HITUNG-55. Laporan sebelum dibekukan belum dijalankan |
 | A21 | `pangkat` yang bukan bilangan bulat untuk angka negatif, misalnya (−2)^0,5, dan untuk angka bersatuan, misalnya akar 4 m² | `operasi.pangkat` | Angka negatif: tidak dapat dihitung, dengan macam alasan baru atau kesalahan tulisan. Bersatuan: boleh bila pangkat setiap satuan menjadi bilangan bulat | tidak berlaku lagi: pangkat pecahan keluar dari inti (0045) |
@@ -238,6 +265,6 @@ dan contoh gagal dengan jelas. *D* di contoh itu tetap `20 Mar 2026 12.00`.
 | A27 | `riwayat` untuk sifat yang banyak nilainya: urutan nilai yang berlaku pada waktu yang sama | `hitung.Penilai._op_riwayat` | Menurut waktu berlaku, lalu waktu dicatat, seperti pembacaan fakta di 01 §2.5 | belum diatur; ditunda (0046) |
 | A28 | HITUNG-52 melaporkan alasan bagian pertama, tetapi hasil `sumbangan` tidak berurutan dan bukan hal, sehingga tidak punya pemecah seri. Bila dua sumbangan tidak dapat dihitung dengan alasan berbeda, alasan mana yang dilaporkan belum ditentukan. Program menghitung sumbangan menurut urutan modul yang dipasang | `hitung.Penilai._sumbangan` | Sumbangan dihitung menurut alamat modulnya, lalu alamat sumbangannya | belum diputuskan; ditunda (0046) |
 | A29 | Sifat yang nilainya kode satuan, misalnya mata uang asal sebuah kurs, belum bisa ditulis. `satuan(n)` menghasilkan pilihan dari daftar kode satuan, tetapi daftar itu belum beralamat, sehingga kartu sifat dan contoh tidak bisa menyebutnya (K2) | `contoh._nilai`, `operasi.satuan_sebagai_pilihan` | Daftar kode satuan diberi alamat saat `isi/daftar-kode` ditulis (tahap 6). Sampai saat itu kurs ditulis sebagai dua angka bersatuan, "1 USD = 16.200 IDR", seperti di K2 | belum diatur; isi, tahap 6 (0046) |
-| A30 | Syarat yang memeriksa hari-hari ke depan dengan `deret` dan `pada` ditolak pada waktu berlaku aksi, bukan pada hari yang gagal. Contoh penolakan di 06 §2.12 menyebut "tenda T4, 21 Oktober", dan uji kertas P4 juga mengharapkan 21 Oktober. Padahal hal yang gagal adalah sewanya, dan 21 Oktober hanya ada di dalam ungkapan syarat. Sewa lain yang memakai hari itu juga ikut gagal | `syarat.Pemeriksa._syarat_pada` | Contoh di 06 §2.12 diperbaiki: sewa dan waktu berlaku aksi. Hari yang gagal bisa dicari pembaca penolakan dengan menghitung syaratnya per hari | belum diputuskan; perbaikan contoh, langkah 6 (0046) |
-| A31 | Nilai syarat sebelum aksi (06 §2.12 langkah 3), untuk syarat yang memakai `sebelum` atau `aksi_ini`. Tanpa aksi, keduanya tidak punya arti. Dulu program berhenti dengan kesalahan tulisan (O3) | `syarat.Pemeriksa._syarat_pada` | Syarat yang membaca aksi dibaca sebagai belum ada sebelum aksi, sehingga aksi ditolak bila sesudahnya tidak. Pembelian besar yang sudah ada lalu diubah tanpa penyetuju tetap ditolak | belum diputuskan: usulan dijalankan sementara; lolos gerbang, langkah 6 (0046) |
+| A30 | Syarat yang memeriksa hari-hari ke depan dengan `deret` dan `pada` ditolak pada waktu berlaku aksi, bukan pada hari yang gagal. Contoh penolakan di 06 §2.12 menyebut "tenda T4, 21 Oktober", dan uji kertas P4 juga mengharapkan 21 Oktober. Padahal hal yang gagal adalah sewanya, dan 21 Oktober hanya ada di dalam ungkapan syarat. Sewa lain yang memakai hari itu juga ikut gagal | `syarat.Pemeriksa._syarat_pada` | Contoh di 06 §2.12 diperbaiki: sewa dan waktu berlaku aksi. Hari yang gagal bisa dicari pembaca penolakan dengan menghitung syaratnya per hari | ditetapkan: contoh penolakan di 06 §2.12 diperbaiki (0047) |
+| A31 | Nilai syarat sebelum aksi (06 §2.12 langkah 3), untuk syarat yang memakai `sebelum` atau `aksi_ini`. Tanpa aksi, keduanya tidak punya arti. Dulu program berhenti dengan kesalahan tulisan (O3) | `syarat.Pemeriksa._syarat_pada` | Syarat yang membaca aksi dibaca sebagai belum ada sebelum aksi, sehingga aksi ditolak bila sesudahnya tidak. Pembelian besar yang sudah ada lalu diubah tanpa penyetuju tetap ditolak. Langkah 6: syarat seperti ini dibaca hanya untuk hal yang disentuh aksi, pada waktu berlaku aksi | ditetapkan: 06 §2.12 langkah 1 dan 3, HITUNG-57 (0047) |
 | A32 | Rujukan yang boleh kosong dibandingkan dengan `=`, misalnya `u.induk_unit = ini` untuk unit teratas. Menurut 06 §2.9 hasilnya tidak dapat dihitung, sehingga seluruh `semua` gagal (O1) | — | Tetap: kosong yang diam-diam dianggap tidak sama bisa menyembunyikan data yang belum dicatat, misalnya penerimaan tanpa kas. Penulis memakai `ada(…) dan …`. Mesin SEBAIKNYA melaporkan perbandingan sifat yang tidak wajib tanpa `ada` sebelum aturan dibekukan, seperti HITUNG-55 | ditetapkan: 06 §2.9. Laporan sebelum dibekukan belum dijalankan |

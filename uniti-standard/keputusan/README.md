@@ -70,3 +70,4 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0044](0044-pelengkap-dari-penghitung-acuan.md) | Pelengkap arti yang ditemukan penghitung acuan | 2026-10-19 | sebagian diganti oleh 0045 |
 | [0045](0045-inti-dan-pustaka-hitung.md) | Inti hitung dan pustaka hitung | 2026-10-19 | diterima |
 | [0046](0046-gerbang-temuan.md) | Gerbang temuan: kapan temuan boleh mengubah bentuk | 2026-10-20 | diterima |
+| [0047](0047-syarat-dan-perubahan-mundur.md) | Hal dan waktu tempat syarat dibaca | 2026-10-20 | diterima |

@@ -490,22 +490,28 @@ Siapa pun boleh menulis syarat untuk konsep milik siapa pun.
 §2.7), syarat diperiksa setelah semua fakta dalam sebuah aksi
 diperhitungkan:
 
-1. Yang diperiksa adalah setiap syarat, untuk setiap hal yang hasilnya bisa
-   berubah karena aksi itu. Hal itu bisa hal yang disentuh langsung, atau hal
-   lain yang terpengaruh, misalnya barang yang stoknya berkurang karena sebuah
-   sewa.
-2. Syarat dibaca pada setiap waktu berlaku yang dinyatakan aksi itu, dan pada
-   setiap waktu berlaku sesudahnya tempat fakta tentang hal yang terpengaruh
-   berubah.
+1. Syarat yang membaca aksi (lihat *Membaca aksi* di bawah) dibaca untuk
+   setiap hal yang disentuh langsung oleh aksi, pada setiap waktu berlaku
+   yang dinyatakan aksi itu.
+2. Syarat lain dibaca untuk setiap hal dari konsepnya, pada setiap waktu
+   berlaku yang dinyatakan aksi itu dan pada setiap waktu berlaku fakta yang
+   lebih kemudian. Dengan begitu koreksi mundur juga diperiksa pada kejadian
+   sesudahnya, misalnya penjualan yang membuat stok negatif karena
+   penerimaan sebelumnya dikoreksi.
 3. Aksi **ditolak seluruhnya** bila ada syarat yang sesudah aksi bernilai
-   tidak, padahal sebelum aksi bernilai ya atau belum ada.
+   tidak, padahal sebelum aksi bernilai ya atau belum ada. Syarat yang
+   membaca aksi tidak punya nilai sebelum aksi, jadi dianggap belum ada.
 4. Syarat yang sudah bernilai tidak sebelum aksi, misalnya karena syarat itu
    baru dipasang, tidak menghalangi aksi. Pelanggaran lama itu dilaporkan
    tersendiri.
 5. Syarat yang tidak dapat dihitung diperlakukan sebagai tidak terpenuhi,
    dengan alasannya.
 
-Syarat untuk masa depan, misalnya stok untuk sewa yang baru dimulai minggu
+Hal dan waktu yang hasilnya sama sebelum dan sesudah aksi tidak pernah
+menolak, jadi implementasi boleh melewatinya bila bisa membuktikan hasilnya
+sama ([`keputusan/0047`](../keputusan/0047-syarat-dan-perubahan-mundur.md)).
+
+Di antara waktu-waktu itu syarat tidak dibaca. Syarat untuk masa depan, misalnya stok untuk sewa yang baru dimulai minggu
 depan, ditulis dengan memeriksa setiap hari dalam rentangnya:
 
 ```
@@ -516,7 +522,8 @@ syarat Sewa.barang_cukup:
 
 **Membaca aksi.** Hanya syarat yang boleh memakai `sebelum(…)`,
 `aksi_ini.pelaku`, dan `aksi_ini.penyetuju`. Dengan itu, perpindahan status
-dan izin cukup ditulis sebagai syarat:
+dan izin cukup ditulis sebagai syarat. Syarat seperti ini adalah tentang aksi
+itu sendiri, sehingga hanya dibaca untuk hal yang disentuh aksi (langkah 1):
 
 ```
 syarat Pembelian.disetujui_bila_besar:
@@ -533,8 +540,8 @@ syarat Pembelian.disetujui_bila_besar:
 |---|---|
 | Syarat yang gagal, dengan alamatnya | `rudi/penyewaan/barang_cukup` |
 | Modul asalnya, dengan versi persis | `rudi/penyewaan@v3` |
-| Hal dan waktu berlaku tempat syarat gagal | tenda T4, 21 Oktober |
-| Pesan penolakan, dan alasan bila syarat tidak dapat dihitung | "Stok tenda tidak cukup pada 21 Oktober" |
+| Hal dan waktu berlaku tempat syarat gagal | sewa R2, 15 Oktober |
+| Pesan penolakan, dan alasan bila syarat tidak dapat dihitung | "Stok barang ini tidak cukup pada sebagian masa sewa." |
 
 Dengan begitu pihak yang ditolak tahu persis kenapa, dan modul siapa yang
 menolaknya.
@@ -756,13 +763,17 @@ dijalankan ulang oleh siapa pun.
 
 - **HITUNG-37.** Syarat WAJIB memiliki kartu dengan alamat, label, arti, satu
   konsep tempat ia berlaku, aturan ya/tidak, dan pesan penolakan.
-- **HITUNG-38.** Syarat WAJIB diperiksa per aksi menurut §2.12. Aksi yang
+- **HITUNG-38.** Syarat WAJIB diperiksa per aksi, untuk hal dan pada waktu
+  berlaku di §2.12 langkah 1 dan 2. Aksi yang
   membuat sebuah syarat bernilai tidak, padahal sebelumnya bernilai ya atau
   belum ada, WAJIB ditolak seluruhnya.
 - **HITUNG-39.** Syarat yang tidak dapat dihitung WAJIB diperlakukan sebagai
   tidak terpenuhi.
 - **HITUNG-40.** `sebelum`, `aksi_ini.pelaku`, dan `aksi_ini.penyetuju` TIDAK
   BOLEH dipakai di luar syarat.
+- **HITUNG-57.** Syarat yang memakai `sebelum` atau `aksi_ini` WAJIB dibaca
+  hanya untuk hal yang disentuh aksi, pada waktu berlaku aksi, dan nilainya
+  sebelum aksi WAJIB dianggap belum ada.
 - **HITUNG-41.** Setiap penolakan WAJIB menyebut syarat dan alamatnya, modul
   asalnya dengan versi persis, hal dan waktu berlaku tempat syarat gagal, dan
   pesan penolakannya.
@@ -947,9 +958,9 @@ peringkat yang sama dengan sendirinya, tanpa operasi "urutkan".
    pustaka hitung bila ada kasus nyata. Urutan menurun dan saringan atas
    kumpulan antara mungkin perlu di inti; keduanya diuji dulu dengan ujian
    masuk inti (§2.5).
-4. **Syarat dan perubahan mundur.** Langkah 2 di §2.12 perlu diuji dengan
-   penghitung acuan, terutama untuk koreksi yang waktu berlakunya jauh di masa
-   lalu.
+4. **Syarat dan perubahan mundur.** Terjawab: diuji penghitung acuan dan
+   ditetapkan di [`keputusan/0047`](../keputusan/0047-syarat-dan-perubahan-mundur.md). Biaya untuk koreksi yang sangat jauh ke
+   belakang termasuk pertanyaan 6.
 5. **Aturan yang berbeda untuk konsep turunan.** Bolehkah konsep turunan
    memakai aturan sendiri untuk sifat hitungan milik induknya?
 6. **Batas sumber daya.** Aturan yang pasti selesai bisa tetap sangat mahal,

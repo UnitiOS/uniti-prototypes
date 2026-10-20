@@ -31,6 +31,29 @@ menjadi isi.
   - `program/` memakai inti. Uji untuk operasi yang keluar dari inti menjadi
     uji pustaka, dengan angka yang sama. 143 uji dan 23 contoh lulus.
 
+**Hal dan waktu tempat syarat dibaca (2026-10-20):** temuan A18, A30, dan
+A31 dari penghitung acuan.
+- `keputusan/0047`.
+- `bentuk/06-aturan-hitung.md`:
+  - §2.12: syarat yang membaca aksi dibaca hanya untuk hal yang disentuh aksi,
+    dan dianggap belum ada sebelum aksi. Syarat lain dibaca untuk setiap hal
+    dari konsepnya, pada waktu berlaku aksi dan setiap waktu berlaku fakta
+    yang lebih kemudian;
+  - §2.12: contoh penolakan diperbaiki;
+  - HITUNG-38 disesuaikan, HITUNG-57 ditambah;
+  - §8 pertanyaan 4 terjawab.
+- `uji/acuan/`: contoh tolak P4 menyebut waktunya; program menyebut aturan
+  yang dijalankannya.
+- `keputusan/README.md`: 0047.
+
+**Syarat dan perubahan mundur dijalankan mesin (2026-10-20):** langkah 6
+penghitung acuan.
+- `uji/acuan/kasus/14-syarat-mundur.md`: 6 contoh untuk koreksi mundur,
+  termasuk koreksi sembilan bulan ke belakang, dan syarat yang membaca aksi.
+  Tiga gagal dengan program sebelumnya (A18, A31).
+- Usulan A18 dan A31 dijalankan sementara di program. Semuanya lulus;
+  seluruhnya 125 contoh dan 145 uji lulus. Standar belum berubah.
+
 **Gerbang temuan (2026-10-20):** batas supaya bentuk tidak terus membesar.
 - `keputusan/0046`: temuan boleh mengubah bentuk hanya bila muncul dari kasus
   dan tentang bentuk. Yang lain menjadi isi, perbaikan contoh, atau ditunda.

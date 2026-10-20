@@ -225,9 +225,8 @@ Uji kertas menulis perpindahan sebagai pasangan `(draf, diajukan)`. Tidak ada
 pasangan di inti; di sini ditulis sebagai rekaman, seperti di lampiran A §5.
 
 Contoh tolak di sini memerlukan nilai syarat sebelum aksi (06 §2.12 langkah
-3), padahal `sebelum(…)` hanya punya arti saat ada aksi. Program menjalankan
-usulan temuan A31: syarat yang membaca aksi dibaca sebagai belum ada sebelum
-aksi.
+3), padahal `sebelum(…)` hanya punya arti saat ada aksi. Syarat yang membaca
+aksi dianggap belum ada sebelum aksi (temuan A31, keputusan 0047).
 
 ```uniti
 modul kertas/o3@v1
