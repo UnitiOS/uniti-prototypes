@@ -31,6 +31,23 @@ menjadi isi.
   - `program/` memakai inti. Uji untuk operasi yang keluar dari inti menjadi
     uji pustaka, dengan angka yang sama. 143 uji dan 23 contoh lulus.
 
+**Uji lintas domain (2026-10-20):** tahap 5.
+- `uji/02-lintas-domain.md`: rencana dan hasil. Empat uji untuk bagian yang
+  belum tersentuh: versi baru, pemakai yang pindah versi, perilaku berubah,
+  dan laporan gabungan lintas modul. Semuanya lulus tanpa bentuk baru.
+- `keputusan/0049`: jembatan ditulis sebagai bagian kartu. Notasi usang dan
+  ditarik, jembatan untuk pilihan di dalam daftar, dan menghapus `berlaku
+  untuk` ditunda.
+- `lampiran/A-tata-tulis.md` §2.8: bagian kartu jembatan, dengan contoh.
+- `uji/acuan/`: pembanding versi `program/versi.py`, pembaca jembatan, kasus
+  15 dan 16. Seluruhnya 136 contoh dan 160 uji lulus.
+- `keputusan/README.md`: 0049.
+
+**Kepemilikan pindah ke v0.2 (2026-10-20):**
+- `keputusan/0048`. Keputusan 0004 sebagian diganti.
+- `README.md`: `09-kepemilikan` ditunda ke v0.2.
+- `uji/01-hitung.md` §7: uji skala dan implementasi kedua di tahap 7.
+
 **Hal dan waktu tempat syarat dibaca (2026-10-20):** temuan A18, A30, dan
 A31 dari penghitung acuan.
 - `keputusan/0047`.

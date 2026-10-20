@@ -1,7 +1,7 @@
 # 0004. Lokasi, bahasa, dan cara meninjau standar
 
 Tanggal: 2026-10-17
-Status: diterima
+Status: sebagian diganti oleh 0048. Kepemilikan pindah dari tahap 4 ke v0.2.
 
 **Latar**
 Standar perlu tempat, bahasa, dan cara kerja sebelum isinya ditulis.

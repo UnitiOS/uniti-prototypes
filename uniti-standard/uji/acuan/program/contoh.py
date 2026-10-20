@@ -48,6 +48,9 @@ class Laporan:
     contoh: str
     status: str        # lulus, gagal, belum diatur, kesalahan tulisan, batas penghitung, diganti
     keterangan: str = ""
+    versi: str = ""
+    diharapkan: str = ""  # bila gagal: hasil yang ditulis di contoh
+    hasil: str = ""       # bila gagal: hasil yang didapat
 
 
 def _rapikan(teks: str) -> str:
@@ -209,7 +212,7 @@ class _Jalan:
         if status == "diganti":
             if "alasan" not in self.bagian:
                 raise KesalahanTulisan(f"{alamat}: contoh diganti wajib menyebut alasan (BUKTI-20)")
-            return Laporan(alamat, "diganti", self.bagian["alasan"].teks())
+            return Laporan(alamat, "diganti", self.bagian["alasan"].teks(), self.modul.versi)
         if status != "berlaku":
             raise KesalahanTulisan(f"{alamat}: status berlaku atau diganti")
         macam = self.bagian["macam"].teks()
@@ -233,16 +236,21 @@ class _Jalan:
             penolakan = periksa(self.susunan, self.terpasang, gudang, fakta_aksi, aksi)
             beda = self._bandingkan_aksi(self.berikut[1], penolakan)
             if beda:
-                return Laporan(alamat, "gagal", beda)
+                return self._gagal(beda)
             gudang = gudang.tambah(fakta_aksi)
             k = 2
         while k < len(self.berikut):
             hasil = self._tanya(self.berikut[k], gudang)
             beda = self._bandingkan_hasil(self.berikut[k + 1], hasil)
             if beda:
-                return Laporan(alamat, "gagal", beda)
+                return self._gagal(beda)
             k += 2
-        return Laporan(alamat, "lulus")
+        return Laporan(alamat, "lulus", versi=self.modul.versi)
+
+    def _gagal(self, beda: tuple[str, str]) -> Laporan:
+        diharapkan, hasil = beda
+        return Laporan(self.contoh.alamat, "gagal", f"diharapkan {diharapkan}, hasilnya {hasil}",
+                       self.modul.versi, diharapkan, hasil)
 
     def _aksi(self, b: Bagian) -> tuple[Aksi, list[Fakta]]:
         """`aksi dicatat …, pelaku x, penyetuju y` (lampiran A §2.9)."""
@@ -287,7 +295,7 @@ class _Jalan:
                           dt.datetime(1970, 1, 1, tzinfo=dt.timezone.utc))
         return penilai.nilai(n, Ling(None, self.modul, nama=dict(self.hal)))
 
-    def _bandingkan_hasil(self, b: Bagian, hasil: object) -> str | None:
+    def _bandingkan_hasil(self, b: Bagian, hasil: object) -> tuple[str, str] | None:
         if b.kata != "hasil":
             raise KesalahanTulisan(f"baris {b.nomor}: seharusnya hasil")
         teks = b.teks()
@@ -305,9 +313,9 @@ class _Jalan:
                 return None
         elif _sama(self._harapan(teks), hasil):
             return None
-        return f"diharapkan {teks}, hasilnya {ditulis}"
+        return teks, ditulis
 
-    def _bandingkan_aksi(self, b: Bagian, penolakan: list[Penolakan]) -> str | None:
+    def _bandingkan_aksi(self, b: Bagian, penolakan: list[Penolakan]) -> tuple[str, str] | None:
         """Contoh tolak lulus bila semua penolakan oleh syarat yang disebut, dan
         hal serta waktu yang disebut ada di antaranya (BUKTI-32)."""
         if b.kata != "hasil":
@@ -315,7 +323,7 @@ class _Jalan:
         teks = b.teks()
         ditulis = "; ".join(map(str, penolakan)) or "diterima"
         if teks == "diterima":
-            return None if not penolakan else f"diharapkan diterima, hasilnya {ditulis}"
+            return None if not penolakan else (teks, ditulis)
         bagian = [x.strip() for x in teks.split(",")]
         if not bagian[0].startswith("ditolak oleh "):
             raise KesalahanTulisan(f"baris {b.nomor}: tulis diterima, atau ditolak oleh …")
@@ -338,7 +346,7 @@ class _Jalan:
                  and any((hal is None or p.hal == hal)
                          and (pada is None or op.sama(p.pada, pada, self.zona))
                          for p in penolakan))
-        return None if cocok else f"diharapkan {teks}, hasilnya {ditulis}"
+        return None if cocok else (teks, ditulis)
 
 
 def _sama(a: object, b: object) -> bool:
@@ -372,14 +380,15 @@ def _tulis(x: object) -> str:
 
 
 def jalankan_contoh(susunan: Susunan, contoh: Contoh) -> Laporan:
+    versi = contoh.modul.versi
     try:
         return _Jalan(susunan, contoh).jalankan()
     except BelumDiatur as e:
-        return Laporan(contoh.alamat, "belum diatur", str(e))
+        return Laporan(contoh.alamat, "belum diatur", str(e), versi)
     except KesalahanTulisan as e:
-        return Laporan(contoh.alamat, "kesalahan tulisan", str(e))
+        return Laporan(contoh.alamat, "kesalahan tulisan", str(e), versi)
     except NotImplementedError as e:
-        return Laporan(contoh.alamat, "batas penghitung", str(e))
+        return Laporan(contoh.alamat, "batas penghitung", str(e), versi)
 
 
 def baca_berkas(*jalur: str | Path) -> Susunan:
@@ -402,9 +411,14 @@ def main(argv: list[str] | None = None) -> int:
     if not jalur:
         print("pakai: python -I -m program.contoh berkas.md …")
         return 2
-    laporan = jalankan(baca_berkas(*jalur))
+    susunan = baca_berkas(*jalur)
+    laporan = jalankan(susunan)
+    alamat = [m.alamat for m in susunan.semua_modul()]
     for lap in laporan:
-        print(f"{lap.status:<18} {lap.contoh}")
+        # Alamat contoh tidak memuat versi (02 §2.3); versinya ditampilkan
+        # bila modulnya terbaca dalam lebih dari satu versi.
+        versi = f" ({lap.versi})" if alamat.count(lap.contoh.rpartition("/")[0]) > 1 else ""
+        print(f"{lap.status:<18} {lap.contoh}{versi}")
         if lap.status != "lulus" and lap.keterangan:
             print(f"{'':<18}   {lap.keterangan}")
     lulus = sum(lap.status == "lulus" for lap in laporan)

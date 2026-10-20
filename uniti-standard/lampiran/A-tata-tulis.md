@@ -287,10 +287,28 @@ ditulis sesudah kata bagian dengan titik: `label.id`, `arti.en`.
 | Induk konsep | `induk` |
 | Tanda data pribadi **[sementara]** | `pribadi ya` atau `pribadi tidak` |
 | Pesan penolakan syarat | `pesan.‹bahasa›` |
+| Jembatan | `sama_persis`, `lebih_luas`, `lebih_sempit`, atau `mirip`, lalu alamat lengkap isi Uniti atau IRI lengkap |
 | Aturan, di bentuk lengkap | `aturan:`, lalu ungkapannya di baris-baris berikutnya |
 
 Bagian yang boleh muncul lebih dari sekali, seperti `termasuk`, ditulis
 berulang.
+
+**Jembatan** ([`05-hubungan.md`](../bentuk/05-hubungan.md) §2.5) ditulis di
+kartu isi asalnya: kartu konsep, kartu sifat, atau pilihan yang ditulis
+dengan baris kepala `pilihan … ke …`. Tujuannya alamat lengkap, karena
+biasanya isi di modul yang tidak dipakai, atau IRI lengkap untuk standar luar
+(HUBUNGAN-8):
+
+```
+pilihan bpjs ke uniti/pembayaran/CaraBayar
+  label.id     BPJS Kesehatan
+  sama_persis  apotek-ria/kasir/bpjs
+
+konsep Kelas
+  mirip        https://schema.org/Course
+  catatan.id   Di schema.org, Course adalah mata pelajaran; di sini Kelas
+               adalah kelompok siswa.
+```
 
 **Baris kepala:**
 

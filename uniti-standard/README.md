@@ -53,7 +53,7 @@ bahasa dan kata-kata itu. Penjelasan lengkapnya ada di
 | `bentuk/06-aturan-hitung.md` | Sifat hitungan, inti dan pustaka hitung, syarat, proyeksi | draf; uji kertasnya di [`uji/01-hitung.md`](uji/01-hitung.md) |
 | `bentuk/07-perubahan.md` | Cara berubah tanpa merusak yang lama | draf |
 | `bentuk/08-bukti.md` | Contoh sebagai kontrak, dan uji kesesuaian | draf |
-| `bentuk/09-kepemilikan.md` | Siapa boleh menulis apa, dan cara bentuk berubah | ditunda, menunggu [`kajian/01-ekosistem.md`](kajian/01-ekosistem.md) |
+| `bentuk/09-kepemilikan.md` | Siapa boleh menulis apa, dan cara bentuk berubah | ditunda ke v0.2, menunggu [`kajian/01-ekosistem.md`](kajian/01-ekosistem.md) ([`keputusan/0048`](keputusan/0048-kepemilikan-ke-v02.md)) |
 | `lampiran/A-tata-tulis.md` | Notasi acuan: cara menulis aturan, contoh, dan kartu | draf |
 | `isi/` | Kamus pertama, templat kartu konsep, daftar kode | belum ditulis |
 | `uji/` | Uji kertas dan uji lainnya; bukan bagian standar ([`uji/README.md`](uji/README.md)) | `01-hitung` draf |

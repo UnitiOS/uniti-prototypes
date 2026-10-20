@@ -1,6 +1,6 @@
 # Penghitung acuan
 
-Status: langkah 6 dari 6 selesai; A18, A30, dan A31 ditetapkan di keputusan 0047; temuan A1 s.d. A20 ditetapkan di keputusan 0044, kecuali A18; program mengikuti keputusan 0045; temuan yang belum diputuskan digolongkan menurut keputusan 0046
+Status: langkah 6 dari 6 selesai, ditambah uji tahap 5 (keputusan 0049); A18, A30, dan A31 ditetapkan di keputusan 0047; temuan A1 s.d. A20 ditetapkan di keputusan 0044, kecuali A18; program mengikuti keputusan 0045; temuan yang belum diputuskan digolongkan menurut keputusan 0046
 
 Program kecil yang menjalankan aturan hitung **persis** menurut
 [`bentuk/06-aturan-hitung.md`](../../bentuk/06-aturan-hitung.md), membaca
@@ -71,11 +71,13 @@ temuan di bawah), **kesalahan tulisan**, atau **diganti** (BUKTI-21).
 | `program/hitung.py` | Penilai: fakta pada (*T*, *D*) dengan keenam ragam, `semua`, `pada`, `riwayat`, `lipat`, rekursi, sumbangan, pemeriksaan hasil sifat hitungan | 3 |
 | `program/syarat.py` | Pemeriksaan aksi oleh aturan bentuk dan syarat: terima atau tolak | 3 dan 6 |
 | `program/contoh.py` | Menjalankan contoh dan membandingkan hasil persis | 3 |
-| `operasi/` | Uji kecil per aturan HITUNG dan TULIS, termasuk titik batas, dan uji pustaka hitung | 2 dan 3 |
+| `program/versi.py` | Membandingkan dua versi sebuah modul: tambah, ubah, alamat yang hilang, arti yang berubah, sifat yang menjadi wajib, dan perilaku berubah | tahap 5 |
+| `operasi/` | Uji kecil per aturan HITUNG dan TULIS, termasuk titik batas, uji pustaka hitung, dan uji pembanding versi dan jembatan | 2, 3, dan tahap 5 |
 | `pustaka/hitung.md` | Draf pustaka hitung yang pertama, dengan 7 contoh. Pindah ke `isi/` di tahap 6 | 3 |
 | `kasus/00-contoh-bentuk.md` | Contoh dari `06` §4, `08` §4, dan lampiran A §4 | 3 |
 | `kasus/01-keuangan.md` s.d. `13-di-luar-hitungan.md` | 38 kasus uji kertas dari 12 domain, ditulis ulang dalam notasi acuan dengan inti dan pustaka hitung, satu modul per kasus | 4 |
 | `kasus/14-syarat-mundur.md` | Syarat dengan koreksi mundur, dan syarat yang membaca aksi | 6 |
+| `kasus/15-perubahan.md`, `kasus/16-hubungan.md` | Versi baru, pemakai yang pindah versi, perilaku berubah, dan laporan gabungan lintas modul | tahap 5 ([`uji/02-lintas-domain.md`](../02-lintas-domain.md)) |
 | `kasus/uji_kasus.py` | Setiap contoh di kasus dan pustaka lulus, dan gagal bila hasil yang diharapkannya diubah | 3 |
 | `percobaan/` | Inti hitung dan pustaka hitung, yang menjadi dasar keputusan 0045, dengan operasi lama sebagai pembanding. Dijalankan terpisah: `python -m percobaan.inti` | — |
 

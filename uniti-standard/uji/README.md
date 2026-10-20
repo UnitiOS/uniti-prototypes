@@ -25,5 +25,5 @@ memperbaiki, dan membekukan dokumen di `bentuk/`.
 | [`01-hitung.md`](01-hitung.md) | 38 kasus hitungan dari 12 domain | uji kertas | draf |
 | [`periksa/01-hitung.md`](periksa/01-hitung.md) | Pemeriksaan angka uji kertas oleh pemeriksa terpisah | pemeriksaan angka | putaran 1 selesai |
 | [`acuan/`](acuan/README.md) | Penghitung acuan: program yang menjalankan aturan hitung persis menurut standar, termasuk ke-38 kasus uji kertas, titik batasnya, dan syarat dengan koreksi mundur | uji acuan | langkah 6 dari 6 selesai |
-| `lintas-domain.md` | Bentuk fakta, alamat, nilai, dan konsep di beberapa domain | uji kertas | belum ditulis |
+| [`02-lintas-domain.md`](02-lintas-domain.md) | Tahap 5: bagian bentuk yang belum teruji, terutama perubahan, hubungan, dan kontrak antarversi | uji acuan | selesai |
 | `kesesuaian/` | Uji kesesuaian untuk implementasi, per bagian dan per tingkat ([`bentuk/08-bukti.md`](../bentuk/08-bukti.md) §2.9) | uji kesesuaian | belum ditulis |

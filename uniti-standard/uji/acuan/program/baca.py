@@ -740,6 +740,8 @@ class Isi:
     nama: str
     modul: "Modul" = field(repr=False)
     nomor: int = 0
+    # Jembatan di kartu (04 §2.1, 05 §2.5): (hubungan, alamat tujuan).
+    jembatan: list[tuple[str, str]] = field(default_factory=list)
 
     @property
     def alamat(self) -> str:
@@ -886,6 +888,9 @@ def _jenis(teks: str, nomor: int, antara: bool) -> tuple[JenisNilai, list[str]]:
 
 
 _MODUL = re.compile(r"^([a-z0-9-]+/[a-z0-9-]+)@(\S+)$")
+JEMBATAN = ("sama_persis", "lebih_luas", "lebih_sempit", "mirip")
+_ALAMAT_ISI = re.compile(r"^[a-z0-9-]+/[a-z0-9-]+/[A-Za-z][A-Za-z0-9_]*$")
+_IRI = re.compile(r"^[a-z][a-z0-9+.-]*://\S+$")
 _KEPALA = {
     "konsep": re.compile(r"^konsep ([A-Z][A-Za-z0-9]*)$"),
     "sifat": re.compile(r"^sifat ([a-z][a-z0-9_]*) : (.+)$"),
@@ -898,6 +903,21 @@ _KEPALA = {
     "sumbangan": re.compile(r"^sumbangan (\S+) ke (\S+)\.([a-z][a-z0-9_]*)$"),
     "contoh": re.compile(r"^contoh (\S+)$"),
 }
+
+
+def _jembatan(kartu: list[Bagian]) -> list[tuple[str, str]]:
+    """Bagian kartu `sama_persis ‹alamat›` dan sejenisnya (lampiran A §2.8).
+    Tujuannya alamat isi Uniti, atau IRI lengkap untuk standar luar
+    (HUBUNGAN-8)."""
+    hasil = []
+    for b in kartu:
+        if b.kata in JEMBATAN:
+            tujuan = b.teks()
+            if not (_ALAMAT_ISI.match(tujuan) or _IRI.match(tujuan)):
+                raise KesalahanTulisan(
+                    f"baris {b.nomor}: jembatan menunjuk alamat lengkap atau IRI (HUBUNGAN-8)")
+            hasil.append((b.kata, tujuan))
+    return hasil
 
 
 def _nama_di_modul(tulisan: str, modul: Modul, nomor: int) -> str:
@@ -960,24 +980,26 @@ class _Pembaca:
         if jenis == "konsep":
             kartu = _bagian_bagian(badan)
             induk = next((b.isi for b in kartu if b.kata == "induk"), None)
-            modul.tambah(Konsep(m.group(1), modul, n, induk))
+            modul.tambah(Konsep(m.group(1), modul, n, _jembatan(kartu), induk))
         elif jenis == "sifat":
             jn, tanda = _jenis(m.group(2), n, antara=False)
             if set(tanda) - {"banyak"}:
                 raise KesalahanTulisan(f"baris {n}: sifat tidak terbuka atau tertutup")
-            kartu = {b.kata: b.teks() for b in _bagian_bagian(badan)}
+            bagian = _bagian_bagian(badan)
+            kartu = {b.kata: b.teks() for b in bagian}
             pribadi = {"ya": True, "tidak": False}.get(kartu.get("pribadi"))
-            modul.tambah(Sifat(m.group(1), modul, n, jn, pribadi))
+            modul.tambah(Sifat(m.group(1), modul, n, _jembatan(bagian), jn, pribadi))
         elif jenis == "daftar":
-            daftar = Daftar(m.group(1), modul, n, m.group(2) == "terbuka")
+            daftar = Daftar(m.group(1), modul, n, terbuka=m.group(2) == "terbuka")
             for b in _bagian_bagian(badan):
                 if b.kata == "pilihan:":
                     daftar.pilihan.extend(x.isi for x in b.lanjutan)
             modul.tambah(daftar)
             for p in daftar.pilihan:
-                modul.tambah(PilihanIsi(p, modul, n, daftar.nama))
+                modul.tambah(PilihanIsi(p, modul, n, daftar=daftar.nama))
         elif jenis == "pilihan":
-            modul.tambah(PilihanIsi(m.group(1), modul, n, m.group(2)))
+            modul.tambah(PilihanIsi(m.group(1), modul, n, _jembatan(_bagian_bagian(badan)),
+                                    m.group(2)))
         elif jenis == "berlaku":
             sifat = []
             for b in _bagian_bagian(badan):
@@ -988,17 +1010,17 @@ class _Pembaca:
         elif jenis == "aturan":
             self._aturan(modul, m, ringkas, badan, n)
         elif jenis == "sumbangan":
-            aturan = Aturan(_nama_di_modul(m.group(1), modul, n), modul, n, "sumbangan",
+            aturan = Aturan(_nama_di_modul(m.group(1), modul, n), modul, n, macam="sumbangan",
                             ke=(m.group(2), m.group(3)))
             aturan.ungkapan, aturan.pesan = self._ungkapan(ringkas, badan, n)
             modul.tambah(aturan)
         elif jenis == "contoh":
             modul.tambah(Contoh(_nama_di_modul(m.group(1), modul, n), modul, n,
-                                _bagian_bagian(badan)))
+                                bagian=_bagian_bagian(badan)))
 
     def _aturan(self, modul: Modul, m: re.Match, ringkas: bool, badan: list[Baris], n: int) -> None:
         macam, konsep, nama, parameter, hasil = m.groups()
-        aturan = Aturan(nama, modul, n, macam, konsep)
+        aturan = Aturan(nama, modul, n, macam=macam, konsep=konsep)
         if parameter is not None:
             aturan.parameter = tuple(p.strip() for p in parameter.split(","))
             for p in aturan.parameter:

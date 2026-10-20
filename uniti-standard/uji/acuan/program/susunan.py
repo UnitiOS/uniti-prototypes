@@ -21,6 +21,27 @@ class Susunan:
             if (m.alamat, m.versi) in self._modul:
                 raise KesalahanTulisan(f"modul {m.nama_lengkap} ditulis dua kali")
             self._modul[(m.alamat, m.versi)] = m
+        self._periksa_jembatan()
+
+    def _periksa_jembatan(self) -> None:
+        """Jembatan ke isi Uniti yang modulnya terbaca: isinya wajib ada, dan
+        sama macamnya (HUBUNGAN-12). Jembatan ke modul yang tidak terbaca, dan
+        ke standar luar, tidak bisa diperiksa di sini."""
+        for m in self._modul.values():
+            for isi in m.isi.values():
+                for hubungan, tujuan in isi.jembatan:
+                    if "://" in tujuan:
+                        continue
+                    alamat, _, nama = tujuan.rpartition("/")
+                    versi = [x for x in self._modul.values() if x.alamat == alamat]
+                    if not versi:
+                        continue
+                    lain = [x.isi[nama] for x in versi if nama in x.isi]
+                    if not lain:
+                        raise KesalahanTulisan(f"{isi.alamat}: {hubungan} {tujuan} tidak ada")
+                    if any(type(x) is not type(isi) for x in lain):
+                        raise KesalahanTulisan(
+                            f"{isi.alamat}: {hubungan} {tujuan} bukan isi yang sama macamnya (HUBUNGAN-12)")
 
     def semua_modul(self) -> list[Modul]:
         return list(self._modul.values())

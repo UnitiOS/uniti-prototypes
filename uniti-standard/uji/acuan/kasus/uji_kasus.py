@@ -36,8 +36,17 @@ def laporan(teks, berkas):
     lain = [m for p in PUSTAKA if p != berkas
             for m in baca(p.read_text(encoding="utf-8"), markdown=True)]
     alamat = {m.alamat for m in sendiri}
-    return {lap.contoh: lap for lap in jalankan(Susunan(sendiri + lain))
+    return {(lap.contoh, lap.versi): lap for lap in jalankan(Susunan(sendiri + lain))
             if lap.contoh.rpartition("/")[0] in alamat}
+
+
+def _diganti(teks, posisi, asli):
+    """Hasil di contoh yang diganti tidak dijalankan lagi (BUKTI-21), jadi
+    mengubahnya tidak membuat contoh itu gagal."""
+    nama = re.findall(r"^contoh (\S+)$", teks[:posisi], re.MULTILINE)[-1]
+    alamat, versi = re.findall(r"^modul (\S+)@(\S+)$", teks[:posisi], re.MULTILINE)[-1]
+    lap = asli.get((f"{alamat}/{nama}", versi))
+    return lap is not None and lap.status == "diganti"
 
 
 class Kasus(unittest.TestCase):
@@ -55,6 +64,8 @@ class Kasus(unittest.TestCase):
             teks = berkas.read_text(encoding="utf-8")
             asli = laporan(teks, berkas)
             for m in _HASIL.finditer(teks):
+                if _diganti(teks, m.start(), asli):
+                    continue
                 salah = next(ganti for pola, ganti in _SALAH if pola.match(m.group(2)))
                 ubah = teks[:m.start(2)] + salah + teks[m.end(2):]
                 beda = [(alamat, lap.status) for alamat, lap in laporan(ubah, berkas).items()

@@ -27,7 +27,7 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0001](0001-standar-dulu.md) | Standar dulu, perangkat lunak mengikuti | 2026-10-17 | diterima |
 | [0002](0002-bentuk-tetap-isi-bebas.md) | Bentuk tetap, isi bebas; tiga lapis | 2026-10-17 | diterima |
 | [0003](0003-standar-luar.md) | Standar sendiri, dengan tiga cara berhubungan dengan standar luar | 2026-10-17 | diterima |
-| [0004](0004-cara-menulis.md) | Lokasi, bahasa, dan cara meninjau standar | 2026-10-17 | diterima |
+| [0004](0004-cara-menulis.md) | Lokasi, bahasa, dan cara meninjau standar | 2026-10-17 | sebagian diganti oleh 0048 |
 | [0005](0005-fakta-tanpa-waktu-selesai.md) | Fakta tidak punya waktu selesai | 2026-10-17 | diterima |
 | [0006](0006-ragam-fakta.md) | Enam ragam fakta, diturunkan dari dua pertanyaan | 2026-10-17 | diterima |
 | [0007](0007-asal-usul.md) | Asal-usul: bagiannya bentuk, pilihannya isi | 2026-10-17 | diterima |
@@ -71,3 +71,5 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0045](0045-inti-dan-pustaka-hitung.md) | Inti hitung dan pustaka hitung | 2026-10-19 | diterima |
 | [0046](0046-gerbang-temuan.md) | Gerbang temuan: kapan temuan boleh mengubah bentuk | 2026-10-20 | diterima |
 | [0047](0047-syarat-dan-perubahan-mundur.md) | Hal dan waktu tempat syarat dibaca | 2026-10-20 | diterima |
+| [0048](0048-kepemilikan-ke-v02.md) | Kepemilikan pindah ke v0.2 | 2026-10-20 | diterima |
+| [0049](0049-pelengkap-dari-uji-lintas-domain.md) | Pelengkap dari uji lintas domain | 2026-10-20 | diterima |
