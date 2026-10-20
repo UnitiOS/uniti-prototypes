@@ -3,8 +3,9 @@
 Tahap 5, uji U4 ([`uji/02-lintas-domain.md`](../../02-lintas-domain.md)),
 dari contoh klinik dan kasir di 05 §4.
 
-Kamus punya daftar terbuka `CaraBayar`. Klinik Sehat dan Apotek Ria
-masing-masing menambah pilihan `bpjs` ke daftar itu, di modulnya sendiri.
+Kamus pembayaran ([`isi/kamus/pembayaran.md`](../../../isi/kamus/pembayaran.md))
+punya daftar terbuka `CaraBayar`. Klinik Sehat dan Apotek Ria masing-masing
+menambah pilihan `bpjs` ke daftar itu, di modulnya sendiri.
 Klinik Sehat menyatakan pilihannya **sama persis** dengan pilihan apotek.
 Jembatan itu hanya keterangan (HUBUNGAN-9). Laporan gabungan keduanya
 dihitung dengan aturan hitung yang menyebut kedua pilihan.
@@ -13,26 +14,8 @@ Klinik juga punya konsep turunan, `PembayaranKunjungan`, yang ikut terbaca
 sebagai `Pembayaran` (KONSEP-12), lengkap dengan sifat-sifat induknya.
 
 ```uniti
-modul uniti/pembayaran@v1
-
-konsep Pembayaran
-
-daftar CaraBayar, terbuka
-  pilihan:
-    tunai
-    transfer
-
-sifat cara_bayar : pilihan CaraBayar
-sifat jumlah : angka (uang, bertambah)
-sifat tanggal : tanggal
-
-berlaku untuk Pembayaran:
-  cara_bayar   wajib
-  jumlah       wajib
-  tanggal      wajib
-
 modul klinik-sehat/kasir@v1
-  pakai uniti/pembayaran@v1
+  pakai uniti/pembayaran@v0
 
 konsep PembayaranKunjungan
   label.id     Pembayaran kunjungan
@@ -43,13 +26,13 @@ pilihan bpjs ke uniti/pembayaran/CaraBayar
   sama_persis  apotek-ria/kasir/bpjs
 
 modul apotek-ria/kasir@v1
-  pakai uniti/pembayaran@v1
+  pakai uniti/pembayaran@v0
 
 pilihan bpjs ke uniti/pembayaran/CaraBayar
   label.id     BPJS Kesehatan
 
 modul klinik-sehat/laporan@v1
-  pakai uniti/pembayaran@v1
+  pakai uniti/pembayaran@v0
   pakai klinik-sehat/kasir@v1
   pakai apotek-ria/kasir@v1
 

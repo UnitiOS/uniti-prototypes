@@ -32,7 +32,7 @@ from program.nilai import (
 from . import lama
 
 FOLDER = Path(__file__).parent
-PUSTAKA = FOLDER.parent / "pustaka" / "hitung.md"
+PUSTAKA = FOLDER.parents[2] / "isi" / "hitung.md"
 
 
 # --- Pembanding -------------------------------------------------------------
@@ -169,7 +169,7 @@ def bandingkan_semua(b: Pembanding, hal: list[Hal], putaran: int = 400) -> None:
             return kurs
         b.catat("ubah", (str(harga), "IDR", "kurs" if kurs_ada else "tanpa kurs"),
                 hasil(lambda: lama.ubah(harga, idr, kurs_bawaan)),
-                b.pustaka_("ubah_uang", harga, Pilihan(op.DAFTAR_SATUAN + "/IDR"),
+                b.pustaka_("ubah_uang", harga, Pilihan(op.MODUL_SATUAN + "/IDR"),
                            kurs if kurs_ada else KOSONG))
 
         # bagi_habis

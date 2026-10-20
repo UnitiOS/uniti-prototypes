@@ -55,7 +55,7 @@ bahasa dan kata-kata itu. Penjelasan lengkapnya ada di
 | `bentuk/08-bukti.md` | Contoh sebagai kontrak, dan uji kesesuaian | draf |
 | `bentuk/09-kepemilikan.md` | Siapa boleh menulis apa, dan cara bentuk berubah | ditunda ke v0.2, menunggu [`kajian/01-ekosistem.md`](kajian/01-ekosistem.md) ([`keputusan/0048`](keputusan/0048-kepemilikan-ke-v02.md)) |
 | `lampiran/A-tata-tulis.md` | Notasi acuan: cara menulis aturan, contoh, dan kartu | draf |
-| `isi/` | Kamus pertama, templat kartu konsep, daftar kode | belum ditulis |
+| `isi/` | Kamus pertama, templat kartu, daftar kode, pustaka hitung ([`isi/README.md`](isi/README.md)) | draf |
 | `uji/` | Uji kertas dan uji lainnya; bukan bagian standar ([`uji/README.md`](uji/README.md)) | `01-hitung` draf |
 | `kajian/` | Bahan kajian: ekosistem, kekayaan intelektual, lisensi, tata kelola | bukan standar |
 
@@ -134,7 +134,6 @@ Daftar yang bertanda [sementara] saat ini:
 | `bentuk/01-fakta.md` §2.6, FAKTA-23 s.d. 25: penghitaman | Tinjauan hukum perlindungan data; kajian ekosistem, topik D2 |
 | `bentuk/04-konsep.md` §2.8, KONSEP-20: tanda data pribadi | Tinjauan hukum perlindungan data, bersama penghitaman |
 | `bentuk/06-aturan-hitung.md` §2.9 dan §2.15: nilai yang dihitamkan di dalam hitungan dan proyeksi | Mengikuti penghitaman |
-| `lampiran/A-tata-tulis.md` §2.4: daftar satuan, besaran, dan zona waktu | Daftar resminya di `isi/daftar-kode` (tahap 6) |
 | `bentuk/02-alamat.md`: ‹akar› | Kajian ekosistem, topik C1 ([`kajian/01-ekosistem.md`](kajian/01-ekosistem.md)). Syarat sebelum v0.1 dibekukan |
 
 ### Mengubah standar

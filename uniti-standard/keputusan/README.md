@@ -73,3 +73,5 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0047](0047-syarat-dan-perubahan-mundur.md) | Hal dan waktu tempat syarat dibaca | 2026-10-20 | diterima |
 | [0048](0048-kepemilikan-ke-v02.md) | Kepemilikan pindah ke v0.2 | 2026-10-20 | diterima |
 | [0049](0049-pelengkap-dari-uji-lintas-domain.md) | Pelengkap dari uji lintas domain | 2026-10-20 | diterima |
+| [0050](0050-daftar-kode.md) | Daftar kode | 2026-10-20 | diterima |
+| [0051](0051-pelengkap-dari-isi-awal.md) | Pelengkap dari isi awal | 2026-10-20 | diterima |

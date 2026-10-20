@@ -122,7 +122,7 @@ bagian ini.
 | | `x.s` | Nilai sifat `s` dari hal `x` pada *T*. Bila tidak ada nilai, hasilnya **kosong** (§2.9). Untuk sifat yang banyak nilainya, hasilnya kumpulan, yang boleh tanpa anggota |
 | | `x.a.b` | Ikuti rujukan: nilai sifat `b` dari hal yang dirujuk `x.a` |
 | | `T` | Waktu berlaku yang ditanyakan (§2.7) |
-| | `satuan(n)` | Satuan sebuah angka, sebagai pilihan dari daftar kode satuan ([`03-nilai.md`](03-nilai.md) §2.3) |
+| | `satuan(n)` | Satuan sebuah angka, sebagai pilihan dari daftar kode `uniti/satuan/Satuan` ([`03-nilai.md`](03-nilai.md) §2.3) |
 | | nilai tetap | Angka, teks, tanggal, pilihan, atau lama yang ditulis langsung: `10.000.000 IDR`, `manajer`, `1 bulan` |
 | | `sumbangan` | Hanya di aturan hitungan terbuka: kumpulan hasil semua sumbangan untuk `ini`, dari modul yang dipasang (§2.11). Kumpulan ini tidak berurutan |
 | **Kumpulkan** | `semua(K, x: kondisi)` | Semua hal yang tergolong ke konsep `K` atau turunannya pada *T*, dan memenuhi kondisi. Kondisi boleh dihilangkan |
@@ -197,7 +197,7 @@ bantunya dengan nama.
 Siapa pun boleh menulis pustaka di modulnya sendiri. Cara hitung baru,
 misalnya pembulatan ke genap, ditambahkan di pustaka tanpa mengubah bentuk.
 
-Pustaka hitung yang pertama ditulis di kamus pada tahap 6:
+Pustaka hitung yang pertama, `uniti/hitung`:
 
 | Bantu | Artinya |
 |---|---|
@@ -209,7 +209,7 @@ Pustaka hitung yang pertama ditulis di kamus pada tahap 6:
 | `ubah_uang(n, ke, kurs)` | Mengubah mata uang dengan kurs dari fakta. Kurs hanya dibaca bila mata uangnya berbeda |
 
 Drafnya, beserta contoh, ada di
-[`uji/acuan/pustaka/hitung.md`](../uji/acuan/pustaka/hitung.md).
+[`isi/hitung.md`](../isi/hitung.md).
 
 Implementasi boleh menghitung bantu pustaka dengan caranya sendiri, selama
 hasilnya sama persis, termasuk macam alasannya (HITUNG-19). Tingkat aturan
@@ -446,7 +446,7 @@ barang yang diterima, modul penjualan menyumbang barang yang dijual, dan modul
 penyewaan milik Rudi menyumbang barang yang sedang disewa:
 
 ```
-hitungan uniti/persediaan/Barang.tersedia : angka (posisi), terbuka:
+hitungan uniti/barang/Barang.tersedia : angka (posisi), terbuka:
   jumlah(sumbangan)
 
 sumbangan rudi/penyewaan/sedang_disewa ke Barang.tersedia:

@@ -24,6 +24,7 @@ from .hitung import BERNILAI, JENIS, Aksi, Fakta, Gudang, Ling, Penilai
 from .nilai import (
     KOSONG, MACAM_ALASAN, UTC, Angka, BelumDiatur, Hal, KesalahanTulisan,
     Kumpulan, Pilihan, Rekaman, Teks, TidakDapatDihitung, angka, ke_saat, waktu, zona,
+    satuan as baca_satuan,
 )
 from .susunan import Susunan
 from .syarat import Penolakan, periksa
@@ -195,6 +196,11 @@ class _Jalan:
                 raise KesalahanTulisan(f"{salah}: {sifat.nama} bernilai {j.jenis}")
             return t
         if j.jenis == "pilihan":
+            if self.susunan.cari_boleh_tidak_ada(self.modul, teks) is None:
+                try:  # satuan ditulis seperti di notasi acuan: hari untuk d
+                    teks = op.satuan_sebagai_pilihan(baca_satuan(teks)).alamat
+                except KesalahanTulisan:
+                    pass
             p = self.susunan.cari(self.modul, teks, (PilihanIsi,))
             if self.susunan.daftar(p) is not self.susunan.cari(sifat.modul, j.ke, (Daftar,)):
                 raise KesalahanTulisan(f"{salah}: {teks} bukan pilihan dari {j.ke} (NILAI-14)")

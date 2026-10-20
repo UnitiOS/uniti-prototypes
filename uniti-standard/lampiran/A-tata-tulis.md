@@ -81,32 +81,35 @@ adalah dua argumen, sedangkan `terkecil(1,5)` adalah satu angka.
 **Rujukan** tidak punya nilai tetap di aturan, karena identitas sebuah hal
 tidak bermakna. Di contoh, rujukan ditulis dengan nama setempat (§2.9).
 
-### 2.4 Satuan, besaran, dan zona waktu **[sementara]**
+### 2.4 Satuan, besaran, dan zona waktu
 
-> Daftar di bagian ini sementara. Daftar resminya adalah isi, di
-> `isi/daftar-kode` ([`03-nilai.md`](../bentuk/03-nilai.md) §2.3), yang belum
-> ditulis.
+Kode satuan, besarannya, dan hubungan antarsatuan adalah isi, di daftar kode
+`uniti/satuan/Satuan` ([`isi/daftar-kode.md`](../isi/daftar-kode.md);
+[`keputusan/0050`](../keputusan/0050-daftar-kode.md)).
 
 **Cara menulis satuan.** Sebuah satuan adalah satu kode, atau beberapa kode
 yang dihubungkan dengan `/` (per) atau `·` (kali). Kode boleh diberi pangkat
 `²` atau `³`. Contoh: `IDR`, `kg`, `m²`, `IDR/hari`, `cm³/kg`.
 
-**Satuan sementara:**
+Satuan ditulis dengan kodenya, kecuali lima satuan lama waktu yang ditulis
+dengan nama Indonesia:
 
-| Besaran | Kode di notasi acuan | Padanan UCUM | Hubungan |
-|---|---|---|---|
-| `uang` | kode ISO 4217: `IDR`, `USD`, … | — | Tidak ada hubungan tetap; kurs dicatat sebagai fakta |
-| `lama_waktu` | `detik`, `menit`, `jam`, `hari`, `minggu` | `s`, `min`, `h`, `d`, `wk` | 1 menit = 60 detik; 1 jam = 60 menit; 1 hari = 24 jam; 1 minggu = 7 hari |
-| `lama_waktu` | `bulan`, `tahun` | `mo`, `a` | Bulan dan tahun kalender: 1 tahun = 12 bulan. Tidak punya hubungan tetap dengan hari |
-| `massa` | `g`, `kg` | `g`, `kg` | 1 kg = 1.000 g |
-| `panjang` | `mm`, `cm`, `m`, `km` | `mm`, `cm`, `m`, `km` | 10 mm = 1 cm; 100 cm = 1 m; 1.000 m = 1 km |
+| Ditulis | Kode UCUM |
+|---|---|
+| `detik` | `s` |
+| `menit` | `min` |
+| `jam` | `h` |
+| `hari` | `d` |
+| `minggu` | `wk` |
 
-Besaran turunan ditulis dengan cara yang sama seperti satuannya:
-`panjang²` untuk luas, `uang/lama_waktu` untuk tarif.
+Bulan dan tahun kalender ditulis `bulan` dan `tahun`, yang juga kodenya.
 
-**Zona waktu sementara:** `WIB` (UTC+7), `WITA` (UTC+8), `WIT` (UTC+9),
-`UTC`, atau selisih dari UTC dalam jam dan menit: `UTC+7`, `UTC+5.30`,
-`UTC−3`.
+Besaran ditulis dengan namanya di daftar kode, dan besaran turunan ditulis
+dengan cara yang sama seperti satuannya: `panjang²` untuk luas,
+`uang/lama_waktu` untuk tarif.
+
+**Zona waktu** ditulis `WIB` (UTC+7), `WITA` (UTC+8), `WIT` (UTC+9), `UTC`,
+atau selisih dari UTC dalam jam dan menit: `UTC+7`, `UTC+5.30`, `UTC−3`.
 
 ### 2.5 Nama dan alamat
 
@@ -125,7 +128,7 @@ lengkap wajib dipakai. ‹akar› tidak ditulis.
 
 | Bila `x` adalah | `s` adalah |
 |---|---|
-| Hal | Sifat, sifat hitungan, atau bantu yang berlaku untuk konsepnya. Boleh alamat lengkap: `ini.uniti/barang/nama` |
+| Hal | Sifat, sifat hitungan, atau bantu yang berlaku untuk konsepnya. Boleh alamat lengkap: `ini.uniti/umum/nama` |
 | Rekaman | Nama bagiannya |
 | Rentang | `mulai` atau `selesai` ([`06-aturan-hitung.md`](../bentuk/06-aturan-hitung.md) §2.5) |
 
@@ -318,6 +321,7 @@ konsep Kelas
 | Sifat | `sifat tarif_harian : angka (uang/lama_waktu, posisi)` |
 | Sifat banyak nilai | `sifat telepon : teks, banyak` |
 | Daftar pilihan | `daftar Jabatan, tertutup` |
+| Daftar kode | `daftar Satuan, kode` |
 | Pilihan untuk daftar terbuka milik orang lain | `pilihan qris ke uniti/pembayaran/CaraBayar` |
 | Berlaku untuk | `berlaku untuk Sewa:` |
 | Sifat hitungan | `hitungan Sewa.total_bayar : angka (uang, bertambah), tertutup` |
@@ -510,7 +514,8 @@ Yang tidak tertulis di ringkasan ini, dan diatur di teks:
 - **TULIS-7.** Saat di dalam aturan WAJIB menyebut zona waktunya. Saat di
   dalam contoh yang tidak menyebut zona WAJIB dibaca menurut zona waktu baku
   contoh itu.
-- **TULIS-8.** Satuan WAJIB ditulis dengan kode dari daftar kode.
+- **TULIS-8.** Satuan WAJIB ditulis dengan kode dari daftar kode, atau dengan
+  nama lama waktu di §2.4.
 
 **Nama**
 
@@ -786,5 +791,6 @@ sudah ditetapkan di dokumen bentuknya
 3. **Format mesin.** Format JSON atau RDF dengan arti yang sama, untuk
    pertukaran antarimplementasi. Bila diperlukan, ditulis sebagai lampiran
    B.
-4. **Daftar satuan dan zona waktu.** Daftar di §2.4 dipindahkan ke
-   `isi/daftar-kode` saat isi ditulis (tahap 6).
+4. **Daftar satuan dan zona waktu.** Terjawab: daftar satuan pindah ke
+   `isi/daftar-kode`, dan nama zona waktu tetap cara menulis
+   ([`keputusan/0050`](../keputusan/0050-daftar-kode.md)).

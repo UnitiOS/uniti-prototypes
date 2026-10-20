@@ -62,8 +62,9 @@ nilainya **wajib membawa satuan** dari besaran itu.
 | jumlah tamu | — (bilangan murni) | 4 | 4 kg |
 
 Daftar besaran dan satuan adalah **isi**, diambil dari daftar kode baku:
-mata uang dari ISO 4217, satuan lain dari UCUM. Daftarnya dimuat di
-`isi/daftar-kode`. Setiap satuan adalah pilihan dari daftar kode itu, sehingga
+mata uang dari ISO 4217, satuan lain dari UCUM. Daftarnya adalah daftar kode
+`uniti/satuan/Satuan` di [`isi/daftar-kode`](../isi/daftar-kode.md). Setiap
+satuan adalah pilihan dari daftar kode itu, sehingga
 satuan juga bisa menjadi nilai pilihan, misalnya mata uang asal sebuah kurs.
 
 **Tidak ada konversi otomatis.** Mengubah 10 USD menjadi rupiah, atau 36 jam
@@ -125,6 +126,10 @@ Teks boleh disertai **kode bahasa**, misalnya `id` untuk bahasa Indonesia atau
 satu daftar bisa dipakai oleh banyak sifat. Setiap **pilihan** juga punya
 alamat sendiri ([`02-alamat.md`](02-alamat.md)).
 
+Setiap daftar pilihan punya kartu dengan alamat, label, dan arti, seperti
+kartu sifat ([`keputusan/0051`](../keputusan/0051-pelengkap-dari-isi-awal.md)).
+Pilihan yang ditulis di dalam daftarnya tidak punya kartu sendiri.
+
 Pemilik daftar menyatakan daftarnya:
 
 | Daftar | Artinya | Contoh |
@@ -141,8 +146,11 @@ dengan jembatan ([`05-hubungan.md`](05-hubungan.md)).
 Pilihan tambahan hanya berlaku bagi organisasi yang memasang modul
 penambahnya.
 
-**Daftar kode** baku dari standar luar, seperti mata uang, negara, dan bahasa,
-adalah daftar pilihan tertutup.
+**Daftar kode** memuat kode baku dari standar luar, seperti mata uang,
+satuan, negara, dan bahasa. Daftar kode selalu tertutup, dan nama pilihannya
+adalah kode dari standar luar itu, ditulis persis, termasuk huruf besar dan
+kecilnya: `uniti/satuan/IDR` ([`02-alamat.md`](02-alamat.md) §2.4;
+[`keputusan/0050`](../keputusan/0050-daftar-kode.md)).
 
 ### 2.7 Rujukan
 
@@ -193,13 +201,16 @@ Budi, yang jenisnya Orang, dan Orang adalah turunan dari Pihak.
 
 **Pilihan**
 
-- **NILAI-12.** Setiap daftar pilihan WAJIB dinyatakan terbuka atau tertutup.
+- **NILAI-12.** Setiap daftar pilihan WAJIB dinyatakan terbuka, tertutup, atau
+  daftar kode. Daftar kode berlaku seperti daftar tertutup.
 - **NILAI-13.** Pilihan TIDAK BOLEH ditambahkan oleh pihak lain ke daftar yang
   tertutup.
 - **NILAI-14.** Nilai pilihan WAJIB berupa alamat sebuah pilihan yang masuk ke
   daftar yang dipakai sifatnya, dari modul yang dipasang.
 - **NILAI-15.** Daftar yang tertutup BOLEH dibuka di versi berikutnya. Daftar
-  yang terbuka TIDAK BOLEH ditutup.
+  yang terbuka TIDAK BOLEH ditutup. Daftar kode TIDAK BOLEH dibuka.
+- **NILAI-19.** Setiap daftar pilihan WAJIB memiliki kartu dengan alamat,
+  label, dan arti.
 
 **Rujukan**
 

@@ -68,28 +68,29 @@ KOSONG = _Kosong()
 
 # --- Satuan -----------------------------------------------------------------
 
-# Lampiran A §2.4 [sementara]: kode satuan, kelompok yang bisa diubah satu
-# sama lain, dan besarnya dalam satuan dasar kelompok itu.
-_SATUAN_TETAP: dict[str, tuple[str, Fraction]] = {
-    "detik": ("waktu", Fraction(1)),
-    "menit": ("waktu", Fraction(60)),
-    "jam": ("waktu", Fraction(3600)),
-    "hari": ("waktu", Fraction(86400)),
-    "minggu": ("waktu", Fraction(604800)),
-    "bulan": ("kalender", Fraction(1)),
-    "tahun": ("kalender", Fraction(12)),
-    "g": ("massa", Fraction(1)),
-    "kg": ("massa", Fraction(1000)),
-    "mm": ("panjang", Fraction(1, 1000)),
-    "cm": ("panjang", Fraction(1, 100)),
-    "m": ("panjang", Fraction(1)),
-    "km": ("panjang", Fraction(1000)),
+# isi/daftar-kode §3: kode satuan seperti ditulis di notasi acuan, kelompok
+# yang bisa diubah satu sama lain, besarnya dalam satuan dasar kelompok itu,
+# dan kodenya di daftar `uniti/satuan/Satuan`.
+_SATUAN_TETAP: dict[str, tuple[str, Fraction, str]] = {
+    "detik": ("waktu", Fraction(1), "s"),
+    "menit": ("waktu", Fraction(60), "min"),
+    "jam": ("waktu", Fraction(3600), "h"),
+    "hari": ("waktu", Fraction(86400), "d"),
+    "minggu": ("waktu", Fraction(604800), "wk"),
+    "bulan": ("kalender", Fraction(1), "bulan"),
+    "tahun": ("kalender", Fraction(12), "tahun"),
+    "g": ("massa", Fraction(1), "g"),
+    "kg": ("massa", Fraction(1000), "kg"),
+    "mm": ("panjang", Fraction(1, 1000), "mm"),
+    "cm": ("panjang", Fraction(1, 100), "cm"),
+    "m": ("panjang", Fraction(1), "m"),
+    "km": ("panjang", Fraction(1000), "km"),
 }
 
 _BESARAN = {"waktu": "lama_waktu", "kalender": "lama_waktu",
             "massa": "massa", "panjang": "panjang"}
 
-_MATA_UANG = re.compile(r"^[A-Z]{3}$")  # kode ISO 4217
+MATA_UANG = frozenset({"IDR", "USD"})  # kode ISO 4217 di isi/daftar-kode
 
 
 def kelompok_kode(kode: str) -> tuple[str, Fraction | None]:
@@ -99,10 +100,25 @@ def kelompok_kode(kode: str) -> tuple[str, Fraction | None]:
     karena kurs dicatat sebagai fakta (HITUNG-25).
     """
     if kode in _SATUAN_TETAP:
-        return _SATUAN_TETAP[kode]
-    if _MATA_UANG.match(kode):
+        return _SATUAN_TETAP[kode][:2]
+    if kode in MATA_UANG:
         return ("uang:" + kode, None)
     raise KesalahanTulisan(f"satuan tidak dikenal: {kode}")
+
+
+def kode_daftar(kode: str) -> str:
+    """Kode sebuah satuan di daftar kode: `hari` ditulis untuk UCUM `d`."""
+    kelompok_kode(kode)
+    return _SATUAN_TETAP[kode][2] if kode in _SATUAN_TETAP else kode
+
+
+def tabel_satuan() -> dict[str, tuple[str, str]]:
+    """Kode daftar → (cara menulis, besaran), untuk dibandingkan dengan
+    isi/daftar-kode."""
+    tabel = {k: (k, "uang") for k in MATA_UANG}
+    for tulis, (kelompok, _, kode) in _SATUAN_TETAP.items():
+        tabel[kode] = (tulis, _BESARAN[kelompok])
+    return tabel
 
 
 _PANGKAT_TULIS = {2: "²", 3: "³"}

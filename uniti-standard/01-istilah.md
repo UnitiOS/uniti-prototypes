@@ -104,7 +104,7 @@ yang disebut di kolom terakhir.
 | **Hubungan makna** | semantic relation | Diganti oleh, dan empat jembatan | `bentuk/05-hubungan` |
 | **Berlaku untuk** | applies to | Hubungan yang menyatakan sebuah sifat boleh dipakai untuk hal dari sebuah konsep, dan apakah ia wajib | `bentuk/05-hubungan` |
 | **Jembatan** | mapping | Keterangan bahwa sebuah isi sama persis, lebih luas, lebih sempit, atau mirip artinya dengan isi di standar luar atau di modul lain | `bentuk/05-hubungan` |
-| **Daftar kode** | code list | Daftar nilai baku dari standar luar yang dipakai langsung, misalnya kode mata uang | `isi/daftar-kode` |
+| **Daftar kode** | code list | Daftar nilai baku dari standar luar yang dipakai langsung, misalnya kode mata uang. Selalu tertutup, dan pilihannya kode aslinya | `03-nilai` §2.6, `isi/daftar-kode` |
 | **Aturan hitung** | derivation rule | Cara sebuah nilai diturunkan dari fakta. Berupa sifat hitungan, bantu, syarat, atau sumbangan | `bentuk/06-aturan-hitung` |
 | **Sifat hitungan** | derived property | Sifat yang nilainya selalu dihitung dari aturannya, dibaca seperti sifat lain, dan tidak pernah dicatat | `bentuk/06-aturan-hitung` |
 | **Bantu** | helper | Aturan untuk hasil antara, yang hanya dipakai oleh aturan lain | `bentuk/06-aturan-hitung` |

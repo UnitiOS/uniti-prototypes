@@ -15,23 +15,24 @@ from program.susunan import Susunan
 from program.versi import bandingkan
 
 ACUAN = Path(__file__).parent.parent
-PUSTAKA = (ACUAN / "pustaka" / "hitung.md").read_text(encoding="utf-8")
+# Isi (pustaka hitung, daftar kode, kamus) selalu terbaca.
+ISI = [p.read_text(encoding="utf-8") for p in sorted((ACUAN.parents[1] / "isi").rglob("*.md"))]
 PERUBAHAN = (ACUAN / "kasus" / "15-perubahan.md").read_text(encoding="utf-8")
 HUBUNGAN = (ACUAN / "kasus" / "16-hubungan.md").read_text(encoding="utf-8")
 
 
 def susun(*teks):
-    return Susunan([m for t in teks for m in baca(t, markdown=True)])
+    return Susunan([m for t in ISI + list(teks) for m in baca(t, markdown=True)])
 
 
 def banding(teks, lama, baru):
-    s = susun(PUSTAKA, teks)
+    s = susun(teks)
     modul = {m.nama_lengkap: m for m in s.semua_modul()}
     return bandingkan(s, modul[lama], modul[baru])
 
 
 def status(teks):
-    return {(lap.contoh, lap.versi): lap.status for lap in jalankan(susun(PUSTAKA, teks))}
+    return {(lap.contoh, lap.versi): lap.status for lap in jalankan(susun(teks))}
 
 
 def modul_saja(teks, alamat):
@@ -56,7 +57,7 @@ class JenisPerubahan(unittest.TestCase):
         self.assertEqual(h.pakai, ["rudi/penyewaan: v1 → v2"])
 
     def test_pemakai_terikat_versi_persis(self):  # UBAH-14, 15
-        s = susun(PUSTAKA, PERUBAHAN)
+        s = susun(PERUBAHAN)
         modul = {m.nama_lengkap: m for m in s.semua_modul()}
         self.assertIn(modul["rudi/penyewaan@v1"], s.terpasang(modul["kemah-ceria/toko@v1"]))
         self.assertNotIn(modul["rudi/penyewaan@v2"], s.terpasang(modul["kemah-ceria/toko@v1"]))
@@ -138,9 +139,9 @@ class Jembatan(unittest.TestCase):
             susun(teks)
 
     def test_pilihan_modul_yang_tidak_dipasang(self):  # HUBUNGAN-5
-        teks = HUBUNGAN.replace("modul klinik-sehat/laporan@v1\n  pakai uniti/pembayaran@v1\n"
+        teks = HUBUNGAN.replace("modul klinik-sehat/laporan@v1\n  pakai uniti/pembayaran@v0\n"
                                 "  pakai klinik-sehat/kasir@v1\n  pakai apotek-ria/kasir@v1\n",
-                                "modul klinik-sehat/laporan@v1\n  pakai uniti/pembayaran@v1\n"
+                                "modul klinik-sehat/laporan@v1\n  pakai uniti/pembayaran@v0\n"
                                 "  pakai klinik-sehat/kasir@v1\n")
         hasil = status(teks)
         self.assertEqual(hasil[("klinik-sehat/laporan/bpjs_gabungan_oktober", "v1")],

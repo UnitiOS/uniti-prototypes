@@ -21,7 +21,7 @@ from typing import Callable, Sequence
 from .nilai import (
     KOSONG, Angka, BelumDiatur, Hal, KesalahanTulisan, Kumpulan,
     Pilihan, Rekaman, Rentang, Satuan, Teks, TidakDapatDihitung,
-    adalah_waktu, kelompok_kode, ke_saat,
+    adalah_waktu, kelompok_kode, ke_saat, kode_daftar,
 )
 
 Zona = dt.timezone
@@ -542,15 +542,15 @@ def ubah(n: object, ke: Satuan) -> Angka:
     return Angka(n.nilai * faktor_asal / faktor_tujuan, ke)
 
 
-# Pilihan dari daftar kode satuan (06 §2.5; keputusan 0043). Alamat daftar
-# kodenya ditetapkan bersama isi/daftar-kode; sementara ini memakai tanda.
-DAFTAR_SATUAN = "‹daftar-kode›/satuan"
+# Pilihan dari daftar kode satuan `uniti/satuan/Satuan` (06 §2.5;
+# isi/daftar-kode §3).
+MODUL_SATUAN = "uniti/satuan"
 
 
 def satuan_sebagai_pilihan(s: Satuan) -> Pilihan:
     if len(s.unsur) != 1 or s.unsur[0][1] != 1:
         raise BelumDiatur(f"satuan majemuk {s} sebagai pilihan")
-    return Pilihan(f"{DAFTAR_SATUAN}/{s.unsur[0][0]}")
+    return Pilihan(f"{MODUL_SATUAN}/{kode_daftar(s.unsur[0][0])}")
 
 
 def satuan(n: object) -> Pilihan:

@@ -1,6 +1,6 @@
 # Penghitung acuan
 
-Status: langkah 6 dari 6 selesai, ditambah uji tahap 5 (keputusan 0049); A18, A30, dan A31 ditetapkan di keputusan 0047; temuan A1 s.d. A20 ditetapkan di keputusan 0044, kecuali A18; program mengikuti keputusan 0045; temuan yang belum diputuskan digolongkan menurut keputusan 0046
+Status: langkah 6 dari 6 selesai, ditambah uji tahap 5 (keputusan 0049) dan isi tahap 6 (keputusan 0050 dan 0051); A18, A30, dan A31 ditetapkan di keputusan 0047; temuan A1 s.d. A20 ditetapkan di keputusan 0044, kecuali A18; program mengikuti keputusan 0045; temuan yang belum diputuskan digolongkan menurut keputusan 0046
 
 Program kecil yang menjalankan aturan hitung **persis** menurut
 [`bentuk/06-aturan-hitung.md`](../../bentuk/06-aturan-hitung.md), membaca
@@ -53,8 +53,9 @@ Menjalankan contoh di sebuah berkas kasus, dengan laporan per contoh:
 python -m program.contoh kasus/00-contoh-bentuk.md
 ```
 
-Berkas kasus yang memakai pustaka hitung dijalankan bersama berkas
-pustakanya: `python -m program.contoh pustaka/hitung.md kasus/….md`.
+Berkas kasus yang memakai isi, yaitu pustaka hitung atau daftar kode,
+dijalankan bersama berkasnya:
+`python -m program.contoh ../../isi/hitung.md ../../isi/daftar-kode.md kasus/….md`.
 
 Setiap contoh dilaporkan dengan salah satu status: **lulus**, **gagal**
 (hasilnya berbeda dengan yang diharapkan), **belum diatur** (bergantung pada
@@ -72,13 +73,15 @@ temuan di bawah), **kesalahan tulisan**, atau **diganti** (BUKTI-21).
 | `program/syarat.py` | Pemeriksaan aksi oleh aturan bentuk dan syarat: terima atau tolak | 3 dan 6 |
 | `program/contoh.py` | Menjalankan contoh dan membandingkan hasil persis | 3 |
 | `program/versi.py` | Membandingkan dua versi sebuah modul: tambah, ubah, alamat yang hilang, arti yang berubah, sifat yang menjadi wajib, dan perilaku berubah | tahap 5 |
-| `operasi/` | Uji kecil per aturan HITUNG dan TULIS, termasuk titik batas, uji pustaka hitung, dan uji pembanding versi dan jembatan | 2, 3, dan tahap 5 |
-| `pustaka/hitung.md` | Draf pustaka hitung yang pertama, dengan 7 contoh. Pindah ke `isi/` di tahap 6 | 3 |
+| `program/lengkap.py` | Memeriksa bentuk lengkap: bagian kartu yang wajib, dan aturan yang masih ditulis ringkas (TULIS-17) | tahap 6 |
+| `operasi/` | Uji kecil per aturan HITUNG dan TULIS, termasuk titik batas, uji pustaka hitung, uji pembanding versi dan jembatan, dan uji isi | 2, 3, tahap 5, dan tahap 6 |
+| [`isi/`](../../isi/README.md) | Pustaka hitung dengan 7 contoh, daftar kode, dan kamus pertama. Selalu terbaca bersama kasus. Pustaka hitung dulu drafnya di `pustaka/` | 3 dan tahap 6 |
 | `kasus/00-contoh-bentuk.md` | Contoh dari `06` §4, `08` §4, dan lampiran A §4 | 3 |
 | `kasus/01-keuangan.md` s.d. `13-di-luar-hitungan.md` | 38 kasus uji kertas dari 12 domain, ditulis ulang dalam notasi acuan dengan inti dan pustaka hitung, satu modul per kasus | 4 |
 | `kasus/14-syarat-mundur.md` | Syarat dengan koreksi mundur, dan syarat yang membaca aksi | 6 |
 | `kasus/15-perubahan.md`, `kasus/16-hubungan.md` | Versi baru, pemakai yang pindah versi, perilaku berubah, dan laporan gabungan lintas modul | tahap 5 ([`uji/02-lintas-domain.md`](../02-lintas-domain.md)) |
-| `kasus/uji_kasus.py` | Setiap contoh di kasus dan pustaka lulus, dan gagal bila hasil yang diharapkannya diubah | 3 |
+| `kasus/17-kamus.md` | Kamus pertama dipakai toko penyewaan dan sekolah | tahap 6 ([`isi/README.md`](../../isi/README.md)) |
+| `kasus/uji_kasus.py` | Setiap contoh di kasus dan isi lulus, dan gagal bila hasil yang diharapkannya diubah | 3 |
 | `percobaan/` | Inti hitung dan pustaka hitung, yang menjadi dasar keputusan 0045, dengan operasi lama sebagai pembanding. Dijalankan terpisah: `python -m percobaan.inti` | — |
 
 ## Langkah
@@ -205,7 +208,9 @@ menurut [`keputusan/0046`](../../keputusan/0046-gerbang-temuan.md). Temuan boleh
 bila muncul dari kasus dan tentang bentuk. A18 dan A31 lolos, dan
 diputuskan di langkah 6, bersama perbaikan contoh untuk A30. A22 s.d. A28
 ditunda, karena tidak ada kasus yang membutuhkannya. A29 adalah isi, untuk
-tahap 6. Golongannya juga ditulis di kolom "Program".
+tahap 6, dan ditetapkan di
+[`keputusan/0050`](../../keputusan/0050-daftar-kode.md) bersama daftar kode.
+Golongannya juga ditulis di kolom "Program".
 
 **Ditetapkan (2026-10-19).** Usulan A1 s.d. A20 lebih dulu dijalankan
 sementara di program, supaya hasilnya terlihat sebelum diputuskan: 128 uji
@@ -224,7 +229,7 @@ yaitu isi ([`keputusan/0045`](../../keputusan/0045-inti-dan-pustaka-hitung.md)).
 Percobaannya ada di [`percobaan/`](percobaan/README.md).
 
 Sesudah keputusan itu, program memakai inti, dan cara hitung lama dijalankan
-dari [`pustaka/hitung.md`](pustaka/hitung.md). Uji untuk operasi lama kini
+dari pustaka hitung, kini [`isi/hitung.md`](../../isi/hitung.md). Uji untuk operasi lama kini
 menguji bantu pustaka, dengan angka yang sama
 ([`operasi/uji_pustaka.py`](operasi/uji_pustaka.py)). Saat dipindahkan,
 terlihat satu kekurangan di draf pustaka: `ubah_uang` tidak memeriksa satuan
@@ -266,7 +271,7 @@ dan contoh gagal dengan jelas. *D* di contoh itu tetap `20 Mar 2026 12.00`.
 | A26 | `riwayat(x.s, dalam: r)` bila `x` kosong | `hitung.Penilai._op_riwayat` | Kumpulan kosong, seperti `x.s` dari rujukan kosong yang menghasilkan kosong | belum diatur; ditunda (0046) |
 | A27 | `riwayat` untuk sifat yang banyak nilainya: urutan nilai yang berlaku pada waktu yang sama | `hitung.Penilai._op_riwayat` | Menurut waktu berlaku, lalu waktu dicatat, seperti pembacaan fakta di 01 §2.5 | belum diatur; ditunda (0046) |
 | A28 | HITUNG-52 melaporkan alasan bagian pertama, tetapi hasil `sumbangan` tidak berurutan dan bukan hal, sehingga tidak punya pemecah seri. Bila dua sumbangan tidak dapat dihitung dengan alasan berbeda, alasan mana yang dilaporkan belum ditentukan. Program menghitung sumbangan menurut urutan modul yang dipasang | `hitung.Penilai._sumbangan` | Sumbangan dihitung menurut alamat modulnya, lalu alamat sumbangannya | belum diputuskan; ditunda (0046) |
-| A29 | Sifat yang nilainya kode satuan, misalnya mata uang asal sebuah kurs, belum bisa ditulis. `satuan(n)` menghasilkan pilihan dari daftar kode satuan, tetapi daftar itu belum beralamat, sehingga kartu sifat dan contoh tidak bisa menyebutnya (K2) | `contoh._nilai`, `operasi.satuan_sebagai_pilihan` | Daftar kode satuan diberi alamat saat `isi/daftar-kode` ditulis (tahap 6). Sampai saat itu kurs ditulis sebagai dua angka bersatuan, "1 USD = 16.200 IDR", seperti di K2 | belum diatur; isi, tahap 6 (0046) |
+| A29 | Sifat yang nilainya kode satuan, misalnya mata uang asal sebuah kurs, belum bisa ditulis. `satuan(n)` menghasilkan pilihan dari daftar kode satuan, tetapi daftar itu belum beralamat, sehingga kartu sifat dan contoh tidak bisa menyebutnya (K2) | `contoh._nilai`, `operasi.satuan_sebagai_pilihan` | Daftar kode satuan beralamat `uniti/satuan/Satuan` ([`isi/daftar-kode.md`](../../isi/daftar-kode.md)). K2 kembali seperti uji kertas: mata uang asal dan tujuan kurs adalah pilihan | ditetapkan (0050) |
 | A30 | Syarat yang memeriksa hari-hari ke depan dengan `deret` dan `pada` ditolak pada waktu berlaku aksi, bukan pada hari yang gagal. Contoh penolakan di 06 §2.12 menyebut "tenda T4, 21 Oktober", dan uji kertas P4 juga mengharapkan 21 Oktober. Padahal hal yang gagal adalah sewanya, dan 21 Oktober hanya ada di dalam ungkapan syarat. Sewa lain yang memakai hari itu juga ikut gagal | `syarat.Pemeriksa._syarat_pada` | Contoh di 06 §2.12 diperbaiki: sewa dan waktu berlaku aksi. Hari yang gagal bisa dicari pembaca penolakan dengan menghitung syaratnya per hari | ditetapkan: contoh penolakan di 06 §2.12 diperbaiki (0047) |
 | A31 | Nilai syarat sebelum aksi (06 §2.12 langkah 3), untuk syarat yang memakai `sebelum` atau `aksi_ini`. Tanpa aksi, keduanya tidak punya arti. Dulu program berhenti dengan kesalahan tulisan (O3) | `syarat.Pemeriksa._syarat_pada` | Syarat yang membaca aksi dibaca sebagai belum ada sebelum aksi, sehingga aksi ditolak bila sesudahnya tidak. Pembelian besar yang sudah ada lalu diubah tanpa penyetuju tetap ditolak. Langkah 6: syarat seperti ini dibaca hanya untuk hal yang disentuh aksi, pada waktu berlaku aksi | ditetapkan: 06 §2.12 langkah 1 dan 3, HITUNG-57 (0047) |
 | A32 | Rujukan yang boleh kosong dibandingkan dengan `=`, misalnya `u.induk_unit = ini` untuk unit teratas. Menurut 06 §2.9 hasilnya tidak dapat dihitung, sehingga seluruh `semua` gagal (O1) | — | Tetap: kosong yang diam-diam dianggap tidak sama bisa menyembunyikan data yang belum dicatat, misalnya penerimaan tanpa kas. Penulis memakai `ada(…) dan …`. Mesin SEBAIKNYA melaporkan perbandingan sifat yang tidak wajib tanpa `ada` sebelum aturan dibekukan, seperti HITUNG-55 | ditetapkan: 06 §2.9. Laporan sebelum dibekukan belum dijalankan |

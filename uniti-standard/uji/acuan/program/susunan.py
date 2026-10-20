@@ -22,6 +22,36 @@ class Susunan:
                 raise KesalahanTulisan(f"modul {m.nama_lengkap} ditulis dua kali")
             self._modul[(m.alamat, m.versi)] = m
         self._periksa_jembatan()
+        self._periksa_tambahan_pilihan()
+        self._periksa_wajib()
+
+    def _periksa_wajib(self) -> None:
+        """Sifat hanya boleh dinyatakan wajib oleh pemilik konsepnya
+        (KONSEP-8). Konsep di modul yang tidak terbaca dilewati."""
+        for m in self._modul.values():
+            pemilik = m.alamat.partition("/")[0]
+            for b in m.berlaku:
+                if not any(wajib for _, wajib in b.sifat):
+                    continue
+                try:
+                    konsep = self.cari(m, b.konsep, (Konsep,))
+                except KesalahanTulisan:
+                    continue
+                if konsep.modul.alamat.partition("/")[0] != pemilik:
+                    raise KesalahanTulisan(
+                        f"{m.nama_lengkap}: sifat wajib untuk {konsep.alamat}, "
+                        f"padahal konsep itu milik pihak lain (KONSEP-8)")
+
+    def _periksa_tambahan_pilihan(self) -> None:
+        """Pilihan dari modul lain hanya boleh masuk ke daftar terbuka
+        (NILAI-13). Daftar kode selalu tertutup (03 §2.6)."""
+        for m in self._modul.values():
+            for isi in m.isi.values():
+                if isinstance(isi, PilihanIsi) and "/" in isi.daftar:
+                    daftar = self.daftar(isi)
+                    if daftar.modul.alamat != m.alamat and not daftar.terbuka:
+                        raise KesalahanTulisan(
+                            f"{isi.alamat}: {daftar.alamat} tertutup (NILAI-13)")
 
     def _periksa_jembatan(self) -> None:
         """Jembatan ke isi Uniti yang modulnya terbaca: isinya wajib ada, dan

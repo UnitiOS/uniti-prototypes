@@ -1,6 +1,6 @@
 """Uji untuk pustaka hitung yang pertama (06 §2.5, keputusan 0045).
 
-Cara hitung yang dulu menjadi operasi kini bantu di `pustaka/hitung.md`.
+Cara hitung yang dulu menjadi operasi kini bantu di `isi/hitung.md`.
 Uji di sini adalah uji operasi lama, dengan angka yang sama, dijalankan
 lewat bantu itu. Yang berubah hanya macam alasan untuk kegagalan yang
 diperiksa pustaka sendiri: *dinyatakan aturan*.
@@ -18,7 +18,7 @@ from program.nilai import (
     angka, satuan, waktu, zona,
 )
 
-PUSTAKA = Path(__file__).parent.parent / "pustaka" / "hitung.md"
+PUSTAKA = Path(__file__).parents[3] / "isi" / "hitung.md"
 WIB = zona("WIB")
 T = dt.date(2026, 10, 1)
 

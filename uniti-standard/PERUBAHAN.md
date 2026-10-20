@@ -31,6 +31,27 @@ menjadi isi.
   - `program/` memakai inti. Uji untuk operasi yang keluar dari inti menjadi
     uji pustaka, dengan angka yang sama. 143 uji dan 23 contoh lulus.
 
+**Isi awal (2026-10-20):** tahap 6.
+- `isi/`: peta isi dan aturan masuk kamus (`README.md`), templat kartu,
+  daftar kode, pustaka hitung yang dipindah dari `uji/acuan/pustaka/`, dan
+  kamus pertama: `uniti/pihak`, `uniti/barang`, dan `uniti/pembayaran`.
+- `keputusan/0050`: daftar kode sebagai macam daftar ketiga. Pilihannya kode
+  dari standar luar, ditulis persis. Daftar satuan beralamat
+  `uniti/satuan/Satuan`, sehingga A29 selesai. Bulan dan tahun kalender
+  bukan UCUM `mo` dan `a`.
+- `keputusan/0051`: kartu daftar pilihan wajib memuat label dan arti
+  (NILAI-19).
+- `bentuk/02-alamat.md` §2.4, `bentuk/03-nilai.md` §2.3 dan §2.6 (NILAI-12,
+  15, dan 19), `bentuk/06-aturan-hitung.md` §2.5 dan §2.11.
+- `lampiran/A-tata-tulis.md` §2.4 tidak lagi [sementara]; §2.5, §2.8,
+  TULIS-8, dan §8 pertanyaan 4.
+- `01-istilah.md`: daftar kode.
+- `uji/acuan/`: pemeriksaan bentuk lengkap `program/lengkap.py`, NILAI-13
+  dan KONSEP-8 diperiksa, K2 kembali seperti uji kertas, kasus 16 memakai
+  kamus pembayaran yang sebenarnya, dan kasus 17 baru. Seluruhnya 139
+  contoh dan 172 uji lulus.
+- `keputusan/README.md`: 0050 dan 0051.
+
 **Uji lintas domain (2026-10-20):** tahap 5.
 - `uji/02-lintas-domain.md`: rencana dan hasil. Empat uji untuk bagian yang
   belum tersentuh: versi baru, pemakai yang pindah versi, perilaku berubah,

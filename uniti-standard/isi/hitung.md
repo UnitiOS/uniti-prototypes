@@ -1,14 +1,17 @@
-# Pustaka hitung yang pertama (draf)
+# Pustaka hitung
 
-Draf, bukan bagian standar. Pustaka ini ditulis di kamus (`isi/`) pada
-tahap 6 ([`keputusan/0045`](../../../keputusan/0045-inti-dan-pustaka-hitung.md)).
-Sampai saat itu ia dipakai penghitung acuan: ujinya ada di
-[`operasi/uji_pustaka.py`](../operasi/uji_pustaka.py), dan contohnya
-dijalankan bersama kasus.
+Status: draf
+
+Pustaka hitung yang pertama: bantu tanpa konsep di modul kamus
+`uniti/hitung`, ditulis hanya dengan inti hitung
+([`06-aturan-hitung`](../bentuk/06-aturan-hitung.md) §2.5;
+[`keputusan/0045`](../keputusan/0045-inti-dan-pustaka-hitung.md)).
 
 Isinya arti `rata`, `median`, `persentil`, `bulatkan`, `bagi_habis`, dan
-pengubahan mata uang yang dulu menjadi operasi, ditulis hanya dengan inti
-hitung (`06` §2.5). Asalnya percobaan di [`percobaan/`](../percobaan/README.md).
+pengubahan mata uang yang dulu menjadi operasi. Asalnya percobaan di
+[`uji/acuan/percobaan/`](../uji/acuan/percobaan/README.md). Contohnya
+dijalankan penghitung acuan bersama kasus, dan ujinya ada di
+[`uji/acuan/operasi/uji_pustaka.py`](../uji/acuan/operasi/uji_pustaka.py).
 
 ## Pustaka
 
@@ -17,6 +20,7 @@ modul uniti/hitung@v0
 
 daftar CaraBulat, tertutup
   label.id     Cara membulatkan
+  arti.id      Ke mana angka dibulatkan bila tidak tepat di kelipatannya.
   pilihan:
     biasa
     ke_atas
@@ -24,87 +28,105 @@ daftar CaraBulat, tertutup
 
 daftar CaraSisa, tertutup
   label.id     Penerima sisa bagi habis
+  arti.id      Bagian mana yang menerima sisa pembulatan, supaya jumlah
+               bagian tepat sama dengan totalnya.
   pilihan:
     pecahan_terbesar
     ke_awal
     ke_akhir
 
-# Rata-rata. Kumpulan kosong tidak dapat dihitung.
-bantu rata(k) : angka:
-  jika banyaknya(k) = 0 maka tidak_dapat_dihitung("rata atas kumpulan kosong")
-  selain itu jumlah(k) ÷ banyaknya(k)
+bantu rata(k) : angka
+  arti.id      Rata-rata. Kumpulan kosong tidak dapat dihitung.
+  aturan:
+    jika banyaknya(k) = 0 maka tidak_dapat_dihitung("rata atas kumpulan kosong")
+    selain itu jumlah(k) ÷ banyaknya(k)
 
-# Kumpulan yang sama, diurutkan dari yang terkecil.
-bantu diurutkan(k) : kumpulan:
-  lipat(k, urut: x: x, awal: [], langkah: (s, x): tambah_akhir(s, x))
+bantu diurutkan(k) : kumpulan
+  arti.id      Kumpulan yang sama, diurutkan dari yang terkecil.
+  aturan:
+    lipat(k, urut: x: x, awal: [], langkah: (s, x): tambah_akhir(s, x))
 
-# Anggota ke-i, mulai dari 1, dari kumpulan berurutan.
-bantu anggota_ke(k, i) : angka:
-  lipat(k, awal: {n: 0, hasil: 0},
-        langkah: (s, x): {n: s.n + 1, hasil: jika s.n + 1 = i maka x selain itu s.hasil}
-  ).hasil
+bantu anggota_ke(k, i) : angka
+  arti.id      Anggota ke-i, mulai dari 1, dari kumpulan berurutan.
+  aturan:
+    lipat(k, awal: {n: 0, hasil: 0},
+          langkah: (s, x): {n: s.n + 1, hasil: jika s.n + 1 = i maka x selain itu s.hasil}
+    ).hasil
 
-bantu median(k) : angka:
-  misalkan n = banyaknya(k)
-  misalkan u = diurutkan(k)
-  jika n = 0 maka tidak_dapat_dihitung("median atas kumpulan kosong")
-  selain itu jika kelipatan_bawah(n ÷ 2, ke: 1) × 2 = n
-    maka (anggota_ke(u, n ÷ 2) + anggota_ke(u, n ÷ 2 + 1)) ÷ 2
-  selain itu anggota_ke(u, (n + 1) ÷ 2)
+bantu median(k) : angka
+  arti.id      Nilai tengah. Bila banyaknya genap, rata-rata dua nilai
+               tengah. Kumpulan kosong tidak dapat dihitung.
+  aturan:
+    misalkan n = banyaknya(k)
+    misalkan u = diurutkan(k)
+    jika n = 0 maka tidak_dapat_dihitung("median atas kumpulan kosong")
+    selain itu jika kelipatan_bawah(n ÷ 2, ke: 1) × 2 = n
+      maka (anggota_ke(u, n ÷ 2) + anggota_ke(u, n ÷ 2 + 1)) ÷ 2
+    selain itu anggota_ke(u, (n + 1) ÷ 2)
 
-# Peringkat terdekat: anggota ke-⌈p × banyaknya⌉.
-bantu persentil(k, p) : angka:
-  misalkan n = banyaknya(k)
-  jika bukan (p > 0 dan p ≤ 1) maka tidak_dapat_dihitung("p di luar 0 < p ≤ 1")
-  selain itu jika n = 0 maka tidak_dapat_dihitung("persentil atas kumpulan kosong")
-  selain itu anggota_ke(diurutkan(k), − kelipatan_bawah(− (p × n), ke: 1))
+bantu persentil(k, p) : angka
+  arti.id      Peringkat terdekat: anggota ke-⌈p × banyaknya⌉.
+  aturan:
+    misalkan n = banyaknya(k)
+    jika bukan (p > 0 dan p ≤ 1) maka tidak_dapat_dihitung("p di luar 0 < p ≤ 1")
+    selain itu jika n = 0 maka tidak_dapat_dihitung("persentil atas kumpulan kosong")
+    selain itu anggota_ke(diurutkan(k), − kelipatan_bawah(− (p × n), ke: 1))
 
-# biasa: setengah menjauhi nol. ke_atas dan ke_bawah: ke yang lebih besar
-# dan ke yang lebih kecil, juga untuk angka negatif.
-bantu bulatkan(n, ke, cara) : angka:
-  jika cara = ke_bawah maka kelipatan_bawah(n, ke: ke)
-  selain itu jika cara = ke_atas maka − kelipatan_bawah(− n, ke: ke)
-  selain itu jika n ≥ 0 maka kelipatan_bawah(n + ke ÷ 2, ke: ke)
-  selain itu − kelipatan_bawah(− n + ke ÷ 2, ke: ke)
+bantu bulatkan(n, ke, cara) : angka
+  arti.id      Membulatkan n ke kelipatan ke. Cara biasa: setengah
+               menjauhi nol. Cara ke_atas dan ke_bawah: ke bilangan yang
+               lebih besar dan yang lebih kecil, juga untuk angka negatif.
+  aturan:
+    jika cara = ke_bawah maka kelipatan_bawah(n, ke: ke)
+    selain itu jika cara = ke_atas maka − kelipatan_bawah(− n, ke: ke)
+    selain itu jika n ≥ 0 maka kelipatan_bawah(n + ke ÷ 2, ke: ke)
+    selain itu − kelipatan_bawah(− n + ke ÷ 2, ke: ke)
 
-# Kurs bersatuan mata uang tujuan per mata uang asal. Kurs hanya dibaca bila
-# mata uangnya berbeda.
-bantu ubah_uang(n, ke, kurs) : angka:
-  jika satuan(n) = ke maka n
-  selain itu jika satuan(n × kurs) = ke maka n × kurs
-  selain itu tidak_dapat_dihitung("kurs tidak sesuai dengan mata uangnya")
+bantu ubah_uang(n, ke, kurs) : angka
+  arti.id      Mengubah n ke mata uang ke. Kurs bersatuan mata uang
+               tujuan per mata uang asal, dan hanya dibaca bila mata
+               uangnya berbeda.
+  aturan:
+    jika satuan(n) = ke maka n
+    selain itu jika satuan(n × kurs) = ke maka n × kurs
+    selain itu tidak_dapat_dihitung("kurs tidak sesuai dengan mata uangnya")
 
-# Rekaman-rekaman {anggota, …}, diurutkan menurut pemecah seri anggotanya.
-bantu menurut_anggota(daftar) : kumpulan:
-  lipat(daftar, urut: d: d.anggota, awal: [], langkah: (s, d): tambah_akhir(s, d))
+bantu menurut_anggota(daftar) : kumpulan
+  arti.id      Rekaman-rekaman {anggota, …}, diurutkan menurut pemecah
+               seri anggotanya.
+  aturan:
+    lipat(daftar, urut: d: d.anggota, awal: [], langkah: (s, d): tambah_akhir(s, d))
 
-# daftar: kumpulan berurutan berisi rekaman {anggota, bobot}. Hasil: kumpulan
-# berurutan berisi rekaman {anggota, bagian}, menurut urutan daftar.
-bantu bagi_habis(total, daftar, ke, sisa) : kumpulan:
-  misalkan urut = lipat(daftar, awal: [],
-                        langkah: (s, d): tambah_akhir(s, {anggota: d.anggota, bobot: d.bobot,
-                                                          i: banyaknya(s) + 1}))
-  misalkan jb = jumlah(urut, d: d.bobot)
-  misalkan tanda = jika total < 0 maka −1 selain itu 1
-  misalkan n = tanda × total ÷ ke
-  misalkan bagian = tiap(urut, d: {anggota: d.anggota, i: d.i,
-                                   tepat: d.bobot × n ÷ jb,
-                                   dasar: kelipatan_bawah(d.bobot × n ÷ jb, ke: 1)})
-  misalkan lebih = n − jumlah(bagian, b: b.dasar)
-  misalkan banyak = banyaknya(urut)
-  jika ada_yang(urut, d: d.bobot < 0) maka tidak_dapat_dihitung("ada bobot negatif")
-  selain itu jika jb = 0 maka tidak_dapat_dihitung("jumlah bobot nol")
-  selain itu jika kelipatan_bawah(n, ke: 1) ≠ n
-    maka tidak_dapat_dihitung("total bukan kelipatan ke")
-  selain itu tiap(bagian, b:
-    misalkan pecahan = b.tepat − b.dasar
-    misalkan tambahan = (jika sisa = ke_awal maka (jika b.i = 1 maka lebih selain itu 0)
-      selain itu jika sisa = ke_akhir maka (jika b.i = banyak maka lebih selain itu 0)
-      selain itu jika jumlah(bagian, c: jika c.tepat − c.dasar > pecahan
-                                  atau (c.tepat − c.dasar = pecahan dan c.i < b.i)
-                                  maka 1 selain itu 0) < lebih
-        maka 1 selain itu 0)
-    {anggota: b.anggota, bagian: tanda × (b.dasar + tambahan) × ke})
+bantu bagi_habis(total, daftar, ke, sisa) : kumpulan
+  arti.id      Membagi total menurut bobot, dengan jumlah bagian tepat
+               sama dengan total. daftar: kumpulan berurutan berisi
+               rekaman {anggota, bobot}. Hasil: kumpulan berurutan berisi
+               rekaman {anggota, bagian}, menurut urutan daftar.
+  aturan:
+    misalkan urut = lipat(daftar, awal: [],
+                          langkah: (s, d): tambah_akhir(s, {anggota: d.anggota, bobot: d.bobot,
+                                                            i: banyaknya(s) + 1}))
+    misalkan jb = jumlah(urut, d: d.bobot)
+    misalkan tanda = jika total < 0 maka −1 selain itu 1
+    misalkan n = tanda × total ÷ ke
+    misalkan bagian = tiap(urut, d: {anggota: d.anggota, i: d.i,
+                                     tepat: d.bobot × n ÷ jb,
+                                     dasar: kelipatan_bawah(d.bobot × n ÷ jb, ke: 1)})
+    misalkan lebih = n − jumlah(bagian, b: b.dasar)
+    misalkan banyak = banyaknya(urut)
+    jika ada_yang(urut, d: d.bobot < 0) maka tidak_dapat_dihitung("ada bobot negatif")
+    selain itu jika jb = 0 maka tidak_dapat_dihitung("jumlah bobot nol")
+    selain itu jika kelipatan_bawah(n, ke: 1) ≠ n
+      maka tidak_dapat_dihitung("total bukan kelipatan ke")
+    selain itu tiap(bagian, b:
+      misalkan pecahan = b.tepat − b.dasar
+      misalkan tambahan = (jika sisa = ke_awal maka (jika b.i = 1 maka lebih selain itu 0)
+        selain itu jika sisa = ke_akhir maka (jika b.i = banyak maka lebih selain itu 0)
+        selain itu jika jumlah(bagian, c: jika c.tepat − c.dasar > pecahan
+                                    atau (c.tepat − c.dasar = pecahan dan c.i < b.i)
+                                    maka 1 selain itu 0) < lebih
+          maka 1 selain itu 0)
+      {anggota: b.anggota, bagian: tanda × (b.dasar + tambahan) × ke})
 ```
 
 ## Pemakaian dan contoh

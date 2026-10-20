@@ -27,7 +27,7 @@ diperlukan lagi. Operasi lama disimpan di `lama.py`, hanya sebagai pembanding.
 
 ## Yang dicoba
 
-| Dikeluarkan dari daftar operasi | Ditulis di [`pustaka/hitung.md`](../pustaka/hitung.md) sebagai |
+| Dikeluarkan dari daftar operasi | Ditulis di [`isi/hitung.md`](../../../isi/hitung.md) sebagai |
 |---|---|
 | `rata` | `rata(k)` |
 | `median` | `median(k)`, dengan `diurutkan` dan `anggota_ke` |

@@ -79,16 +79,17 @@ contoh saldo_10_okt
 
 ## K2. Pendapatan dalam rupiah dari beberapa mata uang
 
-Di uji kertas, kurs dipilih dengan `k.dari = satuan(p.harga)`. Sifat yang
-nilainya kode satuan belum bisa ditulis, karena daftar kode satuan belum
-beralamat (temuan A29). Di sini kurs dicatat sebagai dua angka bersatuan,
-"1 USD = 16.200 IDR", dan mata uangnya dibaca dengan `satuan`. Mata uang
-diubah dengan `ubah_uang` dari pustaka hitung, yang hanya membaca kurs bila
-mata uangnya berbeda.
+Seperti di uji kertas, kurs dipilih dengan `k.dari = satuan(p.harga)`. Mata
+uang asal dan tujuan sebuah kurs adalah pilihan dari daftar kode satuan
+`uniti/satuan/Satuan` ([`isi/daftar-kode.md`](../../../isi/daftar-kode.md)).
+Nilai kurs bersatuan mata uang tujuan per mata uang asal, misalnya
+16.200 IDR/USD. Mata uang diubah dengan `ubah_uang` dari pustaka hitung, yang
+hanya membaca kurs bila mata uangnya berbeda.
 
 ```uniti
 modul kertas/k2@v1
   pakai uniti/hitung@v0
+  pakai uniti/satuan@v0
 
 konsep Organisasi
 konsep Penjualan
@@ -96,22 +97,24 @@ konsep Kurs
 
 sifat tanggal : tanggal
 sifat harga : angka (uang, bertambah)
-sifat asal : angka (uang, posisi)
-sifat tujuan : angka (uang, posisi)
+sifat dari : pilihan Satuan
+sifat ke : pilihan Satuan
+sifat nilai : angka (uang/uang, posisi)
 
 berlaku untuk Penjualan:
   tanggal      wajib
   harga        wajib
 
 berlaku untuk Kurs:
-  asal         wajib
-  tujuan       wajib
+  dari         wajib
+  ke           wajib
+  nilai        wajib
 
 bantu Penjualan.kurs : rujukan Kurs:
-  satu(semua(Kurs, k: satuan(k.asal) = satuan(ini.harga) dan satuan(k.tujuan) = IDR))
+  satu(semua(Kurs, k: k.dari = satuan(ini.harga) dan k.ke = IDR))
 
 bantu Penjualan.dalam_rupiah : angka:
-  ubah_uang(ini.harga, IDR, pada(ini.tanggal, ini.kurs.tujuan ÷ ini.kurs.asal))
+  ubah_uang(ini.harga, IDR, pada(ini.tanggal, ini.kurs.nilai))
 
 hitungan Organisasi.pendapatan(periode) : angka (uang, bertambah), tertutup:
   jumlah(semua(Penjualan, p: p.tanggal dalam periode), p: p.dalam_rupiah)
@@ -126,9 +129,10 @@ contoh pendapatan_oktober
   fakta        dicatat 31 Okt 2026 18.00
     org      jenis      Organisasi     berlaku 1 Sep 2026
     usd      jenis      Kurs           berlaku 1 Okt 2026
-    usd      asal       1 USD          berlaku 1 Okt 2026
-    f1: usd  tujuan     16.200 IDR     berlaku 1 Okt 2026
-    f2: usd  tujuan     16.300 IDR     berlaku 5 Okt 2026   mengganti f1
+    usd      dari       USD                berlaku 1 Okt 2026
+    usd      ke         IDR                berlaku 1 Okt 2026
+    f1: usd  nilai      16.200 IDR/USD     berlaku 1 Okt 2026
+    f2: usd  nilai      16.300 IDR/USD     berlaku 5 Okt 2026   mengganti f1
     p1       jenis      Penjualan      berlaku 3 Okt 2026
     p1       tanggal    3 Okt 2026     berlaku 3 Okt 2026
     p1       harga      100 USD        berlaku 3 Okt 2026

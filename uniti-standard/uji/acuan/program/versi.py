@@ -12,7 +12,7 @@ dengan versi baru; bila gagal, ia dilaporkan sebagai perilaku berubah
 
 Menjalankan, dari folder uji/acuan:
 
-    python -m program.versi pustaka/hitung.md kasus/15-perubahan.md contoh/penyusutan@v3 contoh/penyusutan@v4
+    python -m program.versi ../../isi/hitung.md kasus/15-perubahan.md contoh/penyusutan@v3 contoh/penyusutan@v4
 """
 
 from __future__ import annotations

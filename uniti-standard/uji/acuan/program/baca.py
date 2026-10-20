@@ -742,6 +742,10 @@ class Isi:
     nomor: int = 0
     # Jembatan di kartu (04 §2.1, 05 §2.5): (hubungan, alamat tujuan).
     jembatan: list[tuple[str, str]] = field(default_factory=list)
+    # Bagian kartu seperti ditulis: (kata bagian, isi). Kosong di bentuk
+    # ringkas (lampiran A §2.8).
+    kartu: list[tuple[str, str]] = field(default_factory=list)
+    ringkas: bool = False
 
     @property
     def alamat(self) -> str:
@@ -762,6 +766,7 @@ class Sifat(Isi):
 @dataclass(eq=False)
 class Daftar(Isi):
     terbuka: bool = False
+    kode: bool = False      # daftar kode: pilihannya kode dari standar luar
     pilihan: list[str] = field(default_factory=list)
 
 
@@ -890,11 +895,13 @@ def _jenis(teks: str, nomor: int, antara: bool) -> tuple[JenisNilai, list[str]]:
 _MODUL = re.compile(r"^([a-z0-9-]+/[a-z0-9-]+)@(\S+)$")
 JEMBATAN = ("sama_persis", "lebih_luas", "lebih_sempit", "mirip")
 _ALAMAT_ISI = re.compile(r"^[a-z0-9-]+/[a-z0-9-]+/[A-Za-z][A-Za-z0-9_]*$")
+_NAMA_PILIHAN = re.compile(r"^[a-z][a-z0-9_]*$")
+_KODE = re.compile(r"^[A-Za-z0-9]+$")  # kode dari standar luar, persis
 _IRI = re.compile(r"^[a-z][a-z0-9+.-]*://\S+$")
 _KEPALA = {
     "konsep": re.compile(r"^konsep ([A-Z][A-Za-z0-9]*)$"),
     "sifat": re.compile(r"^sifat ([a-z][a-z0-9_]*) : (.+)$"),
-    "daftar": re.compile(r"^daftar ([A-Z][A-Za-z0-9]*), (terbuka|tertutup)$"),
+    "daftar": re.compile(r"^daftar ([A-Z][A-Za-z0-9]*), (terbuka|tertutup|kode)$"),
     "pilihan": re.compile(r"^pilihan ([a-z][a-z0-9_]*) ke (\S+)$"),
     "berlaku": re.compile(r"^berlaku untuk (\S+):$"),
     "aturan": re.compile(
@@ -903,6 +910,11 @@ _KEPALA = {
     "sumbangan": re.compile(r"^sumbangan (\S+) ke (\S+)\.([a-z][a-z0-9_]*)$"),
     "contoh": re.compile(r"^contoh (\S+)$"),
 }
+
+
+def _isi_kartu(kartu: list[Bagian]) -> list[tuple[str, str]]:
+    """Bagian kartu selain daftar pilihan dan ungkapan aturan."""
+    return [(b.kata, b.teks()) for b in kartu if b.kata not in ("pilihan:", "aturan:")]
 
 
 def _jembatan(kartu: list[Bagian]) -> list[tuple[str, str]]:
@@ -980,7 +992,8 @@ class _Pembaca:
         if jenis == "konsep":
             kartu = _bagian_bagian(badan)
             induk = next((b.isi for b in kartu if b.kata == "induk"), None)
-            modul.tambah(Konsep(m.group(1), modul, n, _jembatan(kartu), induk))
+            modul.tambah(Konsep(m.group(1), modul, n, _jembatan(kartu), induk=induk,
+                                kartu=_isi_kartu(kartu)))
         elif jenis == "sifat":
             jn, tanda = _jenis(m.group(2), n, antara=False)
             if set(tanda) - {"banyak"}:
@@ -988,18 +1001,27 @@ class _Pembaca:
             bagian = _bagian_bagian(badan)
             kartu = {b.kata: b.teks() for b in bagian}
             pribadi = {"ya": True, "tidak": False}.get(kartu.get("pribadi"))
-            modul.tambah(Sifat(m.group(1), modul, n, _jembatan(bagian), jn, pribadi))
+            modul.tambah(Sifat(m.group(1), modul, n, _jembatan(bagian), jenis=jn,
+                               pribadi=pribadi, kartu=_isi_kartu(bagian)))
         elif jenis == "daftar":
-            daftar = Daftar(m.group(1), modul, n, terbuka=m.group(2) == "terbuka")
+            daftar = Daftar(m.group(1), modul, n, terbuka=m.group(2) == "terbuka",
+                            kode=m.group(2) == "kode")
+            pola = _KODE if daftar.kode else _NAMA_PILIHAN
+            daftar.kartu = _isi_kartu(_bagian_bagian(badan))
             for b in _bagian_bagian(badan):
                 if b.kata == "pilihan:":
-                    daftar.pilihan.extend(x.isi for x in b.lanjutan)
+                    for x in b.lanjutan:
+                        if not pola.match(x.isi):
+                            raise KesalahanTulisan(
+                                f"baris {x.nomor}: {x.isi} bukan nama pilihan (ALAMAT-2)")
+                        daftar.pilihan.append(x.isi)
             modul.tambah(daftar)
             for p in daftar.pilihan:
                 modul.tambah(PilihanIsi(p, modul, n, daftar=daftar.nama))
         elif jenis == "pilihan":
-            modul.tambah(PilihanIsi(m.group(1), modul, n, _jembatan(_bagian_bagian(badan)),
-                                    m.group(2)))
+            bagian = _bagian_bagian(badan)
+            modul.tambah(PilihanIsi(m.group(1), modul, n, _jembatan(bagian),
+                                    daftar=m.group(2), kartu=_isi_kartu(bagian)))
         elif jenis == "berlaku":
             sifat = []
             for b in _bagian_bagian(badan):
@@ -1013,6 +1035,7 @@ class _Pembaca:
             aturan = Aturan(_nama_di_modul(m.group(1), modul, n), modul, n, macam="sumbangan",
                             ke=(m.group(2), m.group(3)))
             aturan.ungkapan, aturan.pesan = self._ungkapan(ringkas, badan, n)
+            aturan.ringkas = ringkas
             modul.tambah(aturan)
         elif jenis == "contoh":
             modul.tambah(Contoh(_nama_di_modul(m.group(1), modul, n), modul, n,
@@ -1042,6 +1065,9 @@ class _Pembaca:
             elif set(tanda) - {"banyak"}:
                 raise KesalahanTulisan(f"baris {n}: bantu tidak terbuka atau tertutup")
         aturan.ungkapan, aturan.pesan = self._ungkapan(ringkas, badan, n)
+        aturan.ringkas = ringkas
+        if not ringkas:
+            aturan.kartu = _isi_kartu(_bagian_bagian(badan))
         modul.tambah(aturan)
 
     def _ungkapan(self, ringkas: bool, badan: list[Baris], n: int) -> tuple[object, dict]:

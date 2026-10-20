@@ -70,6 +70,7 @@ untuk manusia sebagai `rudi/penyewaan@v3`.
 | ‹pemilik› dan ‹modul› | huruf kecil a–z, angka, tanda hubung di tengah | `kemah-ceria`, `penyewaan` |
 | ‹nama› konsep dan daftar pilihan | diawali huruf besar, lalu huruf dan angka | `Sewa`, `JanjiTemu`, `CaraBayar` |
 | ‹nama› sifat, pilihan, aturan hitung, dan contoh | huruf kecil, angka, garis bawah di tengah | `tanggal_sewa`, `uang_tunai`, `tidak_bentrok` |
+| ‹nama› pilihan di daftar kode ([`03-nilai.md`](03-nilai.md) §2.6) | kode dari standar luarnya, persis: huruf Latin dasar dan angka | `IDR`, `kg`, `d` |
 
 Alamat hanya memakai huruf Latin dasar, supaya bisa ditulis, diketik, dan
 dibaca oleh sistem mana pun di dunia. Nama dalam bahasa manusia, termasuk

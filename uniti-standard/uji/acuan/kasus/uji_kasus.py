@@ -2,7 +2,8 @@
 
 Setiap contoh wajib lulus. Supaya lulus itu bermakna, setiap contoh juga
 dijalankan dengan hasil yang sengaja diubah, dan wajib gagal. Modul pustaka
-hitung selalu tersedia, sehingga kasus bisa memakainya.
+isi (pustaka hitung dan daftar kode) selalu tersedia, sehingga kasus bisa
+memakainya.
 """
 
 import re
@@ -14,7 +15,8 @@ from program.contoh import jalankan
 from program.susunan import Susunan
 
 FOLDER = Path(__file__).parent
-PUSTAKA = sorted((FOLDER.parent / "pustaka").glob("*.md"))
+ISI = FOLDER.parents[2] / "isi"
+PUSTAKA = sorted(ISI.rglob("*.md"))
 BERKAS = sorted(FOLDER.glob("*.md")) + PUSTAKA
 
 # Hasil pengganti yang pasti salah, menurut bentuk hasil aslinya.

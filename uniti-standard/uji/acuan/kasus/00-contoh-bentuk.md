@@ -10,8 +10,10 @@ Sebagian contoh di dokumen bentuk hanya diceritakan, misalnya contoh terima
 semuanya ditulis sebagai contoh utuh. Hasil yang diharapkan diambil dari
 dokumennya, bukan dari keluaran penghitung (BUKTI-12).
 
-Kamus belum ditulis. Modul `uniti/barang@v2` di bawah hanya tumpuan, supaya
-modul penyewaan punya konsep `Barang` untuk dipakai.
+Contoh di lampiran A memakai `uniti/barang@v2`, versi kamus yang dibayangkan.
+Kamus pertama yang sebenarnya ada di [`isi/kamus/`](../../../isi/kamus/), dengan
+versi v0. Jadi modul `uniti/barang@v2` di bawah hanya tumpuan, supaya modul
+penyewaan punya konsep `Barang` untuk dipakai.
 
 ## Tumpuan
 
