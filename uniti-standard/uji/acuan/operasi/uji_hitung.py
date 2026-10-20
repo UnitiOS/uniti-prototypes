@@ -186,6 +186,9 @@ bantu sendiri(n) : angka:
 
 hitungan Barang.bantu_memakai_dirinya : angka (uang, posisi), tertutup:
   sendiri(ini.harga)
+
+hitungan Barang.bantu_di_argumen_bantu : angka (uang, posisi), tertutup:
+  pertama(pertama(ini.harga, 0 IDR), 0 IDR)
 """
 
 
@@ -227,6 +230,12 @@ class HasilSifatHitungan(unittest.TestCase):
         """HITUNG-12."""
         self.assertEqual(harga("b.bantu_memakai_dirinya  T: 1 Okt 2026  D: 1 Okt 2026",
                                "100 IDR")[0], "kesalahan tulisan")
+
+    def test_bantu_di_argumen_bantu_bukan_memakai_dirinya(self):
+        """HITUNG-12: argumen `pertama(…)` milik aturan pemanggil, walaupun
+        baru dihitung di dalam `pertama` (HITUNG-51). Uji kertas M1."""
+        self.assertEqual(harga("b.bantu_di_argumen_bantu  T: 1 Okt 2026  D: 1 Okt 2026",
+                               "100 IDR")[0], "lulus")
 
     def test_hal_yang_belum_tergolong(self):
         """HITUNG-54: b belum Barang pada 30 Sep."""

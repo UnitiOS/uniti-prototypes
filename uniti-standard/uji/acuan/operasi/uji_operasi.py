@@ -138,6 +138,14 @@ class Ringkas(DasarUji):
         self.assertEqual(op.terbesar([t("1 Okt 2026"), t("5 Okt 2026")], WIB),
                          t("5 Okt 2026"))
 
+    def test_nol_terpilih_mengikuti_satuan(self):
+        """06 §2.8; uji kertas G2: terbesar(0, h.jam − 8 jam)."""
+        for hasil in (op.terbesar([a("0"), a("−2 jam")], WIB),
+                      op.terbesar([a("0"), a("0 jam")], WIB),
+                      op.terkecil([a("0 jam"), a("0")], WIB)):
+            self.assertTrue(op.sama_persis(hasil, a("0 jam")), hasil)
+        self.assertTrue(op.sama_persis(op.terbesar([a("0"), a("3 jam")], WIB), a("3 jam")))
+
     def test_jumlah_satuan_campur(self):
         self.assertTidakDapatDihitung("satuan tidak cocok", op.jumlah,
                                       [a("1 IDR"), a("1 USD")])

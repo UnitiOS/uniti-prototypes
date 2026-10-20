@@ -1,6 +1,6 @@
 # Penghitung acuan
 
-Status: langkah 3 dari 6 selesai; temuan A1 s.d. A20 ditetapkan di keputusan 0044, kecuali A18; program mengikuti keputusan 0045
+Status: langkah 4 dari 6 selesai; temuan A1 s.d. A20 ditetapkan di keputusan 0044, kecuali A18; program mengikuti keputusan 0045; temuan A29 s.d. A32 dari langkah 4 belum diputuskan
 
 Program kecil yang menjalankan aturan hitung **persis** menurut
 [`bentuk/06-aturan-hitung.md`](../../bentuk/06-aturan-hitung.md), membaca
@@ -71,7 +71,7 @@ temuan di bawah), **kesalahan tulisan**, atau **diganti** (BUKTI-21).
 | `operasi/` | Uji kecil per aturan HITUNG dan TULIS, termasuk titik batas, dan uji pustaka hitung | 2 dan 3 |
 | `pustaka/hitung.md` | Draf pustaka hitung yang pertama, dengan 7 contoh. Pindah ke `isi/` di tahap 6 | 3 |
 | `kasus/00-contoh-bentuk.md` | Contoh dari `06` §4, `08` §4, dan lampiran A §4 | 3 |
-| `kasus/` | 12 domain uji kertas, ditulis ulang dalam notasi acuan | 4 dan 5 |
+| `kasus/01-keuangan.md` s.d. `13-di-luar-hitungan.md` | 38 kasus uji kertas dari 12 domain, ditulis ulang dalam notasi acuan dengan inti dan pustaka hitung, satu modul per kasus | 4 |
 | `kasus/uji_kasus.py` | Setiap contoh di kasus dan pustaka lulus, dan gagal bila hasil yang diharapkannya diubah | 3 |
 | `percobaan/` | Inti hitung dan pustaka hitung, yang menjadi dasar keputusan 0045, dengan operasi lama sebagai pembanding. Dijalankan terpisah: `python -m percobaan.inti` | — |
 
@@ -82,7 +82,7 @@ temuan di bawah), **kesalahan tulisan**, atau **diganti** (BUKTI-21).
 | 1 | Tata tulis: `lampiran/A-tata-tulis.md` | selesai |
 | 2 | Nilai dan operasi, dengan uji kecil | selesai: 79 uji lulus |
 | 3 | Pembaca dan penilai; contoh di `08` §4 | selesai: 16 contoh lulus, 128 uji lulus sesudah usulan temuan dijalankan. Sesudah keputusan 0045: 23 contoh dan 143 uji lulus |
-| 4 | 38 kasus uji kertas dalam notasi acuan | belum |
+| 4 | 38 kasus uji kertas dalam notasi acuan | selesai: 86 contoh lulus. Seluruhnya 109 contoh dan 145 uji lulus |
 | 5 | Contoh batas tambahan | sebagian sudah diuji di langkah 2 |
 | 6 | Syarat dan perubahan mundur | belum |
 
@@ -97,6 +97,48 @@ Yang belum dijalankan penghitung: laporan arah sebelum aturan dibekukan
 tidak memengaruhi hasil, seperti label wajib. Semuanya pemeriksaan sebelum
 pembekuan, bukan hitungan.
 
+Di langkah 4, ke-38 kasus uji kertas ditulis ulang di `kasus/01-keuangan.md`
+sampai `kasus/13-di-luar-hitungan.md`, satu modul per kasus, dengan inti dan
+pustaka hitung: 86 contoh. Hasil yang diharapkan diambil dari uji kertas.
+Semuanya lulus, dan tidak ada kasus yang tidak bisa ditulis.
+
+Yang berbeda dari tulisan uji kertas, karena tulisannya tidak sesuai standar
+atau karena keputusan 0045:
+
+| Kasus | Di uji kertas | Di sini |
+|---|---|---|
+| K1 | Penerimaan dan pengeluaran sama-sama `jumlah`, dengan arah berbeda | Dua sifat, karena arah ditulis di kartu sifat |
+| K3 | Setiap baris punya debit dan kredit. Yang tidak diisi kosong, dan kosong yang dijumlahkan tidak dapat dihitung | Setiap baris punya sisi dan jumlah |
+| P2 | `m.jenis` untuk masuk atau keluar | `m.macam`, karena `jenis` adalah sifat dasar |
+| S4, G2 | Lama waktu dibandingkan dan dikali dengan angka tanpa satuan | `÷ 1 hari`, `8 jam`, dan tarif bersatuan |
+| O1 | `u.induk_unit = ini`, padahal induk unit teratas kosong | `ada(u.induk_unit) dan …` (A32) |
+| O3 | Pasangan `(draf, diajukan)` | Rekaman `{dari: draf, ke: diajukan}` |
+| K4, K5, K6, G3, J1, J2, C2, E1, E3, X1 | Operasi lama dengan argumen bernama dan pengikat, misalnya `bulatkan(n, ke: 1 IDR, cara: biasa)` | Bantu pustaka: `bulatkan(n, 1 IDR, biasa)`, `median(tiap(k, x: …))` |
+
+P3, J3, R1, E1, dan E3 di uji kertas hanya diceritakan; di sini aturannya
+ditulis utuh. Kasus P1 tanpa modul sewa tidak bisa memuat fakta sewa, karena
+konsep dari modul yang tidak dipasang tidak bisa disebut.
+
+**Tingkat berubah karena pustaka.** Tingkat dihitung dari operasi di dalam
+bantu pustaka (HITUNG-11), dan `bagi_habis`, `menurut_anggota`, serta `median`
+memakai `lipat`. Karena itu K4, K5, K6, dan C2 kini tingkat 2, bukan 1 seperti
+di uji kertas: 22 kasus tingkat 1, 9 tingkat 2, dan 3 tingkat 3. Keputusan
+0045 baru menyebut ini untuk `median` dan `persentil`. Tingkat ini dihitung
+dengan membaca aturannya, karena penghitung belum menghitung tingkat.
+
+**Dua kesalahan program, ditemukan kasus.**
+
+- `terbesar(0, h.jam − 8 jam)` menghasilkan 0 tanpa satuan, padahal nol tanpa
+  satuan mengikuti satuan angka yang dipakai bersamanya (06 §2.8). Sesudah
+  dikali upah per jam, nol itu menjadi 0 IDR/jam, yang tidak bisa dijumlahkan
+  dengan IDR (G2). Kini `terkecil` dan `terbesar` memberi nol itu satuannya.
+- Sejak argumen bantu dihitung hanya bila dipakai (keputusan 0045), argumen itu
+  dihitung di dalam bantu yang menerimanya. Akibatnya
+  `kalikan(b.komponen.bahan_dasar, …)`, yang lewat rekursi memanggil `kalikan`
+  lagi, terbaca sebagai bantu yang memakai dirinya sendiri (HITUNG-12),
+  padahal argumen itu milik pemanggilnya (M1). Kini argumen dihitung dengan
+  tumpukan aturan pemanggilnya.
+
 Titik batas dari laporan pemeriksaan yang sudah diuji di langkah 2: seri di
 `bagi_habis` (K5), median genap (C2), 0,125 dibulatkan ke 0,01 (E3), hari
 batas rentang (P1 8 Okt, R1 15 Jan 2027), dan batas `≤` (O2 tepat
@@ -106,7 +148,8 @@ batas rentang (P1 8 Okt, R1 15 Jan 2027), dan batas `≤` (O2 tepat
 
 Keadaan yang belum ditetapkan standar, ditemukan saat menulis program. A1
 s.d. A14 dari langkah 2, A15 s.d. A20 dari langkah 3, A21 s.d. A27 sesudah
-usulan dijalankan, A28 saat menulis keputusan 0044.
+usulan dijalankan, A28 saat menulis keputusan 0044, A29 s.d. A32 dari
+langkah 4.
 
 **Ditetapkan (2026-10-19).** Usulan A1 s.d. A20 lebih dulu dijalankan
 sementara di program, supaya hasilnya terlihat sebelum diputuskan: 128 uji
@@ -167,3 +210,7 @@ dan contoh gagal dengan jelas. *D* di contoh itu tetap `20 Mar 2026 12.00`.
 | A26 | `riwayat(x.s, dalam: r)` bila `x` kosong | `hitung.Penilai._op_riwayat` | Kumpulan kosong, seperti `x.s` dari rujukan kosong yang menghasilkan kosong | belum diatur |
 | A27 | `riwayat` untuk sifat yang banyak nilainya: urutan nilai yang berlaku pada waktu yang sama | `hitung.Penilai._op_riwayat` | Menurut waktu berlaku, lalu waktu dicatat, seperti pembacaan fakta di 01 §2.5 | belum diatur |
 | A28 | HITUNG-52 melaporkan alasan bagian pertama, tetapi hasil `sumbangan` tidak berurutan dan bukan hal, sehingga tidak punya pemecah seri. Bila dua sumbangan tidak dapat dihitung dengan alasan berbeda, alasan mana yang dilaporkan belum ditentukan. Program menghitung sumbangan menurut urutan modul yang dipasang | `hitung.Penilai._sumbangan` | Sumbangan dihitung menurut alamat modulnya, lalu alamat sumbangannya | belum diputuskan |
+| A29 | Sifat yang nilainya kode satuan, misalnya mata uang asal sebuah kurs, belum bisa ditulis. `satuan(n)` menghasilkan pilihan dari daftar kode satuan, tetapi daftar itu belum beralamat, sehingga kartu sifat dan contoh tidak bisa menyebutnya (K2) | `contoh._nilai`, `operasi.satuan_sebagai_pilihan` | Daftar kode satuan diberi alamat saat `isi/daftar-kode` ditulis (tahap 6). Sampai saat itu kurs ditulis sebagai dua angka bersatuan, "1 USD = 16.200 IDR", seperti di K2 | belum diatur |
+| A30 | Syarat yang memeriksa hari-hari ke depan dengan `deret` dan `pada` ditolak pada waktu berlaku aksi, bukan pada hari yang gagal. Contoh penolakan di 06 §2.12 menyebut "tenda T4, 21 Oktober", dan uji kertas P4 juga mengharapkan 21 Oktober. Padahal hal yang gagal adalah sewanya, dan 21 Oktober hanya ada di dalam ungkapan syarat. Sewa lain yang memakai hari itu juga ikut gagal | `syarat.Pemeriksa._syarat_pada` | Contoh di 06 §2.12 diperbaiki: sewa dan waktu berlaku aksi. Hari yang gagal bisa dicari pembaca penolakan dengan menghitung syaratnya per hari | belum diputuskan |
+| A31 | Nilai syarat sebelum aksi (06 §2.12 langkah 3), untuk syarat yang memakai `sebelum` atau `aksi_ini`. Tanpa aksi, keduanya tidak punya arti. Dulu program berhenti dengan kesalahan tulisan (O3) | `syarat.Pemeriksa._syarat_pada` | Syarat yang membaca aksi dibaca sebagai belum ada sebelum aksi, sehingga aksi ditolak bila sesudahnya tidak. Pembelian besar yang sudah ada lalu diubah tanpa penyetuju tetap ditolak | belum diputuskan: usulan dijalankan sementara |
+| A32 | Rujukan yang boleh kosong dibandingkan dengan `=`, misalnya `u.induk_unit = ini` untuk unit teratas. Menurut 06 §2.9 hasilnya tidak dapat dihitung, sehingga seluruh `semua` gagal (O1) | — | Tetap: kosong yang diam-diam dianggap tidak sama bisa menyembunyikan data yang belum dicatat, misalnya penerimaan tanpa kas. Penulis memakai `ada(…) dan …`. Mesin SEBAIKNYA melaporkan perbandingan sifat yang tidak wajib tanpa `ada` sebelum aturan dibekukan, seperti HITUNG-55 | ditetapkan: 06 §2.9. Laporan sebelum dibekukan belum dijalankan |

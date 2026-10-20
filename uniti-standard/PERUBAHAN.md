@@ -31,6 +31,18 @@ menjadi isi.
   - `program/` memakai inti. Uji untuk operasi yang keluar dari inti menjadi
     uji pustaka, dengan angka yang sama. 143 uji dan 23 contoh lulus.
 
+**Uji kertas dijalankan mesin (2026-10-20):** langkah 4 penghitung acuan.
+- `uji/acuan/kasus/01-keuangan.md` sampai `13-di-luar-hitungan.md`: ke-38 kasus
+  uji kertas dalam notasi acuan, dengan inti dan pustaka hitung, 86 contoh.
+  Semuanya lulus; seluruhnya 109 contoh dan 145 uji lulus.
+- K4, K5, K6, dan C2 kini tingkat 2, karena bantu pustaka yang dipakainya
+  memakai `lipat`.
+- Dua kesalahan program diperbaiki: nol tanpa satuan yang terpilih oleh
+  `terbesar`, dan argumen bantu yang dihitung dengan tumpukan aturan yang
+  salah.
+- Temuan A29 s.d. A32 di `uji/acuan/README.md`, belum diputuskan.
+- `uji/01-hitung.md`: catatan bahwa kasusnya sudah dijalankan mesin.
+
 **Pelengkap dari penghitung acuan (2026-10-19):** temuan A1 s.d. A20,
 kecuali A18.
 - Usulan untuk setiap temuan lebih dulu dijalankan di `uji/acuan/program/`.

@@ -164,20 +164,30 @@ class Ling:
 
 class _Tunda:
     """Nilai `misalkan` atau argumen bantu, dihitung saat pertama dipakai
-    (HITUNG-51)."""
+    (HITUNG-51).
+
+    Ungkapannya milik aturan yang menulisnya, jadi dihitung dengan tumpukan
+    aturan saat ia ditulis, bukan saat dipakai. Tanpa itu,
+    `kalikan(b.komponen.bahan_dasar, …)` yang dipakai di dalam `kalikan`
+    terbaca sebagai `kalikan` memakai dirinya sendiri (HITUNG-12).
+    """
 
     def __init__(self, penilai: Penilai, ungkapan: object, ling: Ling):
         self.penilai, self.ungkapan, self.ling = penilai, ungkapan, ling
+        self.tumpukan = list(penilai._tumpukan)
         self.selesai = False
         self.hasil: object = None
         self.gagal: TidakDapatDihitung | None = None
 
     def paksa(self) -> object:
         if not self.selesai:
+            simpan, self.penilai._tumpukan = self.penilai._tumpukan, list(self.tumpukan)
             try:
                 self.hasil = self.penilai.nilai(self.ungkapan, self.ling)
             except TidakDapatDihitung as e:
                 self.gagal = e
+            finally:
+                self.penilai._tumpukan = simpan
             self.selesai = True
         if self.gagal is not None:
             raise self.gagal

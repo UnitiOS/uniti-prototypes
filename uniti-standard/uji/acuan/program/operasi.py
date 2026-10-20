@@ -262,22 +262,26 @@ def _tidak_kosong(nilai: Sequence[object], untuk: str) -> None:
         raise TidakDapatDihitung("kumpulan kosong", f"{untuk} atas kumpulan kosong")
 
 
-def terkecil(nilai: Sequence[object], zona_baku: Zona) -> object:
-    _tidak_kosong(nilai, "terkecil")
-    hasil = isi(nilai[0], "terkecil")
+def _pilih(nilai: Sequence[object], untuk: str, tanda: int, zona_baku: Zona) -> object:
+    """Nol tanpa satuan mengikuti satuan angka lain yang dipakai bersamanya
+    (06 §2.8), juga bila nol itu yang terpilih: terbesar(0, −2 jam) = 0 jam."""
+    _tidak_kosong(nilai, untuk)
+    hasil = isi(nilai[0], untuk)
     for x in nilai[1:]:
-        if _bandingkan(x, hasil, zona_baku) < 0:
+        x = isi(x, untuk)
+        if isinstance(x, Angka) and isinstance(hasil, Angka):
+            x, hasil = _samakan(x, hasil, untuk)
+        if _bandingkan(x, hasil, zona_baku) * tanda > 0:
             hasil = x
     return hasil
+
+
+def terkecil(nilai: Sequence[object], zona_baku: Zona) -> object:
+    return _pilih(nilai, "terkecil", -1, zona_baku)
 
 
 def terbesar(nilai: Sequence[object], zona_baku: Zona) -> object:
-    _tidak_kosong(nilai, "terbesar")
-    hasil = isi(nilai[0], "terbesar")
-    for x in nilai[1:]:
-        if _bandingkan(x, hasil, zona_baku) > 0:
-            hasil = x
-    return hasil
+    return _pilih(nilai, "terbesar", 1, zona_baku)
 
 
 def semua_benar(nilai: Sequence[object]) -> bool:

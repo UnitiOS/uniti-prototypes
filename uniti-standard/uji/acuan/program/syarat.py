@@ -12,9 +12,9 @@ hal yang disentuh aksi atau hal yang tergolong ke konsep syarat itu.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, fields, is_dataclass
 
-from .baca import Aturan, Konsep, Modul, Sifat
+from .baca import Aturan, Khusus, Konsep, Modul, Panggil, Sifat, Tetap
 from .hitung import JENIS, Aksi, Fakta, Gudang, Penilai
 from .nilai import Hal, KesalahanTulisan, TidakDapatDihitung
 from .susunan import Susunan
@@ -140,7 +140,10 @@ class Pemeriksa:
             if sesudah:
                 continue
             # Ditolak bila sebelum aksi bernilai ya atau belum ada (langkah 3).
-            if h in sebelum_ada and not self._baca(self.penilai_sebelum, s, h, T)[0]:
+            # Syarat yang membaca aksi tidak punya nilai sebelum aksi, jadi
+            # dibaca sebagai belum ada (usulan A31, belum diputuskan).
+            if (h in sebelum_ada and not membaca_aksi(s.ungkapan)
+                    and not self._baca(self.penilai_sebelum, s, h, T)[0]):
                 continue
             tolak.append(Penolakan(s.alamat, h, T, s.modul.nama_lengkap,
                                    s.pesan.get("id"), alasan))
@@ -153,6 +156,19 @@ class Pemeriksa:
             return penilai.hitung(s, h, [], T), None
         except TidakDapatDihitung as e:
             return False, e.macam
+
+
+def membaca_aksi(n: object) -> bool:
+    """Apakah ungkapan syarat memakai `sebelum(…)` atau `aksi_ini`."""
+    if isinstance(n, Panggil) and n.nama == "sebelum":
+        return True
+    if isinstance(n, Khusus) and n.kata == "aksi_ini":
+        return True
+    if isinstance(n, (list, tuple)):
+        return any(membaca_aksi(x) for x in n)
+    if is_dataclass(n) and not isinstance(n, (Tetap, type)):
+        return any(membaca_aksi(getattr(n, f.name)) for f in fields(n))
+    return False
 
 
 def periksa(susunan: Susunan, terpasang: list[Modul], sebelum: Gudang,

@@ -34,6 +34,13 @@ Ketiganya adalah langkah berikutnya (§7).
 memakai bentuk yang lebih ringkas. Yang diuji adalah **operasinya**, bukan cara
 penulisannya.
 
+**Sudah dijalankan mesin.** Ke-38 kasus ditulis ulang dalam notasi acuan,
+dengan inti dan pustaka hitung
+([`keputusan/0045`](../keputusan/0045-inti-dan-pustaka-hitung.md)), dan
+dijalankan penghitung acuan di [`acuan/kasus/`](acuan/kasus/). Semuanya lulus.
+Tulisan di bawah dibiarkan seperti semula; yang perlu diubah dicatat di
+[`acuan/README.md`](acuan/README.md), langkah 4.
+
 ---
 
 ## 3. Operasi yang diuji
@@ -796,7 +803,9 @@ Ke-12 mesin hitung yang dicatat di percobaan PoC semuanya tertangani:
    terpisah ([`periksa/01-hitung.md`](periksa/01-hitung.md)). Pemeriksaan
    oleh akuntan manusia masih dianjurkan.
 2. **Penghitung acuan.** Program kecil yang menjalankan semua kasus persis
-   menurut `06-aturan-hitung`.
+   menurut `06-aturan-hitung`. Selesai untuk ke-38 kasus
+   ([`acuan/`](acuan/README.md)). K4, K5, K6, dan C2 kini tingkat 2, karena
+   memakai pustaka hitung yang ditulis dengan `lipat`.
 3. **Uji skala.** Jutaan fakta buatan; hitung penuh, pembaruan bertahap, dan
    koreksi mundur.
 4. **Implementasi kedua**, misalnya terjemahan ke SQL. Hasilnya harus sama
