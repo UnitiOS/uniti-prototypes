@@ -55,7 +55,7 @@ contoh koreksi_mundur_aman
     j1       barang   t4           berlaku 5 Okt 2026
     j1       jumlah   8            berlaku 5 Okt 2026
   aksi         dicatat 20 Okt 2026 10.00
-    f2: e1   jumlah   9            berlaku 1 Okt 2026   mengganti f1
+    f2: e1   jumlah   9            berlaku 1 Okt 2026   mengoreksi f1
   hasil        diterima
   tanya        t4.stok   T: 5 Okt 2026   D: 20 Okt 2026 12.00
   hasil        1
@@ -71,7 +71,7 @@ contoh koreksi_mundur_melanggar
   zona         WIB
   fakta        sama dengan koreksi_mundur_aman
   aksi         dicatat 20 Okt 2026 10.00
-    f2: e1   jumlah   5            berlaku 1 Okt 2026   mengganti f1
+    f2: e1   jumlah   5            berlaku 1 Okt 2026   mengoreksi f1
   hasil        ditolak oleh stok_tidak_negatif, hal t4, pada 5 Okt 2026
 
 contoh koreksi_jauh_di_masa_lalu
@@ -98,7 +98,7 @@ contoh koreksi_jauh_di_masa_lalu
     j3       barang   t4           berlaku 20 Sep 2026
     j3       jumlah   2            berlaku 20 Sep 2026
   aksi         dicatat 20 Okt 2026 10.00
-    f2: e1   jumlah   8            berlaku 15 Jan 2026   mengganti f1
+    f2: e1   jumlah   8            berlaku 15 Jan 2026   mengoreksi f1
   hasil        ditolak oleh stok_tidak_negatif, hal t4, pada 20 Sep 2026
 
 contoh pelanggaran_lama_tidak_menghalangi

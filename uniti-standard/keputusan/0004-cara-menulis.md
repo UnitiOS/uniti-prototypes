@@ -1,7 +1,8 @@
 # 0004. Lokasi, bahasa, dan cara meninjau standar
 
 Tanggal: 2026-10-17
-Status: sebagian diganti oleh 0048. Kepemilikan pindah dari tahap 4 ke v0.2.
+Status: sebagian diganti oleh 0048 dan 0052. Kepemilikan pindah dari tahap 4
+ke v0.2 (0048). Tahap 7 menjadi uji singkat, dan tahap 8 ditambahkan (0052).
 
 **Latar**
 Standar perlu tempat, bahasa, dan cara kerja sebelum isinya ditulis.
@@ -26,7 +27,8 @@ Standar perlu tempat, bahasa, dan cara kerja sebelum isinya ditulis.
 | 4 | Aturan hitung, bukti, kepemilikan |
 | 5 | Uji bentuk lintas domain |
 | 6 | Isi awal: kartu konsep, daftar kode, kamus pertama |
-| 7 | Membekukan v0.1, lalu membandingkannya dengan sistem |
+| 7 | Uji singkat: masuk akal, dan lebih baik dari prototipe (0052) |
+| 8 | Mengunci v0.1, menerjemahkannya ke bahasa Inggris, dan mengemasnya (0052) |
 
 **Alternatif**
 - *Langsung bahasa Inggris.* Ditolak untuk sekarang: lebih sulit ditinjau

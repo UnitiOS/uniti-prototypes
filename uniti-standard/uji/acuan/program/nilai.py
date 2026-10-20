@@ -38,6 +38,14 @@ MACAM_ALASAN = frozenset({
     "waktu terbalik", "urutan tidak tentu",
 })
 
+# Urutan tabel di 06 §2.9. Bila anggota yang gagal tidak punya urutan hitung,
+# yang dilaporkan adalah macam yang paling atas (keputusan 0054).
+URUTAN_ALASAN = (
+    "nilai kosong", "bagi nol", "bukan satu", "kumpulan kosong",
+    "satuan tidak cocok", "perlu dibulatkan", "melanggar arah", "putaran",
+    "waktu terbalik", "urutan tidak tentu", "dihitamkan", "dinyatakan aturan",
+)
+
 
 class TidakDapatDihitung(Exception):
     """Hasil yang tidak dapat dihitung, beserta macam alasannya.
@@ -171,13 +179,21 @@ MURNI = Satuan()
 BESARAN = frozenset({"uang", "lama_waktu", "massa", "panjang"})
 
 
-def besaran(s: Satuan) -> dict[str, int]:
-    """Besaran sebuah satuan: {uang: 1, lama_waktu: −1} untuk IDR/hari."""
+def besaran(s: Satuan) -> dict[str, int] | None:
+    """Besaran sebuah satuan: {uang: 1, lama_waktu: −1} untuk IDR/hari.
+
+    Kode yang berbeda tidak saling meniadakan, walaupun besarannya sama:
+    IDR·jam/hari tidak punya besaran, karena jam dan hari hanya bisa saling
+    meniadakan lewat konversi (06 §2.8, keputusan 0054). Hasilnya None."""
     peta: dict[str, int] = {}
+    tanda: dict[str, set[int]] = {}
     for kode, p in s.unsur:
         kelompok = kelompok_kode(kode)[0]
         nama = "uang" if kelompok.startswith("uang:") else _BESARAN[kelompok]
         peta[nama] = peta.get(nama, 0) + p
+        tanda.setdefault(nama, set()).add(1 if p > 0 else -1)
+    if any(len(t) > 1 for t in tanda.values()):
+        return None
     return {k: p for k, p in peta.items() if p}
 
 

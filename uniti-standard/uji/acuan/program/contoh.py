@@ -167,6 +167,10 @@ class _Jalan:
             nilai = self._nilai(nilai_teks, sifat, salah) if nilai_teks else None
         if target is not None and (target.hal != hal or target.sifat != alamat):  # FAKTA-9
             raise KesalahanTulisan(f"{salah}: sasaran {sasaran} tentang hal atau sifat lain")
+        if (ragam in ("penggantian", "pengakhiran")  # FAKTA-10
+                and ke_saat(berlaku, self.zona) <= ke_saat(target.berlaku, self.zona)):
+            raise KesalahanTulisan(f"{salah}: {ragam} wajib berlaku sesudah sasarannya; "
+                                   f"bila waktu berlaku sasarannya yang salah, pakai koreksi")
 
         self.urutan[0] += 1
         f = Fakta(hal, alamat, nilai, berlaku, dicatat, aksi, ragam, target, label, self.urutan[0])

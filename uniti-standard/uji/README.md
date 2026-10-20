@@ -26,4 +26,5 @@ memperbaiki, dan membekukan dokumen di `bentuk/`.
 | [`periksa/01-hitung.md`](periksa/01-hitung.md) | Pemeriksaan angka uji kertas oleh pemeriksa terpisah | pemeriksaan angka | putaran 1 selesai |
 | [`acuan/`](acuan/README.md) | Penghitung acuan: program yang menjalankan aturan hitung persis menurut standar, termasuk ke-38 kasus uji kertas, titik batasnya, dan syarat dengan koreksi mundur | uji acuan | langkah 6 dari 6 selesai |
 | [`02-lintas-domain.md`](02-lintas-domain.md) | Tahap 5: bagian bentuk yang belum teruji, terutama perubahan, hubungan, dan kontrak antarversi | uji acuan | selesai |
+| [`03-uji-singkat.md`](03-uji-singkat.md) | Tahap 7: apakah standar menyelesaikan masalah prototipe, apakah ada yang hilang, dan apakah masuk akal sebagai satu kesatuan | uji kertas dan uji acuan | selesai |
 | `kesesuaian/` | Uji kesesuaian untuk implementasi, per bagian dan per tingkat ([`bentuk/08-bukti.md`](../bentuk/08-bukti.md) §2.9) | uji kesesuaian | belum ditulis |

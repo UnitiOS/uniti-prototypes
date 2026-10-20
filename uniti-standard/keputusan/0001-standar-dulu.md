@@ -1,7 +1,8 @@
 # 0001. Standar dulu, perangkat lunak mengikuti
 
 Tanggal: 2026-10-17
-Status: diterima
+Status: sebagian diganti oleh 0052. Hasil perbandingan dengan sistem adalah
+sistem baru yang dibangun dari standar, bukan daftar perubahan untuk prototipe.
 
 **Latar**
 Selama prototipe, kosakata dasar Uniti (peran-peran di "core") dirancang

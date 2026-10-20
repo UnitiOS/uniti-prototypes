@@ -146,6 +146,18 @@ aksi itu diperhitungkan:
 - setiap sifat yang dipakai wajib berlaku untuk jenis subjeknya;
 - setiap rujukan wajib menunjuk hal yang tergolong ke konsep yang dirujuk.
 
+**Waktu yang disentuh** sebuah aksi adalah waktu berlaku setiap faktanya,
+ditambah waktu berlaku sasaran setiap koreksi, penarikan, dan penghitaman.
+Ketiganya mengubah keadaan pada waktu sasarannya, misalnya koreksi yang
+menggeser tanggal. Penggantian dan pengakhiran hanya mengubah keadaan sejak
+waktu berlakunya sendiri, jadi waktu sasarannya tidak ikut. Sifat wajib
+diperiksa pada setiap waktu yang disentuh.
+
+Pemeriksaan kedua dan ketiga di atas hanya untuk fakta yang menyatakan nilai
+(pernyataan, penggantian, dan koreksi), dibaca pada waktu berlaku fakta itu.
+Penarikan, pengakhiran, dan penghitaman tidak menyatakan nilai baru, jadi
+menarik seluruh catatan yang salah dalam satu aksi tetap bisa dilakukan.
+
 Bila salah satu syarat tidak terpenuhi, **seluruh aksi ditolak**, dan tidak ada
 satu fakta pun dari aksi itu yang tercatat.
 
@@ -203,8 +215,10 @@ tersendiri, supaya pemakai tahu sebelum memasang versi itu.
 
 **Berlaku untuk**
 
-- **KONSEP-6.** Sebuah fakta TIDAK BOLEH memakai sifat yang tidak berlaku untuk
-  salah satu jenis subjeknya, atau untuk induknya, kecuali sifat dasar jenis.
+- **KONSEP-6.** Sebuah fakta yang menyatakan nilai TIDAK BOLEH memakai sifat
+  yang tidak berlaku untuk satu pun jenis subjeknya pada waktu berlaku fakta
+  itu, atau untuk induknya, kecuali sifat dasar jenis. Hal yang pada waktu
+  itu belum punya jenis tidak punya sifat yang berlaku.
 - **KONSEP-7.** Pernyataan bahwa sebuah sifat berlaku untuk sebuah konsep BOLEH
   ditulis oleh siapa pun di modulnya sendiri, dan hanya berlaku bagi
   organisasi yang memasang modul itu.
@@ -239,8 +253,8 @@ tersendiri, supaya pemakai tahu sebelum memasang versi itu.
 
 - **KONSEP-18.** Setelah semua fakta dalam sebuah aksi diperhitungkan, setiap
   hal yang menjadi subjek fakta dalam aksi itu WAJIB memiliki nilai yang
-  berlaku untuk setiap sifat yang wajib bagi jenisnya, pada setiap waktu
-  berlaku yang dinyatakan aksi itu untuk hal tersebut.
+  berlaku untuk setiap sifat yang wajib bagi jenisnya, pada setiap waktu yang
+  disentuh aksi itu untuk hal tersebut (§2.7).
 - **KONSEP-19.** Aksi yang tidak memenuhi KONSEP-6, KONSEP-18, atau NILAI-16
   WAJIB ditolak seluruhnya.
 
@@ -352,6 +366,6 @@ tidak wajib. Sekolah yang ingin wali kelas wajib membuat turunan
    selalu berupa Sewa, Penjualan, atau lainnya?
 2. **Data pribadi bertingkat [sementara].** Apakah cukup ya/tidak, atau perlu
    tingkat, misalnya data kesehatan yang lebih peka? Menunggu tinjauan hukum.
-3. **Celah waktu pada sifat wajib.** KONSEP-18 hanya memeriksa waktu berlaku
-   yang disentuh sebuah aksi. Apakah perlu pemeriksaan menyeluruh atas seluruh
+3. **Celah waktu pada sifat wajib.** KONSEP-18 hanya memeriksa waktu yang
+   disentuh sebuah aksi. Apakah perlu pemeriksaan menyeluruh atas seluruh
    riwayat sebuah hal?

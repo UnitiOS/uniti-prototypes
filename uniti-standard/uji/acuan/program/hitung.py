@@ -24,7 +24,7 @@ from .baca import (
 from .nilai import (
     KOSONG, UTC, Angka, BelumDiatur, Hal, KesalahanTulisan, Kumpulan, Pilihan,
     Rekaman, Rentang, Teks, TidakDapatDihitung, adalah_waktu, berujung,
-    besaran, ke_saat, satuan as baca_satuan,
+    URUTAN_ALASAN, besaran, ke_saat, satuan as baca_satuan,
 )
 from .susunan import Susunan
 
@@ -93,18 +93,34 @@ class Gudang:
         a, b = op._seragam(a, b, self.zona_baku)
         return a <= b
 
-    def berlaku(self, hal: Hal, sifat: str, T: object, D: dt.datetime) -> list[Fakta]:
+    def berlaku(self, hal: Hal, sifat: str, T: object, D: dt.datetime,
+                satu: bool = False) -> list[Fakta]:
         """Fakta yang berlaku pada T, menurut yang diketahui per D
-        (01 §2.5, FAKTA-17). Urut menurut waktu berlaku dan waktu dicatat."""
+        (01 §2.5, FAKTA-17). Urut menurut waktu berlaku dan waktu dicatat.
+
+        Sifat yang satu nilainya dibaca sebagai satu garis waktu; sifat yang
+        banyak nilainya, termasuk jenis, dibaca per nilai (keputusan 0053)."""
         diketahui = [f for f in self._indeks.get((hal, sifat), []) if f.dicatat <= D]
         dibuang = {id(f.sasaran) for f in diketahui if f.ragam in ("koreksi", "penarikan")}
-        sisa = [f for f in diketahui if id(f) not in dibuang]
-        diakhiri = {id(_tempat(g.sasaran)) for g in sisa
-                    if g.ragam in ("penggantian", "pengakhiran")
-                    and self._paling_lambat(g.berlaku, T)}
-        hasil = [f for f in sisa if f.ragam in BERNILAI
-                 and self._paling_lambat(f.berlaku, T)
-                 and id(_tempat(f)) not in diakhiri]
+        sisa = [f for f in diketahui if id(f) not in dibuang
+                and self._paling_lambat(f.berlaku, T)]
+        if satu:
+            garis = [f for f in sisa if f.ragam in BERNILAI or f.ragam == "pengakhiran"]
+            if not garis:
+                return []
+            kunci = lambda f: (self.saat(f.berlaku), f.dicatat)
+            akhir = max(kunci(f) for f in garis)
+            # Dua nilai pada waktu berlaku dan waktu dicatat yang sama hanya
+            # mungkin dari satu aksi; pemanggilnya menolaknya (FAKTA-14).
+            return [f for f in garis if kunci(f) == akhir and f.ragam in BERNILAI]
+        diakhiri = set()
+        for g in sisa:
+            # Koreksi mengambil tempat sasarannya sepenuhnya: koreksi atas
+            # sebuah penggantian juga mengganti sasaran penggantian itu.
+            asal = _tempat(g)
+            if asal.ragam in ("penggantian", "pengakhiran"):
+                diakhiri.add(id(_tempat(asal.sasaran)))
+        hasil = [f for f in sisa if f.ragam in BERNILAI and id(_tempat(f)) not in diakhiri]
         return sorted(hasil, key=lambda f: (self.saat(f.berlaku), f.dicatat, f.urutan))
 
     def dihitamkan(self, f: Fakta, D: dt.datetime) -> bool:
@@ -120,7 +136,8 @@ class Gudang:
 
     def riwayat(self, hal: Hal, sifat: str, r: Rentang, D: dt.datetime) -> Kumpulan:
         """`riwayat(x.s, dalam: r)`: setiap nilai dengan rentang berlakunya,
-        dipotong ke r, berurutan menurut waktu (06 §2.5)."""
+        dipotong ke r, berurutan menurut waktu (06 §2.5). Hanya untuk sifat
+        yang satu nilainya."""
         diketahui = [f for f in self._indeks.get((hal, sifat), []) if f.dicatat <= D]
         titik = [r.mulai, r.selesai] + [f.berlaku for f in diketahui]
         if any(isinstance(t, dt.datetime) for t in titik):
@@ -130,7 +147,7 @@ class Gudang:
         potongan: list[tuple[object, object, list[Fakta]]] = []
         for i, t in enumerate(titik):
             akhir = titik[i + 1] if i + 1 < len(titik) else selesai
-            fakta = self.berlaku(hal, sifat, t, D)
+            fakta = self.berlaku(hal, sifat, t, D, satu=True)
             if potongan and [id(f) for f in potongan[-1][2]] == [id(f) for f in fakta]:
                 potongan[-1] = (potongan[-1][0], akhir, fakta)
             else:
@@ -138,6 +155,12 @@ class Gudang:
         return Kumpulan(tuple(
             Rekaman({"nilai": self.nilai(f, D), "rentang": Rentang(a, b)})
             for a, b, fakta in potongan for f in fakta), True)
+
+
+def _paling_atas(gagal: list[TidakDapatDihitung]) -> None:
+    """Bila ada yang gagal, laporkan macam alasan yang paling atas di 06 §2.9."""
+    if gagal:
+        raise min(gagal, key=lambda e: URUTAN_ALASAN.index(e.macam))
 
 
 def _tempat(f: Fakta) -> Fakta:
@@ -227,9 +250,9 @@ class Penilai:
                    for f in self.jenis(hal, T))
 
     def _kunci_seri(self, f: Fakta) -> tuple:
-        """Pemecah seri (06 §2.6): waktu berlaku fakta jenis, waktu dicatatnya,
-        lalu identitas hal. Di contoh, identitas diurutkan menurut nama
-        setempat (BUKTI-31)."""
+        """Pemecah seri (06 §2.6): waktu berlaku fakta jenis yang paling awal
+        pada T, waktu dicatatnya, lalu identitas hal. Di contoh, identitas
+        diurutkan menurut nama setempat (BUKTI-31)."""
         return (self.gudang.saat(f.berlaku), f.dicatat, f.hal.identitas)
 
     def seri(self, hal: Hal, T: object) -> tuple:
@@ -243,10 +266,11 @@ class Penilai:
         itu atau turunannya (06 §2.7), urut menurut pemecah seri."""
         hasil = []
         for h in self.gudang.hal_hal():
-            cocok = [f for f in self.jenis(h, T)
-                     if self.susunan.adalah(f.nilai, konsep, self.terpasang)]
-            if cocok:
-                hasil.append((self._kunci_seri(cocok[0]), h))
+            jenis = self.jenis(h, T)
+            if any(self.susunan.adalah(f.nilai, konsep, self.terpasang) for f in jenis):
+                # Hal dengan dua jenis memakai fakta jenis yang paling awal,
+                # apa pun konsep yang ditanya (06 §2.6).
+                hasil.append((self._kunci_seri(jenis[0]), h))
         return [h for _, h in sorted(hasil, key=lambda p: p[0])]
 
     # Membaca sifat
@@ -269,7 +293,7 @@ class Penilai:
         return self.hitung(isi, hal, args or [], T)
 
     def nilai_sifat(self, hal: Hal, sifat: Sifat, T: object) -> object:
-        fakta = self.gudang.berlaku(hal, sifat.alamat, T, self.D)
+        fakta = self.gudang.berlaku(hal, sifat.alamat, T, self.D, satu=not sifat.jenis.banyak)
         nilai = [self.gudang.nilai(f, self.D) for f in fakta]
         if sifat.jenis.banyak:
             return Kumpulan(tuple(nilai), False)
@@ -475,11 +499,29 @@ class Penilai:
         nama.update(zip(p.nama, nilai))
         return self.nilai(p.tubuh, replace(ling, nama=nama))
 
-    def _anggota(self, n: Panggil, ling: Ling, pengikat: Pengikat | None) -> tuple[Kumpulan, list]:
+    def _anggota(self, n: Panggil, ling: Ling, pengikat: Pengikat | None,
+                 pakai_nilai: bool = False) -> tuple[Kumpulan, list]:
+        """Anggota kumpulan, setelah pengikatnya dihitung. Kumpulan yang tidak
+        berurutan dan anggotanya bukan hal tidak punya urutan hitung: semua
+        anggotanya dihitung, dan bila beberapa gagal, yang dilaporkan adalah
+        macam alasan yang paling atas di 06 §2.9 (keputusan 0054)."""
         k = op._kumpulan(self.nilai(n.biasa[0], ling), n.nama)
+        tanpa_urutan = not k.berurutan and not all(isinstance(m, Hal) for m in k.anggota)
         if pengikat is None:
-            return k, list(k.anggota)
-        return k, [self._ikat(pengikat, ling, m) for m in k.anggota]
+            nilai = list(k.anggota)
+        elif not tanpa_urutan:
+            nilai = [self._ikat(pengikat, ling, m) for m in k.anggota]
+        else:
+            nilai, gagal = [], []
+            for m in k.anggota:
+                try:
+                    nilai.append(self._ikat(pengikat, ling, m))
+                except TidakDapatDihitung as e:
+                    gagal.append(e)
+            _paling_atas(gagal)
+        if pakai_nilai and tanpa_urutan and any(x is KOSONG for x in nilai):
+            raise TidakDapatDihitung("nilai kosong", f"nilai kosong dipakai untuk {n.nama}")
+        return k, nilai
 
     def _pengikat_kedua(self, n: Panggil) -> Pengikat | None:
         if len(n.biasa) > 1 and isinstance(n.biasa[1], Pengikat):
@@ -492,13 +534,17 @@ class Penilai:
         hitungan = ling.aturan
         if hitungan is None or hitungan.macam != "hitungan" or not hitungan.terbuka:
             raise KesalahanTulisan("sumbangan hanya di aturan sifat hitungan terbuka (HITUNG-49)")
-        hasil = []
+        hasil, gagal = [], []
         for m in self.terpasang:
             for s in m.isi.values():
                 if isinstance(s, Aturan) and s.macam == "sumbangan" \
                         and self._tujuan(s) is hitungan:
-                    x = self.hitung(s, ling.ini, [], ling.T)
-                    hasil.append(self._periksa_jenis(hitungan.hasil, x, s.alamat, akhir=False))
+                    try:
+                        x = self.hitung(s, ling.ini, [], ling.T)
+                        hasil.append(self._periksa_jenis(hitungan.hasil, x, s.alamat, akhir=False))
+                    except TidakDapatDihitung as e:
+                        gagal.append(e)
+        _paling_atas(gagal)  # sumbangan tidak punya urutan hitung
         return Kumpulan(tuple(hasil), False)
 
     def _tujuan(self, s: Aturan) -> Aturan:
@@ -552,12 +598,12 @@ class Penilai:
         return op.kelompokkan(list(zip(k.anggota, kunci)), k.berurutan, self.zona)
 
     def _op_jumlah(self, n, ling):
-        return op.jumlah(self._anggota(n, ling, self._pengikat_kedua(n))[1])
+        return op.jumlah(self._anggota(n, ling, self._pengikat_kedua(n), True)[1])
 
     def _dua_atau_kumpulan(self, n: Panggil, ling: Ling) -> list:
         if len(n.biasa) == 2 and not isinstance(n.biasa[1], Pengikat):
             return [self.nilai(n.biasa[0], ling), self.nilai(n.biasa[1], ling)]
-        return self._anggota(n, ling, self._pengikat_kedua(n))[1]
+        return self._anggota(n, ling, self._pengikat_kedua(n), True)[1]
 
     def _op_terkecil(self, n, ling):
         return op.terkecil(self._dua_atau_kumpulan(n, ling), self.zona)
@@ -566,10 +612,10 @@ class Penilai:
         return op.terbesar(self._dua_atau_kumpulan(n, ling), self.zona)
 
     def _op_semua_benar(self, n, ling):
-        return op.semua_benar(self._anggota(n, ling, n.biasa[1])[1])
+        return op.semua_benar(self._anggota(n, ling, n.biasa[1], True)[1])
 
     def _op_ada_yang(self, n, ling):
-        return op.ada_yang(self._anggota(n, ling, n.biasa[1])[1])
+        return op.ada_yang(self._anggota(n, ling, n.biasa[1], True)[1])
 
     def _op_pangkat(self, n, ling):
         return op.pangkat(self.nilai(n.biasa[0], ling), self.nilai(n.biasa[1], ling))

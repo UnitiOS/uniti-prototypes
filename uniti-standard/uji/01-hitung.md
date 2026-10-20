@@ -812,6 +812,6 @@ Ke-12 mesin hitung yang dicatat di percobaan PoC semuanya tertangani:
    persis dengan penghitung acuan.
 
 Langkah 2 sampai 4 dikerjakan setelah draf `06-aturan-hitung` ada, dan sebelum
-dokumen itu dibekukan. Langkah 3 dan 4 dikerjakan di tahap 7, bersama
-perbandingan dengan sistem
-([`keputusan/0048`](../keputusan/0048-kepemilikan-ke-v02.md)).
+dokumen itu dibekukan. Langkah 3 dan 4 dikerjakan di sistem pertama yang
+dibangun dari standar, dengan uji kesesuaian sebagai ukurannya
+([`keputusan/0052`](../keputusan/0052-uji-singkat-lalu-dikunci.md)).

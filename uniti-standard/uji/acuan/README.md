@@ -81,6 +81,9 @@ temuan di bawah), **kesalahan tulisan**, atau **diganti** (BUKTI-21).
 | `kasus/14-syarat-mundur.md` | Syarat dengan koreksi mundur, dan syarat yang membaca aksi | 6 |
 | `kasus/15-perubahan.md`, `kasus/16-hubungan.md` | Versi baru, pemakai yang pindah versi, perilaku berubah, dan laporan gabungan lintas modul | tahap 5 ([`uji/02-lintas-domain.md`](../02-lintas-domain.md)) |
 | `kasus/17-kamus.md` | Kamus pertama dipakai toko penyewaan dan sekolah | tahap 6 ([`isi/README.md`](../../isi/README.md)) |
+| `kasus/18-tukar-modul.md` | Toko pindah kasir: sewa lama dan baru dihitung bersama, dan sewa lama dikembalikan lewat kasir baru | tahap 7, 7.1 ([`03-uji-singkat.md`](../03-uji-singkat.md)) |
+| `kasus/19-membaca-fakta.md` | Riwayat yang dibetulkan: koreksi atas penggantian, perubahan yang baru diketahui belakangan, koreksi yang menggeser tanggal, dan penarikan | tahap 7, 7.3 ([keputusan 0053](../../keputusan/0053-membaca-fakta-yang-dibetulkan.md)) |
+| `kasus/20-pilihan-tertulis.md` | Bulan kalender, `deret`, hal dengan dua jenis, sifat yang banyak nilainya, dan syarat yang hasilnya kosong | tahap 7, 7.3 ([keputusan 0054](../../keputusan/0054-pilihan-acuan-ke-teks.md)) |
 | `kasus/uji_kasus.py` | Setiap contoh di kasus dan isi lulus, dan gagal bila hasil yang diharapkannya diubah | 3 |
 | `percobaan/` | Inti hitung dan pustaka hitung, yang menjadi dasar keputusan 0045, dengan operasi lama sebagai pembanding. Dijalankan terpisah: `python -m percobaan.inti` | — |
 

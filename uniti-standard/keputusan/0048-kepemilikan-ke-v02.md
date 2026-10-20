@@ -1,7 +1,8 @@
 # 0048. Kepemilikan pindah ke v0.2
 
 Tanggal: 2026-10-20
-Status: diterima
+Status: sebagian diganti oleh 0052. Butir 4: uji skala dan implementasi kedua
+pindah ke sistem pertama.
 
 **Latar**
 Menurut keputusan 0004, tahap 4 berisi aturan hitung, bukti, dan

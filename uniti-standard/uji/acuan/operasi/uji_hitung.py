@@ -96,6 +96,52 @@ class Sumbangan(unittest.TestCase):
         teks = GUDANG.replace("angka (posisi), terbuka:", "angka (posisi), tertutup:")
         self.assertEqual(status(teks)["satu_disewa"][0], "kesalahan tulisan")
 
+    def test_alasan_sumbangan_tidak_bergantung_urutan_pasang(self):
+        """06 §2.9 (keputusan 0054): sumbangan tidak punya urutan hitung, jadi
+        yang dilaporkan macam alasan yang paling atas di tabel."""
+        for urutan in ("bagi kosong", "kosong bagi"):
+            pakai = "\n".join(f"  pakai acuan/{m}@v1" for m in urutan.split())
+            self.assertEqual(status(DUA_SUMBANGAN.format(pakai=pakai))["c"][0], "lulus", urutan)
+
+
+DUA_SUMBANGAN = """
+modul acuan/total@v1
+
+konsep Barang
+sifat harga : angka (posisi)
+
+hitungan Barang.total : angka (posisi), terbuka:
+  jumlah(sumbangan)
+
+modul acuan/bagi@v1
+  pakai acuan/total@v1
+
+sumbangan dibagi_nol ke Barang.total:
+  ini.harga ÷ 0
+
+modul acuan/kosong@v1
+  pakai acuan/total@v1
+
+sifat sisa : angka (posisi)
+
+sumbangan dari_kosong ke Barang.total:
+  ini.sisa + 1
+
+modul acuan/toko@v1
+  pakai acuan/total@v1
+{pakai}
+
+contoh c
+  macam        hitung
+  nama         Dua sumbangan gagal
+  penjelasan   Satu gagal karena bagi nol, satu karena nilai kosong.
+  fakta        dicatat 1 Okt 2026
+    b  jenis  Barang  berlaku 1 Okt 2026
+    b  harga  5       berlaku 1 Okt 2026
+  tanya        b.total   T: 1 Okt 2026   D: 1 Okt 2026
+  hasil        tidak dapat dihitung: nilai kosong
+"""
+
 
 def satu_contoh(modul, fakta, tanya, hasil, zona="WIB"):
     return f"""
@@ -189,6 +235,12 @@ hitungan Barang.bantu_memakai_dirinya : angka (uang, posisi), tertutup:
 
 hitungan Barang.bantu_di_argumen_bantu : angka (uang, posisi), tertutup:
   pertama(pertama(ini.harga, 0 IDR), 0 IDR)
+
+hitungan Barang.tarif_kali_hari : angka (uang, posisi), tertutup:
+  ini.harga ÷ 1 hari × 3 hari
+
+hitungan Barang.tarif_kali_jam : angka (uang, posisi), tertutup:
+  ini.harga ÷ 1 hari × 72 jam
 """
 
 
@@ -247,6 +299,14 @@ class HasilSifatHitungan(unittest.TestCase):
         kosong adalah 0 tanpa satuan, padahal totalnya dalam uang."""
         self.assertEqual(harga("b.total_mahal  T: 1 Okt 2026  D: 1 Okt 2026",
                                "tidak dapat dihitung: satuan tidak cocok")[0], "lulus")
+
+    def test_kode_berbeda_tidak_saling_meniadakan(self):
+        """06 §2.8 (keputusan 0054): hari dan hari saling meniadakan, hari dan
+        jam tidak, karena itu konversi. IDR·jam/hari bukan satuan uang."""
+        self.assertEqual(harga("b.tarif_kali_hari  T: 1 Okt 2026  D: 1 Okt 2026",
+                               "300 IDR")[0], "lulus")
+        self.assertEqual(harga("b.tarif_kali_jam  T: 1 Okt 2026  D: 1 Okt 2026",
+                               "300 IDR")[0], "kesalahan tulisan")
 
     def test_hasil_yang_salah_membuat_contoh_gagal(self):
         self.assertEqual(harga("b.sepertiga_bulat  T: 1 Okt 2026  D: 1 Okt 2026",

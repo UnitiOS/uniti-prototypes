@@ -215,8 +215,9 @@ Budi, yang jenisnya Orang, dan Orang adalah turunan dari Pihak.
 **Rujukan**
 
 - **NILAI-16.** Nilai rujukan WAJIB berupa identitas sebuah hal, dan hal itu
-  WAJIB tergolong ke konsep yang dirujuk sifatnya, atau ke turunannya, menurut
-  apa yang diketahui saat aksi dicatat.
+  WAJIB tergolong ke konsep yang dirujuk sifatnya, atau ke turunannya, pada
+  waktu berlaku fakta rujukan itu, menurut apa yang diketahui saat aksi
+  dicatat. Aturan ini hanya untuk fakta yang menyatakan nilai.
 
 **Arah**
 

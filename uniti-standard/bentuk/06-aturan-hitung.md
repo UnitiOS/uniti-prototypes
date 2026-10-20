@@ -241,7 +241,13 @@ oleh, berturut-turut:
 
 1. waktu berlaku fakta jenis hal itu;
 2. waktu dicatat fakta itu;
-3. identitas hal itu.
+3. identitas hal itu, dibandingkan sebagai teks, huruf demi huruf menurut
+   nomor Unicode-nya.
+
+Bila sebuah hal punya beberapa fakta jenis yang berlaku pada *T*, yang dipakai
+adalah yang waktu berlakunya paling awal, lalu yang dicatat paling awal, apa
+pun konsep yang sedang ditanya. Pelanggan yang lebih dulu menjadi pemasok
+diurutkan menurut fakta jenis Pemasok-nya.
 
 Dengan begitu FIFO dan alokasi berurutan memberi hasil yang sama di
 implementasi mana pun, termasuk untuk dua kejadian pada tanggal yang sama.
@@ -291,16 +297,24 @@ hari yang terhitung dua kali.
 **Satuan waktu.**
 
 - `lama` dan `selisih` dalam hari, jam, menit, dan detik dihitung persis.
-- Dalam bulan atau tahun, yang dihitung adalah bulan atau tahun kalender yang
-  utuh.
-- `tanggal + 1 bulan` jatuh pada tanggal yang sama di bulan berikutnya. Bila
-  tanggal itu tidak ada, jatuh pada hari terakhir bulan itu: 31 Januari + 1
-  bulan = 28 atau 29 Februari.
+- Dalam bulan atau tahun, `selisih(a, b, bulan)` adalah *n* terbesar
+  sehingga `a + n bulan` tidak lewat dari `b`. 31 Januari sampai 28 Februari
+  adalah 1 bulan; 31 Januari sampai 27 Februari adalah 0 bulan. Bila `b`
+  sebelum `a`, `selisih(a, b, bulan)` = −`selisih(b, a, bulan)`.
+  Tahun sama dengan 12 bulan.
+- `tanggal + n bulan` jatuh pada tanggal yang sama *n* bulan kemudian,
+  langsung dari tanggal itu. Bila tanggal itu tidak ada, jatuh pada hari
+  terakhir bulan itu: 31 Januari + 1 bulan = 28 atau 29 Februari, dan
+  31 Januari + 2 bulan = 31 Maret.
 - Bulan dan tahun **hanya untuk tanggal**. Saat tidak digeser dengan bulan
   atau tahun, dan selisih dua saat tidak dihitung dalam bulan atau tahun.
 - Tanggal hanya digeser dengan hari utuh, minggu, bulan, atau tahun.
   `tanggal + 12 jam` tidak punya arti.
 - Selain itu hasilnya tidak dapat dihitung karena satuan tidak cocok.
+- Potongan `deret(r, langkah: s)` dihitung dari awal `r`: potongan ke-*k*
+  mulai pada awal `r` + *k* × `s`, bukan dari potongan sebelumnya. Potongan
+  terakhir berhenti di akhir `r`, jadi bisa lebih pendek. Deret bulanan dari
+  31 Januari mulai 31 Januari, 28 Februari, dan 31 Maret.
 - Tanggal yang dibandingkan atau digabung dengan saat dibaca sebagai awal hari
   itu menurut zona waktu baku organisasi ([`03-nilai.md`](03-nilai.md),
   NILAI-10).
@@ -358,6 +372,12 @@ Tarif harian, misalnya, bersatuan IDR/hari, sehingga tarif × `lama(masa,
 hari)` bersatuan IDR. Bila yang dibutuhkan bilangan murni, lamanya dibagi
 dengan satuannya: `lama(masa, hari) ÷ 1 hari` = 3.
 
+Satuan yang sama saling meniadakan: IDR/hari × hari = IDR. Satuan yang
+berbeda **tidak** saling meniadakan, walaupun besarannya sama. IDR/hari × jam
+bersatuan IDR·jam/hari, bukan IDR. Satuan seperti itu tidak punya besaran,
+jadi tidak sesuai dengan kartu sifat yang besarannya uang, dan aturannya
+salah tulis (HITUNG-24). Penulis aturan menyatakan lamanya dalam hari.
+
 Nol tanpa satuan, baik dari kumpulan kosong maupun yang ditulis langsung
 seperti `selain itu 0`, mengikuti satuan angka lain yang dipakai bersamanya.
 Bila nol tanpa satuan menjadi hasil akhir sifat hitungan yang berbesaran,
@@ -373,13 +393,19 @@ Setiap ungkapan menghasilkan salah satu dari tiga hal:
 | Hasil | Artinya |
 |---|---|
 | **Nilai** | Hasil biasa |
-| **Kosong** | Tidak ada nilai: sifat tanpa fakta pada *T*, rujukan yang kosong, atau dua rentang yang tidak beririsan |
+| **Kosong** | Tidak ada nilai: sifat yang satu nilainya tanpa fakta pada *T*, rujukan yang kosong, atau dua rentang yang tidak beririsan |
 | **Tidak dapat dihitung** | Hasilnya tidak bisa ditentukan, beserta alasannya |
 
 **Kosong** boleh dibaca dan diperiksa dengan `ada(u)`. Kosong yang dipakai
 untuk menghitung, misalnya dijumlahkan atau dibandingkan, menjadi tidak dapat
 dihitung. Sifat hitungan yang hasilnya kosong dibaca seperti sifat tanpa
 fakta.
+
+Sifat yang banyak nilainya, baik dicatat maupun hitungan, menghasilkan
+kumpulan nilai dari jenis nilainya. Tanpa nilai, hasilnya kumpulan tanpa
+anggota, **bukan** kosong. Karena itu `ada(x.telepon)` selalu ya; yang dipakai
+untuk memeriksa adalah `banyaknya(x.telepon) > 0`. Sifat hitungan untuk hal
+yang pada *T* tidak tergolong ke konsepnya tetap kosong (§2.7, HITUNG-54).
 
 **Tidak dapat dihitung** tidak pernah diam-diam menjadi 0 atau kosong. Ia
 membawa **macam alasan** dari daftar tertutup, keterangan dalam bahasa
@@ -409,8 +435,11 @@ yang tidak dipakai di dalam bantu itu.
 **Alasan bagian pertama.** Bila beberapa bagian tidak dapat dihitung dengan
 alasan berbeda, yang dilaporkan adalah alasan bagian pertama menurut urutan
 hitung: urutan tulisan dari kiri, dan anggota kumpulan menurut urutannya,
-atau menurut pemecah seri bila kumpulan itu tidak berurutan (§2.6). Dengan
-begitu dua implementasi melaporkan alasan yang sama.
+atau menurut pemecah seri bila kumpulan itu tidak berurutan (§2.6). Kumpulan
+yang tidak berurutan dan anggotanya bukan hal, misalnya hasil `sumbangan`,
+tidak punya urutan hitung. Semua anggotanya dihitung, dan bila beberapa tidak
+dapat dihitung, yang dilaporkan adalah macam alasan yang paling atas di tabel
+di atas. Dengan begitu dua implementasi melaporkan alasan yang sama.
 
 Contoh: pendapatan September dalam rupiah tidak dapat dihitung, macam alasan
 "bukan satu", keterangan "kurs USD ke IDR pada 30 September belum ada".
@@ -491,11 +520,13 @@ Siapa pun boleh menulis syarat untuk konsep milik siapa pun.
 diperhitungkan:
 
 1. Syarat yang membaca aksi (lihat *Membaca aksi* di bawah) dibaca untuk
-   setiap hal yang disentuh langsung oleh aksi, pada setiap waktu berlaku
-   yang dinyatakan aksi itu.
-2. Syarat lain dibaca untuk setiap hal dari konsepnya, pada setiap waktu
-   berlaku yang dinyatakan aksi itu dan pada setiap waktu berlaku fakta yang
-   lebih kemudian. Dengan begitu koreksi mundur juga diperiksa pada kejadian
+   setiap hal yang disentuh langsung oleh aksi, pada setiap waktu yang
+   disentuh aksi itu ([`04-konsep.md`](04-konsep.md) §2.7): waktu berlaku
+   fakta-faktanya, ditambah waktu berlaku sasaran setiap koreksi, penarikan,
+   dan penghitaman.
+2. Syarat lain dibaca untuk setiap hal dari konsepnya, pada setiap waktu yang
+   disentuh aksi itu dan pada setiap waktu berlaku fakta yang lebih
+   kemudian. Dengan begitu koreksi mundur juga diperiksa pada kejadian
    sesudahnya, misalnya penjualan yang membuat stok negatif karena
    penerimaan sebelumnya dikoreksi.
 3. Aksi **ditolak seluruhnya** bila ada syarat yang sesudah aksi bernilai
@@ -505,7 +536,11 @@ diperhitungkan:
    baru dipasang, tidak menghalangi aksi. Pelanggaran lama itu dilaporkan
    tersendiri.
 5. Syarat yang tidak dapat dihitung diperlakukan sebagai tidak terpenuhi,
-   dengan alasannya.
+   dengan alasannya. Syarat yang hasilnya kosong diperlakukan sama, dengan
+   macam alasan nilai kosong.
+
+Pada setiap waktu itu, syarat hanya dibaca untuk hal yang pada waktu itu
+tergolong ke konsepnya, seperti sifat hitungan (HITUNG-54).
 
 Hal dan waktu yang hasilnya sama sebelum dan sesudah aksi tidak pernah
 menolak, jadi implementasi boleh melewatinya bila bisa membuktikan hasilnya
@@ -650,7 +685,10 @@ dijalankan ulang oleh siapa pun.
   dipakai oleh aturan.
 - **HITUNG-8.** Nilai sifat hitungan WAJIB berupa salah satu dari tujuh jenis
   nilai, sesuai kartu sifatnya. Nilai antara TIDAK BOLEH menjadi nilai sifat
-  hitungan.
+  hitungan. Sifat hitungan yang banyak nilainya WAJIB menghasilkan kumpulan
+  nilai dari jenis itu, dan tanpa nilai WAJIB menghasilkan kumpulan tanpa
+  anggota, bukan kosong, kecuali untuk hal yang tidak tergolong ke konsepnya
+  (HITUNG-54).
 
 **Operasi dan tingkat**
 
@@ -699,7 +737,8 @@ dijalankan ulang oleh siapa pun.
   tanpa sisa kini isi pustaka hitung.*
 - **HITUNG-24.** Penjumlahan, pengurangan, dan perbandingan WAJIB hanya untuk
   angka yang satuannya sama. Satuan hasil sifat hitungan WAJIB sesuai besaran
-  di kartu sifatnya.
+  di kartu sifatnya. Satuan yang berbeda TIDAK BOLEH dianggap saling
+  meniadakan, walaupun besarannya sama.
 - **HITUNG-25.** Kurs uang WAJIB diambil dari fakta.
 - **HITUNG-50.** *Dicabut
   ([`keputusan/0045`](../keputusan/0045-inti-dan-pustaka-hitung.md)).
@@ -738,7 +777,9 @@ dijalankan ulang oleh siapa pun.
   argumen bantu WAJIB hanya dihitung bila dipakai di dalam bantu itu. Bagian
   yang tidak dihitung TIDAK BOLEH membuat hasil tidak dapat dihitung.
 - **HITUNG-52.** Bila beberapa bagian tidak dapat dihitung, alasan yang
-  dilaporkan WAJIB alasan bagian pertama menurut urutan hitung di §2.9.
+  dilaporkan WAJIB alasan bagian pertama menurut urutan hitung di §2.9. Untuk
+  kumpulan yang tidak berurutan dan anggotanya bukan hal, yang dilaporkan
+  WAJIB macam alasan yang paling atas di tabel §2.9.
 
 **Arah**
 
@@ -764,15 +805,15 @@ dijalankan ulang oleh siapa pun.
 - **HITUNG-37.** Syarat WAJIB memiliki kartu dengan alamat, label, arti, satu
   konsep tempat ia berlaku, aturan ya/tidak, dan pesan penolakan.
 - **HITUNG-38.** Syarat WAJIB diperiksa per aksi, untuk hal dan pada waktu
-  berlaku di §2.12 langkah 1 dan 2. Aksi yang
+  di §2.12 langkah 1 dan 2. Aksi yang
   membuat sebuah syarat bernilai tidak, padahal sebelumnya bernilai ya atau
   belum ada, WAJIB ditolak seluruhnya.
-- **HITUNG-39.** Syarat yang tidak dapat dihitung WAJIB diperlakukan sebagai
-  tidak terpenuhi.
+- **HITUNG-39.** Syarat yang tidak dapat dihitung, atau yang hasilnya kosong,
+  WAJIB diperlakukan sebagai tidak terpenuhi.
 - **HITUNG-40.** `sebelum`, `aksi_ini.pelaku`, dan `aksi_ini.penyetuju` TIDAK
   BOLEH dipakai di luar syarat.
 - **HITUNG-57.** Syarat yang memakai `sebelum` atau `aksi_ini` WAJIB dibaca
-  hanya untuk hal yang disentuh aksi, pada waktu berlaku aksi, dan nilainya
+  hanya untuk hal yang disentuh aksi, pada waktu yang disentuh aksi, dan nilainya
   sebelum aksi WAJIB dianggap belum ada.
 - **HITUNG-41.** Setiap penolakan WAJIB menyebut syarat dan alamatnya, modul
   asalnya dengan versi persis, hal dan waktu berlaku tempat syarat gagal, dan

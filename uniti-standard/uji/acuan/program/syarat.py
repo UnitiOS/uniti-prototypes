@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass, fields, is_dataclass
 
 from .baca import Aturan, Khusus, Konsep, Modul, Panggil, Sifat, Tetap
-from .hitung import JENIS, Aksi, Fakta, Gudang, Penilai
+from .hitung import BERNILAI, JENIS, Aksi, Fakta, Gudang, Penilai
 from .nilai import Hal, KesalahanTulisan, TidakDapatDihitung
 from .susunan import Susunan
 
@@ -78,9 +78,11 @@ class Pemeriksa:
         return hasil
 
     def _aturan_bentuk(self) -> list[Penolakan]:
+        # KONSEP-6 dan NILAI-16 hanya untuk fakta yang menyatakan nilai, dan
+        # dibaca pada waktu berlaku fakta itu (keputusan 0054).
         tolak: list[Penolakan] = []
         for f in self.fakta_aksi:
-            if f.sifat == JENIS:
+            if f.sifat == JENIS or f.ragam not in BERNILAI:
                 continue
             sifat = self._berlaku_untuk(self._leluhur(self._jenis(f.hal, f.berlaku)))
             if f.sifat not in sifat:  # KONSEP-6
@@ -90,10 +92,12 @@ class Pemeriksa:
                 tujuan = self.susunan.cari(kartu.modul, kartu.jenis.ke, (Konsep,)).alamat
                 if not self.penilai.adalah(f.nilai, tujuan, f.berlaku):  # NILAI-16
                     tolak.append(Penolakan("NILAI-16", f.hal, f.berlaku))
-        for hal, T in dict.fromkeys((f.hal, f.berlaku) for f in self.fakta_aksi):
+        for hal, T in dict.fromkeys(_disentuh(self.fakta_aksi)):
             wajib = self._berlaku_untuk(self._leluhur(self._jenis(hal, T)))
             for alamat, w in wajib.items():  # KONSEP-18
-                if w and not self.sesudah.berlaku(hal, alamat, T, self.aksi.dicatat):
+                kartu = self._kartu(alamat)
+                satu = kartu is not None and not kartu.jenis.banyak
+                if w and not self.sesudah.berlaku(hal, alamat, T, self.aksi.dicatat, satu):
                     tolak.append(Penolakan("KONSEP-18", hal, T))
                     break
         return tolak
@@ -114,7 +118,7 @@ class Pemeriksa:
         # berlaku aksi dan pada setiap waktu berlaku fakta yang lebih kemudian;
         # hal yang hasilnya tidak berubah tidak pernah menolak (langkah 3).
         tolak: list[Penolakan] = []
-        waktu_aksi = list(dict.fromkeys(f.berlaku for f in self.fakta_aksi))
+        waktu_aksi = list(dict.fromkeys(T for _, T in _disentuh(self.fakta_aksi)))
         awal = min(waktu_aksi, key=self.sesudah.saat)
         disentuh = {f.hal for f in self.fakta_aksi}
         waktu_lain = waktu_aksi + [
@@ -162,6 +166,19 @@ class Pemeriksa:
             return penilai.hitung(s, h, [], T), None
         except TidakDapatDihitung as e:
             return False, e.macam
+
+
+def _disentuh(fakta: list[Fakta]) -> list[tuple]:
+    """Hal dan waktu berlaku yang disentuh aksi: waktu berlaku setiap fakta,
+    dan waktu berlaku sasaran koreksi, penarikan, dan penghitaman (04 §2.7,
+    keputusan 0053). Penggantian dan pengakhiran hanya mengubah keadaan sejak
+    waktu berlakunya sendiri."""
+    hasil = []
+    for f in fakta:
+        hasil.append((f.hal, f.berlaku))
+        if f.ragam in ("koreksi", "penarikan", "penghitaman"):
+            hasil.append((f.hal, f.sasaran.berlaku))
+    return hasil
 
 
 def membaca_aksi(n: object) -> bool:

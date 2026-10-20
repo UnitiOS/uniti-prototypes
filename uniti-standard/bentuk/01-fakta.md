@@ -102,18 +102,37 @@ Nilai sifat *P* dari subjek *S* pada (*T*, *D*) dibaca begini:
 
 1. Ambil semua fakta tentang *S* dan *P* yang waktu dicatatnya paling lambat *D*.
 2. Buang setiap fakta yang dikoreksi atau ditarik oleh fakta lain di langkah 1.
-3. Dari yang tersisa, sebuah fakta berlaku pada *T* bila waktu berlakunya paling
-   lambat *T*, dan belum diganti atau diakhiri oleh fakta lain yang waktu
-   berlakunya paling lambat *T*. Koreksi mengambil tempat sasarannya:
-   penggantian atau pengakhiran atas sasaran itu juga mengganti atau
-   mengakhiri koreksinya.
+3. Dari yang tersisa, ambil fakta yang waktu berlakunya paling lambat *T*.
+   - **Sifat yang satu nilainya** dibaca sebagai satu garis waktu. Yang
+     berlaku adalah fakta bernilai atau pengakhiran yang waktu berlakunya
+     paling akhir; bila waktu berlakunya sama, yang dicatat paling akhir.
+     Bila yang terakhir itu pengakhiran, sifat itu tidak punya nilai pada
+     *T*.
+   - **Sifat yang banyak nilainya** dibaca per nilai. Sebuah fakta bernilai
+     berlaku bila belum diganti atau diakhiri oleh fakta lain di langkah ini.
+   - **Koreksi mengambil tempat sasarannya sepenuhnya.** Penggantian atau
+     pengakhiran atas sasaran itu juga mengganti atau mengakhiri koreksinya.
+     Koreksi atas sebuah penggantian juga mengganti sasaran penggantian itu.
 4. Fakta yang dihitamkan tetap dihitung berlaku, tetapi nilainya dibaca sebagai
    "dihitamkan".
 
-Contoh langkah 3: tarif 100 sejak 1 Oktober, diganti 150 sejak 1 November,
-lalu tarif 1 Oktober dikoreksi menjadi 120. Tarif Oktober 120, dan tarif
-November 150, bukan dua tarif sekaligus
-([`keputusan/0044`](../keputusan/0044-pelengkap-dari-penghitung-acuan.md)).
+Waktu berlaku sebuah penarikan atau penghitaman tidak dibaca, karena
+sasarannya dibuang atau dihitamkan pada setiap waktu. Penulisnya SEBAIKNYA
+memakai waktu berlaku sasarannya.
+
+Contoh langkah 3, untuk tarif yang satu nilainya
+([`keputusan/0044`](../keputusan/0044-pelengkap-dari-penghitung-acuan.md),
+[`keputusan/0053`](../keputusan/0053-membaca-fakta-yang-dibetulkan.md)):
+
+- Tarif 100 sejak 1 Oktober, diganti 150 sejak 1 November, lalu tarif
+  1 Oktober dikoreksi menjadi 120. Tarif Oktober 120, dan tarif November 150.
+- Tarif 150 sejak Januari, diganti 175 sejak November. Ternyata salah ketik,
+  dan 175 dikoreksi menjadi 180. Tarif Desember 180.
+- Tarif 100 sejak Januari, diganti 150 sejak November. Belakangan diketahui
+  bahwa tarif sudah 120 sejak Juni, dan itu dicatat sebagai penggantian atas
+  tarif Januari. Tarif Juli 120, dan tarif Desember 150.
+
+Dalam ketiganya, tidak pernah ada dua tarif sekaligus.
 
 Karena aturannya tetap, dua pembaca yang mengajukan pertanyaan yang sama selalu
 mendapat jawaban yang sama, dan apa yang diketahui pada hari mana pun selalu
@@ -178,8 +197,10 @@ menjadi sumber kebenaran. Bentuknya dirinci di
 - **FAKTA-13.** Penarikan TIDAK BOLEH menyasar penarikan lain. Fakta yang
   ternyata benar dinyatakan kembali sebagai pernyataan baru.
 - **FAKTA-14.** Untuk sifat yang hanya memegang satu nilai pada satu waktu,
-  nilai baru WAJIB berupa penggantian atau koreksi yang menyasar nilai yang
-  sedang berlaku, bukan pernyataan kedua.
+  nilai baru WAJIB berupa penggantian yang menyasar nilai yang berlaku pada
+  waktu berlaku penggantian itu, atau koreksi atas fakta yang salah, bukan
+  pernyataan kedua. Sebuah aksi TIDAK BOLEH mencatat dua nilai untuk sifat
+  seperti itu pada hal dan waktu berlaku yang sama.
 
 **Waktu**
 
@@ -219,8 +240,10 @@ nama pelanggannya, lalu memperbaikinya keesokan harinya.
 | f2 | sewa R1 | pelanggan | Bodi | 6 Okt | pernyataan | — | 6 Okt 10:02 |
 | f3 | sewa R1 | pelanggan | Budi | 6 Okt | koreksi | f2 | 7 Okt 08:15 |
 
-- Dibaca per 6 Oktober: pelanggannya Bodi, karena itulah yang diketahui saat itu.
-- Dibaca per 7 Oktober atau sesudahnya: pelanggannya Budi, dan sejak 6 Oktober.
+- Dibaca per 6 Oktober pukul 12.00: pelanggannya Bodi, karena itulah yang
+  diketahui saat itu.
+- Dibaca per 7 Oktober pukul 12.00 atau sesudahnya: pelanggannya Budi, dan
+  sejak 6 Oktober.
 - f1 dan f2 dicatat oleh satu aksi ("catat sewa", pelaku: kasir Sari, sumber:
   diketik). f3 dicatat oleh aksi lain dengan alasan "salah ketik".
 
@@ -261,6 +284,11 @@ yang dipindai, lalu guru menyetujuinya. Aksinya: pelaku "asisten AI", penyetuju
   fakta yang mengikutinya. ([`keputusan/0005`](../keputusan/0005-fakta-tanpa-waktu-selesai.md))
 - **Ragamnya diturunkan dari dua pertanyaan**, bukan dari contoh, sehingga
   lengkap dengan sendirinya. ([`keputusan/0006`](../keputusan/0006-ragam-fakta.md))
+- **Sifat yang satu nilainya dibaca sebagai garis waktu.** Sasaran sebuah
+  penggantian bisa usang ketika riwayatnya dibetulkan, sedangkan waktu
+  berlaku tidak. Dengan membaca menurut waktu berlaku, koreksi dan perubahan
+  yang baru diketahui belakangan tidak pernah menghasilkan dua nilai
+  sekaligus. ([`keputusan/0053`](../keputusan/0053-membaca-fakta-yang-dibetulkan.md))
 - **Asal-usul: bagiannya bentuk, pilihannya isi.** Setiap fakta selalu menjawab
   siapa, lewat apa, dari mana, dan kapan, sementara jenis sumber dan alasan
   bisa terus bertambah. ([`keputusan/0007`](../keputusan/0007-asal-usul.md))
