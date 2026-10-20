@@ -69,3 +69,4 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0043](0043-pelengkap-dari-tata-tulis.md) | Tujuh pelengkap arti yang ditemukan saat menulis tata tulis | 2026-10-19 | diterima |
 | [0044](0044-pelengkap-dari-penghitung-acuan.md) | Pelengkap arti yang ditemukan penghitung acuan | 2026-10-19 | sebagian diganti oleh 0045 |
 | [0045](0045-inti-dan-pustaka-hitung.md) | Inti hitung dan pustaka hitung | 2026-10-19 | diterima |
+| [0046](0046-gerbang-temuan.md) | Gerbang temuan: kapan temuan boleh mengubah bentuk | 2026-10-20 | diterima |

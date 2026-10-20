@@ -31,6 +31,16 @@ menjadi isi.
   - `program/` memakai inti. Uji untuk operasi yang keluar dari inti menjadi
     uji pustaka, dengan angka yang sama. 143 uji dan 23 contoh lulus.
 
+**Gerbang temuan (2026-10-20):** batas supaya bentuk tidak terus membesar.
+- `keputusan/0046`: temuan boleh mengubah bentuk hanya bila muncul dari kasus
+  dan tentang bentuk. Yang lain menjadi isi, perbaikan contoh, atau ditunda.
+  Keadaan yang ditunda tidak dijamin sama antarimplementasi, dan contoh tidak
+  boleh bergantung padanya.
+- `uji/acuan/README.md`: temuan yang belum diputuskan digolongkan. A18 dan
+  A31 lolos dan diputuskan di langkah 6, bersama perbaikan contoh untuk A30;
+  A22 s.d. A28 ditunda; A29 adalah isi.
+- `keputusan/README.md`: 0046.
+
 **Titik batas dijalankan mesin (2026-10-20):** langkah 5 penghitung acuan.
 - Kelima titik batas dari `uji/periksa/01-hitung.md` §5 ditulis sebagai 10
   contoh lengkap di berkas kasus K5, C2, E3, P1, R1, dan O2. Semuanya lulus;
