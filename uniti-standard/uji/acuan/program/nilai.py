@@ -33,7 +33,7 @@ class KesalahanTulisan(Exception):
 # 06 §2.9: daftar macam alasan, tertutup.
 MACAM_ALASAN = frozenset({
     "nilai kosong", "bagi nol", "bukan satu", "kumpulan kosong",
-    "satuan tidak cocok", "perlu dibulatkan", "bobot tidak sah",
+    "satuan tidak cocok", "perlu dibulatkan",
     "melanggar arah", "putaran", "dihitamkan", "dinyatakan aturan",
     "waktu terbalik", "urutan tidak tentu",
 })

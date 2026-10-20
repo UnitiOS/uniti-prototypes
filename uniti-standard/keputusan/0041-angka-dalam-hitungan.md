@@ -1,7 +1,8 @@
 # 0041. Angka dalam hitungan: pecahan pasti, pembulatan tertulis, satuan ikut dihitung
 
 Tanggal: 2026-10-19
-Status: diterima
+Status: sebagian diganti oleh 0045. `bagi_habis` dan cara pembulatan menjadi
+isi pustaka hitung, dan pangkat pecahan keluar dari daftar operasi.
 
 **Latar**
 Uji kertas (`uji/01-hitung.md`, temuan T7 sampai T10) menunjukkan bahwa angka

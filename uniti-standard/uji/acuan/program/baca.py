@@ -30,7 +30,6 @@ from .nilai import (
 #   p2  pengikat dengan dua nama
 #   k   nama konsep
 #   s   satuan
-#   c   nama cara
 BENTUK: dict[str, tuple[tuple[str, ...], dict[str, tuple[str, bool]]]] = {
     "semua": (("k", "k p"), {}),
     "satu": (("u",), {}),
@@ -42,17 +41,12 @@ BENTUK: dict[str, tuple[tuple[str, ...], dict[str, tuple[str, bool]]]] = {
     "gabung": (("u p",), {}),
     "kelompokkan": (("u",), {"menurut": ("p", True)}),
     "jumlah": (("u", "u p"), {}),
-    "rata": (("u", "u p"), {}),
-    "median": (("u", "u p"), {}),
     "terkecil": (("u", "u p", "u u"), {}),
     "terbesar": (("u", "u p", "u u"), {}),
-    "persentil": (("u u", "u p u"), {}),
     "semua_benar": (("u p",), {}),
     "ada_yang": (("u p",), {}),
-    "pangkat": (("u u",), {"ke": ("u", False)}),
-    "bulatkan": (("u",), {"ke": ("u", True), "cara": ("c", True)}),
-    "bagi_habis": (("u u",), {"bobot": ("p", True), "ke": ("u", True),
-                              "sisa": ("c", True)}),
+    "pangkat": (("u u",), {}),
+    "kelipatan_bawah": (("u",), {"ke": ("u", True)}),
     "rentang": (("u u",), {}),
     "irisan": (("u u",), {}),
     "pada": (("u u",), {}),
@@ -61,7 +55,7 @@ BENTUK: dict[str, tuple[tuple[str, ...], dict[str, tuple[str, bool]]]] = {
     "lama": (("u s",), {}),
     "deret": (("u",), {"langkah": ("u", True)}),
     "riwayat": (("u",), {"dalam": ("u", True)}),
-    "ubah": (("u",), {"ke": ("s", True), "kurs": ("u", False)}),
+    "ubah": (("u",), {"ke": ("s", True)}),
     "tidak_dapat_dihitung": (("u",), {}),
     "lipat": (("u",), {"urut": ("p", False), "awal": ("u", True),
                        "langkah": ("p2", True)}),
@@ -638,12 +632,11 @@ class _Pengurai:
                     macam = bentuk_bernama[kata.teks][0]
                     if macam in ("p", "p2"):
                         nilai = self._pengikat(macam == "p2")
-                    elif macam in ("c", "s"):
+                    elif macam == "s":
                         nama = self._ambil()
                         if nama.macam != "nama":
                             raise self._salah(nama, f"{kata.teks}: seharusnya sebuah nama")
-                        nilai = (SatuanTulis(satuan(nama.teks)) if macam == "s"
-                                 else Nama(nama.teks, nama.nomor))
+                        nilai = SatuanTulis(satuan(nama.teks))
                     else:
                         nilai = self.ungkapan()
                     bernama.append((kata.teks, nilai))
@@ -687,12 +680,6 @@ def _periksa_bentuk(t: Token, biasa: list, bernama: list) -> Panggil:
         raise salah
     if t.teks == "riwayat" and not isinstance(biasa[0], Titik):
         raise KesalahanTulisan(f"baris {t.nomor}: riwayat memerlukan x.s (TULIS-15)")
-    if t.teks == "persentil":  # HITUNG-50
-        p = biasa[-1]
-        if not (isinstance(p, Tetap) and isinstance(p.nilai, Angka) and p.nilai.satuan.murni
-                and 0 < p.nilai.nilai <= 1):
-            raise KesalahanTulisan(
-                f"baris {t.nomor}: p di persentil wajib angka tetap, 0 < p ≤ 1 (HITUNG-50)")
     return Panggil(t.teks, tuple(biasa), tuple(bernama), t.nomor)
 
 

@@ -141,121 +141,26 @@ def bagi(a: object, b: object) -> Angka:
     return Angka(a.nilai / b.nilai, a.satuan.bagi(b.satuan))
 
 
-def pangkat(a: object, n: object, ke: object = None) -> Angka:
+def pangkat(a: object, n: object) -> Angka:
+    """`n` bilangan bulat tanpa satuan (06 §2.5). Pangkat pecahan bukan
+    bagian inti (keputusan 0045)."""
     a, n = _angka(a, "pangkat"), _angka(n, "pangkat")
-    if not n.satuan.murni:
-        raise KesalahanTulisan(f"pangkat bersatuan: {n}")
-    if n.nilai.denominator == 1:
-        e = int(n.nilai)
-        if a.nilai == 0 and e < 0:
-            raise TidakDapatDihitung("bagi nol", f"pangkat({a}, {n})")
-        return Angka(a.nilai ** e, a.satuan.pangkat(e))
-    if ke is None:  # HITUNG-22
-        raise KesalahanTulisan("pangkat yang bukan bilangan bulat wajib menyebut ke:")
-    ke = _angka(ke, "pangkat")
-    if not a.satuan.murni:
-        raise BelumDiatur(f"pangkat yang bukan bilangan bulat untuk angka bersatuan {a}")
-    if a.nilai < 0:
-        raise BelumDiatur(f"pangkat yang bukan bilangan bulat untuk angka negatif {a}")
-    if not ke.satuan.murni:
-        raise TidakDapatDihitung("satuan tidak cocok", f"pangkat({a}, {n}, ke: {ke})")
+    if not n.satuan.murni or n.nilai.denominator != 1:
+        raise KesalahanTulisan(f"pangkat hanya untuk bilangan bulat tanpa satuan, bukan {n}")
+    e = int(n.nilai)
+    if a.nilai == 0 and e < 0:
+        raise TidakDapatDihitung("bagi nol", f"pangkat({a}, {n})")
+    return Angka(a.nilai ** e, a.satuan.pangkat(e))
+
+
+def kelipatan_bawah(n: object, ke: object) -> Angka:
+    """Kelipatan `ke` terbesar yang tidak lebih dari `n` (HITUNG-56). Semua
+    cara membulatkan di pustaka hitung ditulis dari operasi ini."""
+    n, ke = _samakan(_angka(n, "kelipatan_bawah"), _angka(ke, "kelipatan_bawah"),
+                     "kelipatan_bawah")
     if ke.nilai <= 0:
-        raise KesalahanTulisan(f"kelipatan pembulatan harus lebih dari nol: {ke}")
-    if a.nilai == 0:
-        if n.nilai < 0:
-            raise TidakDapatDihitung("bagi nol", f"pangkat({a}, {n})")
-        return Angka(0)
-    return Angka(_akar_dibulatkan(a.nilai, n.nilai, ke.nilai) * ke.nilai)
-
-
-def _akar_dibulatkan(a: Fraction, n: Fraction, ke: Fraction) -> int:
-    """a^n ÷ ke, dibulatkan biasa ke bilangan bulat, dihitung persis
-    (HITUNG-22). Untuk a > 0 dan n = p/q, hasilnya bilangan bulat
-    m terbesar dengan m = 0 atau ((m − ½) × ke)^q ≤ a^p."""
-    p, q = n.numerator, n.denominator
-    batas = a ** p
-
-    def cukup(m: int) -> bool:
-        return m == 0 or ((m - Fraction(1, 2)) * ke) ** q <= batas
-
-    rendah, tinggi = 0, 1
-    while cukup(tinggi):
-        rendah, tinggi = tinggi, tinggi * 2
-    while tinggi - rendah > 1:
-        tengah = (rendah + tinggi) // 2
-        if cukup(tengah):
-            rendah = tengah
-        else:
-            tinggi = tengah
-    return rendah
-
-
-CARA_BULATKAN = ("biasa", "ke_atas", "ke_bawah")
-
-
-def bulatkan(n: object, ke: object, cara: str) -> Angka:
-    """Membulatkan ke kelipatan `ke` (06 §2.5, HITUNG-22).
-
-    `biasa`: setengah menjauhi nol. `ke_atas` ke bilangan yang lebih besar
-    dan `ke_bawah` ke yang lebih kecil, juga untuk angka negatif (HITUNG-22).
-    """
-    if cara not in CARA_BULATKAN:
-        raise KesalahanTulisan(f"cara bulatkan tidak dikenal: {cara}")
-    n, ke = _samakan(_angka(n, "bulatkan"), _angka(ke, "bulatkan"), "bulatkan")
-    if ke.nilai <= 0:
-        raise KesalahanTulisan(f"kelipatan pembulatan harus lebih dari nol: {ke}")
-    k = n.nilai / ke.nilai
-    if cara == "biasa":
-        bulat = math.floor(abs(k) + Fraction(1, 2)) * (1 if k >= 0 else -1)
-    elif cara == "ke_atas":
-        bulat = math.ceil(k)
-    else:
-        bulat = math.floor(k)
-    return Angka(bulat * ke.nilai, ke.satuan)
-
-
-CARA_SISA = ("terbesar", "ke_awal", "ke_akhir")
-
-
-def bagi_habis(total: object, bobot: Sequence[object], ke: object,
-               sisa: str) -> list[Angka]:
-    """Membagi `total` menurut `bobot`, dengan jumlah bagian tepat sama
-    dengan total (06 §2.8, HITUNG-23).
-
-    Bagian ke-i untuk bobot ke-i. Seri pada cara `terbesar` dipecah menurut
-    urutan bobot, yang mengikuti urutan kumpulan atau pemecah seri (06 §2.6).
-    """
-    if sisa not in CARA_SISA:
-        raise KesalahanTulisan(f"cara sisa tidak dikenal: {sisa}")
-    total, ke = _samakan(_angka(total, "bagi_habis"), _angka(ke, "bagi_habis"),
-                         "bagi_habis")
-    if ke.nilai <= 0:
-        raise KesalahanTulisan(f"kelipatan bagi_habis harus lebih dari nol: {ke}")
-    bobot = [_angka(w, "bobot") for w in bobot]
-    for w in bobot[1:]:
-        _samakan(bobot[0], w, "bobot")
-    if any(w.nilai < 0 for w in bobot):
-        raise TidakDapatDihitung("bobot tidak sah", "ada bobot negatif")
-    jumlah_bobot = sum((w.nilai for w in bobot), Fraction(0))
-    if jumlah_bobot == 0:
-        raise TidakDapatDihitung("bobot tidak sah", "jumlah bobot nol")
-
-    tanda = -1 if total.nilai < 0 else 1
-    satuan_ke = abs(total.nilai) / ke.nilai
-    if satuan_ke.denominator != 1:  # HITUNG-23
-        raise TidakDapatDihitung("perlu dibulatkan", f"total {total} bukan kelipatan {ke}")
-    tepat = [satuan_ke * w.nilai / jumlah_bobot for w in bobot]
-    dasar = [math.floor(x) for x in tepat]
-    lebih = int(satuan_ke) - sum(dasar)
-    if sisa == "terbesar":
-        urut = sorted(range(len(tepat)), key=lambda i: (-(tepat[i] - dasar[i]), i))
-        for i in urut[:lebih]:
-            dasar[i] += 1
-    elif sisa == "ke_awal":
-        dasar[0] += lebih
-    else:
-        dasar[-1] += lebih
-    return [Angka(tanda * d * ke.nilai, total.satuan) for d in dasar]
+        raise KesalahanTulisan(f"kelipatan harus lebih dari nol: {ke}")
+    return Angka(math.floor(n.nilai / ke.nilai) * ke.nilai, ke.satuan)
 
 
 # --- Pilih ------------------------------------------------------------------
@@ -375,45 +280,6 @@ def terbesar(nilai: Sequence[object], zona_baku: Zona) -> object:
     return hasil
 
 
-def rata(nilai: Sequence[object]) -> Angka:
-    _tidak_kosong(nilai, "rata")
-    return bagi(jumlah(nilai), Angka(len(nilai)))
-
-
-def _diurutkan(nilai: Sequence[object], zona_baku: Zona) -> list[object]:
-    return sorted(nilai, key=functools.cmp_to_key(
-        lambda a, b: _bandingkan(a, b, zona_baku)))
-
-
-def median(nilai: Sequence[object], zona_baku: Zona) -> object:
-    """Bila banyaknya genap, rata-rata dua nilai tengah (06 §2.5). Hanya
-    untuk angka (06 §2.5)."""
-    nilai = [_angka(x, "median") for x in nilai]
-    _tidak_kosong(nilai, "median")
-    urut = _diurutkan(nilai, zona_baku)
-    n = len(urut)
-    if n % 2:
-        return urut[n // 2]
-    return bagi(tambah(urut[n // 2 - 1], urut[n // 2], zona_baku), Angka(2))
-
-
-def persentil(nilai: Sequence[object], p: object, zona_baku: Zona) -> object:
-    """Peringkat terdekat: anggota ke-⌈p × banyaknya⌉ (06 §2.5).
-
-    `p` wajib angka tetap, sehingga sudah diperiksa pembaca sebelum aturan
-    dibekukan (HITUNG-50). Pemeriksaan di sini untuk pemanggilan
-    langsung.
-    """
-    p = _angka(p, "persentil")
-    if not p.satuan.murni:
-        raise KesalahanTulisan(f"p bersatuan: {p}")
-    if not 0 < p.nilai <= 1:
-        raise KesalahanTulisan(f"persentil dengan p = {p}, di luar 0 < p ≤ 1")
-    _tidak_kosong(nilai, "persentil")
-    urut = _diurutkan(nilai, zona_baku)
-    return urut[math.ceil(p.nilai * len(urut)) - 1]
-
-
 def semua_benar(nilai: Sequence[object]) -> bool:
     """Kumpulan kosong: ya."""
     return all([ya_tidak(x, "semua_benar") for x in nilai])
@@ -451,6 +317,26 @@ def gabung(bagian: Sequence[object], berurutan: bool) -> Kumpulan:
     return Kumpulan(tuple(anggota), berurutan)
 
 
+def sama_persis(a: object, b: object) -> bool:
+    """Dua nilai yang tidak bisa dibedakan oleh operasi apa pun: jenis,
+    satuan, zona, dan urutan kumpulannya sama. Lebih ketat dari `=`, yang
+    menyamakan 0 dengan 0 IDR dan kumpulan tidak berurutan tanpa melihat
+    urutan."""
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, Rekaman):
+        return (a.nama_bagian() == b.nama_bagian()
+                and all(sama_persis(a.baca(n), b.baca(n)) for n in a.nama_bagian()))
+    if isinstance(a, Kumpulan):
+        return (a.berurutan == b.berurutan and len(a) == len(b)
+                and all(sama_persis(x, y) for x, y in zip(a.anggota, b.anggota)))
+    if isinstance(a, Rentang):
+        return sama_persis(a.mulai, b.mulai) and sama_persis(a.selesai, b.selesai)
+    if isinstance(a, dt.datetime):
+        return a == b and a.utcoffset() == b.utcoffset()
+    return a == b
+
+
 def urutkan(pasangan: Sequence[tuple[object, object]], berurutan: bool,
             seri: Callable[[object], tuple | None],
             zona_baku: Zona) -> list[object]:
@@ -458,14 +344,21 @@ def urutkan(pasangan: Sequence[tuple[object, object]], berurutan: bool,
     HITUNG-18).
 
     `seri` memberi kunci pemecah seri sebuah hal, atau None untuk anggota
-    yang bukan hal. Anggota bukan hal yang seri hanya bisa dipecah bila
-    kumpulannya berurutan, yaitu menurut urutan asalnya; bila tidak, urutan
-    tidak tentu (06 §2.6, HITUNG-18).
+    yang bukan hal. Kunci yang berupa hal diurutkan menurut pemecah seri.
+    Anggota bukan hal yang seri hanya bisa dipecah bila kumpulannya
+    berurutan, yaitu menurut urutan asalnya, atau bila keduanya sama persis;
+    selain itu urutan tidak tentu (06 §2.6, HITUNG-18).
     """
     berindeks = list(enumerate(pasangan))
 
+    def kunci(a, b) -> int:
+        if isinstance(a, Hal) and isinstance(b, Hal):
+            sa, sb = seri(a), seri(b)
+            return (sa > sb) - (sa < sb)
+        return _bandingkan(a, b, zona_baku)
+
     def bandingkan(p, q) -> int:
-        c = _bandingkan(p[1][1], q[1][1], zona_baku)
+        c = kunci(p[1][1], q[1][1])
         if c:
             return c
         sp, sq = seri(p[1][0]), seri(q[1][0])
@@ -473,6 +366,8 @@ def urutkan(pasangan: Sequence[tuple[object, object]], berurutan: bool,
             return (sp > sq) - (sp < sq)
         if berurutan:
             return p[0] - q[0]
+        if sama_persis(p[1][0], q[1][0]):
+            return 0
         raise TidakDapatDihitung(
             "urutan tidak tentu",
             f"{p[1][0]} dan {q[1][0]} seri, bukan hal, di kumpulan yang tidak berurutan")
@@ -627,13 +522,10 @@ def _dimensi_dan_faktor(unsur: dict[str, int]) -> tuple[dict[str, int], Fraction
     return {k: p for k, p in dimensi.items() if p}, faktor
 
 
-def ubah(n: object, ke: Satuan,
-         kurs: Callable[[], object] | None = None) -> Angka:
-    """Mengubah satuan (06 §2.5).
-
-    `kurs` hanya dihitung bila mata uangnya berbeda, sehingga `ubah` dari
-    IDR ke IDR tidak pernah membaca kurs.
-    """
+def ubah(n: object, ke: Satuan) -> Angka:
+    """Mengubah ke satuan yang faktornya tetap (06 §2.5). Mata uang tidak
+    diubah di inti, karena kursnya fakta (keputusan 0045): pustaka hitung
+    menyediakan `ubah_uang`."""
     n = _angka(n, "ubah")
     if n.satuan == ke:
         return n
@@ -641,25 +533,9 @@ def ubah(n: object, ke: Satuan,
     uang_tujuan, lain_tujuan = _pisah(ke)
     dimensi_asal, faktor_asal = _dimensi_dan_faktor(lain_asal)
     dimensi_tujuan, faktor_tujuan = _dimensi_dan_faktor(lain_tujuan)
-    if dimensi_asal != dimensi_tujuan:
+    if dimensi_asal != dimensi_tujuan or uang_asal != uang_tujuan:
         raise TidakDapatDihitung("satuan tidak cocok", f"{n} tidak bisa diubah ke {ke}")
-    nilai = n.nilai * faktor_asal / faktor_tujuan
-    if uang_asal != uang_tujuan:
-        if (len(uang_asal) != 1 or len(uang_tujuan) != 1
-                or list(uang_asal.values()) != list(uang_tujuan.values())):
-            raise TidakDapatDihitung("satuan tidak cocok", f"{n} tidak bisa diubah ke {ke}")
-        if kurs is None:
-            raise TidakDapatDihitung(
-                "satuan tidak cocok", f"mengubah {n} ke {ke} memerlukan kurs")
-        (asal, p), = uang_asal.items()
-        (tujuan, _), = uang_tujuan.items()
-        k = _angka(kurs(), "kurs")
-        if not (k.satuan.murni or k.satuan == Satuan.dari({tujuan: 1, asal: -1})):
-            raise TidakDapatDihitung("satuan tidak cocok", f"kurs {k} untuk {asal} ke {tujuan}")
-        if k.nilai == 0 and p < 0:
-            raise TidakDapatDihitung("bagi nol", f"kurs {k}")
-        nilai *= k.nilai ** p
-    return Angka(nilai, ke)
+    return Angka(n.nilai * faktor_asal / faktor_tujuan, ke)
 
 
 # Pilihan dari daftar kode satuan (06 §2.5; keputusan 0043). Alamat daftar

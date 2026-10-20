@@ -4,6 +4,33 @@ Riwayat versi Standar Uniti. Versi terbaru di atas.
 
 ## v0.1 (sedang ditulis)
 
+**Inti hitung dan pustaka hitung (2026-10-19):** bentuk tetap, cara hitung
+menjadi isi.
+- `keputusan/0045`. Keputusan 0026, 0041, dan 0044 sebagian diganti.
+- `bentuk/06-aturan-hitung.md`:
+  - §2.5: daftar operasi menjadi inti hitung, dengan ujian masuk inti; bagian
+    baru tentang pustaka hitung.
+  - Keluar dari inti: `rata`, `median`, `persentil`, `bulatkan`, `bagi_habis`,
+    dan pangkat pecahan. Pengubahan mata uang juga keluar.
+  - Operasi baru `kelipatan_bawah`.
+  - Hal boleh menjadi kunci `urut`, dan anggota yang sama persis tidak
+    memerlukan pemecah seri.
+  - Argumen bantu dihitung hanya bila dipakai.
+  - Macam alasan *bobot tidak sah* dihapus.
+  - Aturan: HITUNG-56 ditambah; HITUNG-22, 23, dan 50 dicabut; HITUNG-9, 10,
+    18, dan 51 disesuaikan.
+  - Pertanyaan terbuka 10 sampai 13.
+- `lampiran/A-tata-tulis.md` §2.7 dan §5: bentuk panggilan inti, dan cara
+  memanggil bantu pustaka.
+- `01-istilah.md`: inti hitung, pustaka hitung.
+- `keputusan/README.md`: status *sebagian diganti oleh*.
+- `uji/acuan/`, bukan bagian standar:
+  - `percobaan/`: 23 contoh lulus dengan inti, dan 6.400 perbandingan acak
+    dengan operasi lama tanpa satu pun hasil yang berbeda;
+  - `pustaka/hitung.md`: draf pustaka hitung yang pertama, dengan 7 contoh;
+  - `program/` memakai inti. Uji untuk operasi yang keluar dari inti menjadi
+    uji pustaka, dengan angka yang sama. 143 uji dan 23 contoh lulus.
+
 **Pelengkap dari penghitung acuan (2026-10-19):** temuan A1 s.d. A20,
 kecuali A18.
 - Usulan untuk setiap temuan lebih dulu dijalankan di `uji/acuan/program/`.

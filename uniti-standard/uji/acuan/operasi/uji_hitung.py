@@ -156,7 +156,7 @@ hitungan Barang.sepertiga : angka (uang, posisi), tertutup:
   ini.harga ÷ 3
 
 hitungan Barang.sepertiga_bulat : angka (uang, posisi), tertutup:
-  bulatkan(ini.harga ÷ 3, ke: 1 IDR, cara: biasa)
+  kelipatan_bawah(ini.harga ÷ 3, ke: 1 IDR)
 
 hitungan Barang.selisih_harga : angka (uang, tanpa_arah), tertutup:
   ini.mutasi − ini.harga
@@ -171,6 +171,21 @@ hitungan Barang.cadangan_dipakai : angka (uang, posisi), tertutup:
 
 hitungan Barang.total_mahal : angka (uang, posisi), tertutup:
   jumlah(semua(Barang, x: x.harga > 1.000 IDR), x: x.harga)
+
+bantu pertama(a, b) : angka:
+  a
+
+hitungan Barang.argumen_tidak_dipakai : angka (uang, posisi), tertutup:
+  pertama(ini.harga, ini.harga ÷ 0)
+
+hitungan Barang.argumen_dipakai : angka (uang, posisi), tertutup:
+  pertama(ini.harga ÷ 0, ini.harga)
+
+bantu sendiri(n) : angka:
+  sendiri(n)
+
+hitungan Barang.bantu_memakai_dirinya : angka (uang, posisi), tertutup:
+  sendiri(ini.harga)
 """
 
 
@@ -200,6 +215,18 @@ class HasilSifatHitungan(unittest.TestCase):
                                "100 IDR")[0], "lulus")
         self.assertEqual(harga("b.cadangan_dipakai  T: 1 Okt 2026  D: 1 Okt 2026",
                                "tidak dapat dihitung: bagi nol")[0], "lulus")
+
+    def test_argumen_bantu_hanya_dihitung_bila_dipakai(self):
+        """HITUNG-51, keputusan 0045."""
+        self.assertEqual(harga("b.argumen_tidak_dipakai  T: 1 Okt 2026  D: 1 Okt 2026",
+                               "100 IDR")[0], "lulus")
+        self.assertEqual(harga("b.argumen_dipakai  T: 1 Okt 2026  D: 1 Okt 2026",
+                               "tidak dapat dihitung: bagi nol")[0], "lulus")
+
+    def test_bantu_tanpa_konsep_memakai_dirinya(self):
+        """HITUNG-12."""
+        self.assertEqual(harga("b.bantu_memakai_dirinya  T: 1 Okt 2026  D: 1 Okt 2026",
+                               "100 IDR")[0], "kesalahan tulisan")
 
     def test_hal_yang_belum_tergolong(self):
         """HITUNG-54: b belum Barang pada 30 Sep."""

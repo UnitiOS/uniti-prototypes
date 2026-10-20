@@ -98,11 +98,21 @@ penyimpanan lain, misalnya YAML atau RDF, boleh dipakai bila artinya sama
 persis. Cara menulisnya dirinci di
 [`lampiran/A-tata-tulis.md`](../lampiran/A-tata-tulis.md).
 
-### 2.5 Daftar operasi
+### 2.5 Daftar operasi: inti dan pustaka
 
-Daftar operasi adalah bentuk, dan tertutup
-([`keputusan/0026`](../keputusan/0026-operasi-bertingkat.md)). Operasi disusun
-dari balok, bukan dari pola bisnis, dan dibagi tiga **tingkat**.
+Daftar operasi di bawah adalah **inti hitung**: bentuk, tertutup, dan sama di
+semua implementasi ([`keputusan/0026`](../keputusan/0026-operasi-bertingkat.md),
+[`keputusan/0045`](../keputusan/0045-inti-dan-pustaka-hitung.md)). Operasi
+disusun dari balok, bukan dari pola bisnis, dan dibagi tiga **tingkat**.
+
+Sebuah operasi masuk inti hanya bila memenuhi keduanya:
+
+- tidak bisa ditulis dari operasi inti lain di tingkat yang sama; dan
+- tidak memuat pilihan cara yang mungkin diambil berbeda oleh domain lain.
+
+Cara hitung lain, misalnya rata-rata, median, cara membulatkan, atau cara
+membagi tanpa sisa, adalah isi. Ia ditulis di **pustaka hitung**, di akhir
+bagian ini.
 
 **Tingkat 1: dasar**
 
@@ -123,15 +133,11 @@ dari balok, bukan dari pola bisnis, dan dibagi tiga **tingkat**.
 | **Ringkas** | `jumlah(k, x: u)` | Jumlah `u` untuk semua anggota. Kumpulan kosong: 0 |
 | | `banyaknya(k)` | Banyaknya anggota. Kumpulan kosong: 0 |
 | | `terkecil(k, x: u)`, `terbesar(k, x: u)` | Nilai terkecil atau terbesar. Juga boleh untuk dua nilai: `terkecil(a, b)` |
-| | `rata(k, x: u)` | Jumlah dibagi banyaknya |
-| | `median(k, x: u)` | Nilai tengah, hanya untuk angka. Bila banyaknya genap, rata-rata dua nilai tengah |
-| | `persentil(k, x: u, p)` | Nilai pada persentil `p`. `p` wajib angka tetap, lebih dari 0 dan paling besar 1. Caranya peringkat terdekat: anggota ke-⌈p × banyaknya⌉ setelah diurutkan |
 | | `semua_benar(k, x: kondisi)` | Ya bila kondisinya ya untuk setiap anggota. Kumpulan kosong: ya. Semua anggota selalu dihitung, berbeda dengan `dan` |
 | | `ada_yang(k, x: kondisi)` | Ya bila kondisinya ya untuk minimal satu anggota. Kumpulan kosong: tidak. Semua anggota selalu dihitung, berbeda dengan `atau` |
 | **Hitung** | `+`, `−`, `×`, `÷` | Dengan angka pasti (§2.8) |
-| | `pangkat(a, n)` | `a` pangkat `n`. Bila `n` bukan bilangan bulat, ketelitiannya wajib ditulis, dan hasilnya dibulatkan biasa ke kelipatan itu: `pangkat(2, 0,5, ke: 0,0001)` = 1,4142 |
-| | `bulatkan(n, ke: …, cara: …)` | Membulatkan ke kelipatan `ke`. Cara: `biasa` (setengah menjauhi nol), `ke_atas` (ke bilangan yang lebih besar), `ke_bawah` (ke bilangan yang lebih kecil). Untuk angka negatif juga begitu: −4,8 ke kelipatan 0,5 menjadi −4,5 dengan `ke_atas` |
-| | `bagi_habis(total, k, bobot: x: u, ke: …, sisa: …)` | Membagi `total` ke anggota `k` menurut bobotnya, dibulatkan ke kelipatan `ke`, dan jumlah bagiannya **tepat sama** dengan total (§2.8). Hasilnya kumpulan berurutan berisi rekaman `{anggota, bagian}`, satu untuk setiap anggota `k` |
+| | `pangkat(a, n)` | `a` pangkat `n`, untuk `n` bilangan bulat |
+| | `kelipatan_bawah(n, ke: k)` | Kelipatan `k` terbesar yang tidak lebih dari `n`: `kelipatan_bawah(−4,8 kg, ke: 0,5 kg)` = −5 kg. `k` lebih dari nol dan bersatuan sama dengan `n`. Semua cara membulatkan ditulis dari operasi ini |
 | **Waktu** | `rentang(a, b)` | Rentang dari `a` sampai **sebelum** `b` (§2.7). Bila `b` sebelum `a`, tidak dapat dihitung karena waktu terbalik |
 | | `selisih(a, b, satuan)` | Lama dari `a` ke `b`, sebagai angka bersatuan lama waktu |
 | | `a + lama`, `a − lama` | Tanggal atau saat yang digeser |
@@ -147,7 +153,7 @@ dari balok, bukan dari pola bisnis, dan dibagi tiga **tingkat**.
 | | `ada(u)` | Ya bila `u` tidak kosong |
 | | `misalkan nama = u` | Memberi nama pada hasil antara, untuk dipakai di ungkapan berikutnya. `u` hanya dihitung bila namanya dipakai |
 | | `tidak_dapat_dihitung(keterangan)` | Menyatakan bahwa hasilnya tidak dapat dihitung (§2.9) |
-| **Satuan** | `ubah(n, ke: satuan, kurs: …)` | Mengubah satuan. Untuk uang, kursnya diambil dari fakta. `kurs` hanya dihitung bila mata uangnya berbeda, sehingga dari IDR ke IDR kurs tidak pernah dibaca |
+| **Satuan** | `ubah(n, ke: satuan)` | Mengubah ke satuan yang faktornya tetap, misalnya kg ke g. Mata uang tidak bisa diubah di inti, karena kursnya fakta: hasilnya tidak dapat dihitung karena satuan tidak cocok |
 | **Nilai antara** | `{a: …, b: …}`, `r.a`, `r dengan a = …` | Membuat rekaman, membaca bagiannya, membuat salinan dengan satu bagian diganti |
 | | `[…]`, `tambah_akhir(k, x)` | Membuat kumpulan berurutan, menambah satu anggota di akhir |
 | | `r.mulai`, `r.selesai` | Awal sebuah rentang, dan waktu pertama sesudah rentang itu |
@@ -162,6 +168,7 @@ dari balok, bukan dari pola bisnis, dan dibagi tiga **tingkat**.
 
 Dengan `lipat`, aturan bisa menghitung saldo berjalan, FIFO, rata-rata
 bergerak, alokasi berurutan, dan plafon yang terpakai sedikit demi sedikit.
+`median` dan `persentil` di pustaka hitung juga ditulis dengan `lipat`.
 
 **Tingkat 3: rekursi terbatas**
 
@@ -178,6 +185,36 @@ pasti selesai.
 **Tingkat sebuah aturan** dihitung mesin dari operasi yang dipakainya,
 termasuk operasi di aturan lain yang dibacanya. Implementasi menyatakan
 tingkat yang didukungnya ([`08-bukti.md`](08-bukti.md) §2.9).
+
+**Pustaka hitung**
+
+Pustaka hitung adalah bantu tanpa konsep di modul kamus, yang ditulis hanya
+dengan inti ([`keputusan/0045`](../keputusan/0045-inti-dan-pustaka-hitung.md)).
+Seperti isi lainnya, ia beralamat, berversi, dan membawa contoh. Pemakainya
+menyebut modul pustaka dengan versi persis (HITUNG-17), lalu memanggil
+bantunya dengan nama.
+
+Siapa pun boleh menulis pustaka di modulnya sendiri. Cara hitung baru,
+misalnya pembulatan ke genap, ditambahkan di pustaka tanpa mengubah bentuk.
+
+Pustaka hitung yang pertama ditulis di kamus pada tahap 6:
+
+| Bantu | Artinya |
+|---|---|
+| `rata(k)` | Jumlah dibagi banyaknya |
+| `median(k)` | Nilai tengah. Bila banyaknya genap, rata-rata dua nilai tengah |
+| `persentil(k, p)` | Peringkat terdekat: anggota ke-⌈p × banyaknya⌉ setelah diurutkan, dengan 0 < p ≤ 1 |
+| `bulatkan(n, ke, cara)` | Membulatkan ke kelipatan `ke`. Cara `biasa` (setengah menjauhi nol), `ke_atas` (ke bilangan yang lebih besar), atau `ke_bawah` (ke yang lebih kecil), juga untuk angka negatif |
+| `bagi_habis(total, daftar, ke, sisa)` | Membagi total menurut bobot, dengan jumlah bagian tepat sama dengan total (§2.8) |
+| `ubah_uang(n, ke, kurs)` | Mengubah mata uang dengan kurs dari fakta. Kurs hanya dibaca bila mata uangnya berbeda |
+
+Drafnya, beserta contoh, ada di
+[`uji/acuan/pustaka/hitung.md`](../uji/acuan/pustaka/hitung.md).
+
+Implementasi boleh menghitung bantu pustaka dengan caranya sendiri, selama
+hasilnya sama persis, termasuk macam alasannya (HITUNG-19). Tingkat aturan
+yang memakainya dihitung dari operasi di dalam bantu itu (HITUNG-11).
+`median` dan `persentil` memakai `lipat`, sehingga tingkat 2.
 
 ### 2.6 Nilai antara
 
@@ -196,9 +233,8 @@ dibentuk di aturan, seperti `Sewa.masa` di §2.4.
 
 **Urutan kumpulan.** Kumpulan dari `semua` dan `kelompokkan` tidak punya
 urutan, sehingga `lipat` atasnya wajib menyebut `urut`. Kumpulan dari `deret`,
-`riwayat`, `bagi_habis`, `[…]`, dan `tambah_akhir` sudah berurutan, dan `urut`
-boleh dihilangkan. Hasil `bagi_habis` mengikuti urutan kumpulan yang dibagi,
-atau pemecah seri bila kumpulan itu tidak berurutan. Ringkasan seperti `jumlah` tidak bergantung pada urutan.
+`riwayat`, `[…]`, dan `tambah_akhir` sudah berurutan, dan `urut` boleh
+dihilangkan. Ringkasan seperti `jumlah` tidak bergantung pada urutan.
 
 **Pemecah seri.** Bila dua anggota sama menurut `urut`, urutannya ditentukan
 oleh, berturut-turut:
@@ -208,15 +244,19 @@ oleh, berturut-turut:
 3. identitas hal itu.
 
 Dengan begitu FIFO dan alokasi berurutan memberi hasil yang sama di
-implementasi mana pun, termasuk untuk dua kejadian pada tanggal yang sama. Hal
-yang sama juga berlaku untuk `bagi_habis` dengan sisa terbesar, bila dua
-anggota punya pecahan yang sama.
+implementasi mana pun, termasuk untuk dua kejadian pada tanggal yang sama.
+
+**Hal sebagai kunci.** Kunci `urut` boleh berupa hal, dan hal-hal itu
+diurutkan menurut pemecah seri. Misalnya `urut: d: d.ruang` untuk rekaman yang
+menyebut ruang, sebelum sewa gedung dibagi ke ruang-ruang itu.
 
 **Urutan tidak tentu.** Pemecah seri hanya ada untuk hal. Anggota yang bukan
 hal, misalnya kelompok dari `kelompokkan` atau hasil `sumbangan`, di kumpulan
 yang tidak berurutan, tidak punya urutan pasti. Bila urutannya diperlukan,
-yaitu `lipat` dengan anggota yang sama menurut `urut`, atau `bagi_habis` atas
-kumpulan itu, hasilnya tidak dapat dihitung karena urutan tidak tentu.
+yaitu `lipat` dengan anggota yang sama menurut `urut`, hasilnya tidak dapat
+dihitung karena urutan tidak tentu. Kecualinya anggota yang sama persis,
+misalnya dua angka 7: urutannya tidak mengubah hasil, sehingga tidak
+memerlukan pemecah seri.
 
 ### 2.7 Waktu dalam hitungan
 
@@ -288,31 +328,23 @@ pembulatan yang muncul diam-diam.
 desimal yang berujung. Bila hasil akhirnya pecahan tak berujung, misalnya
 135.000.000 ÷ 31, aturannya wajib membulatkan. Tanpa itu, hasilnya tidak dapat
 dihitung karena perlu dibulatkan. Mesin melaporkan aturan yang memakai `÷`
-tanpa `bulatkan` di ujungnya, sebelum aturan dibekukan.
+tanpa pembulatan di ujungnya, sebelum aturan dibekukan.
 
-**Letak pembulatan adalah isi.** Membulatkan setiap baris lalu menjumlah bisa
-berbeda dengan menjumlah lalu membulatkan. Keduanya sah, dan pilihannya
-**wajib tertulis** di aturan.
+**Letak dan cara pembulatan adalah isi.** Membulatkan setiap baris lalu
+menjumlah bisa berbeda dengan menjumlah lalu membulatkan. Keduanya sah, dan
+pilihannya **wajib tertulis** di aturan. Cara membulatkan, misalnya setengah
+menjauhi nol atau ke genap, juga isi. Ia ditulis di pustaka hitung, dari
+`kelipatan_bawah`.
 
-**Bagi habis.** `bagi_habis` membagi tanpa ada yang hilang atau berlebih.
-Bagian setiap anggota dihitung pasti, dibulatkan ke bawah ke kelipatan `ke`,
-lalu sisanya diberikan menurut cara `sisa`:
+**Membagi tanpa sisa yang hilang.** Membagi 10.000.000 ke tiga bagian dengan
+membulatkan setiap bagian bisa menghasilkan jumlah 9.999.999. Cara membagi
+yang jumlahnya tepat sama dengan total, beserta penerima sisanya, juga isi.
 
-| Cara sisa | Sisanya diberikan ke |
-|---|---|
-| `terbesar` | Anggota dengan pecahan terbesar, satu kelipatan `ke` per anggota |
-| `ke_awal` | Anggota pertama, seluruhnya |
-| `ke_akhir` | Anggota terakhir, seluruhnya |
-
-Sewa gedung 10.000.000 dibagi menurut luas 120, 80, dan 100 m² menjadi
-4.000.000, 2.666.667, dan 3.333.333. Jumlahnya tepat 10.000.000. Bobot tidak
-boleh negatif, dan jumlah bobot tidak boleh nol. Untuk total negatif, bagian
-dihitung dari nilai mutlaknya lalu diberi tanda negatif.
-
-Total wajib kelipatan `ke`. 10,5 IDR tidak bisa dibagi habis dengan `ke: 1
-IDR`, sehingga hasilnya tidak dapat dihitung karena perlu dibulatkan. Total
-seperti itu dibulatkan dulu dengan `bulatkan`, karena letak pembulatan adalah
-isi.
+Pustaka hitung pertama menyediakan `bagi_habis`: bagian dibulatkan ke bawah,
+lalu sisanya diberikan ke anggota dengan pecahan terbesar, ke anggota pertama,
+atau ke anggota terakhir. Sewa gedung 10.000.000 dibagi menurut luas 120, 80,
+dan 100 m² menjadi 4.000.000, 2.666.667, dan 3.333.333. Jumlahnya tepat
+10.000.000.
 
 **Satuan ikut dihitung.**
 
@@ -358,22 +390,21 @@ manusia, dan letaknya: aturan, hal, dan *T*.
 | **nilai kosong** | Harga barang dipakai, tetapi barangnya belum punya harga |
 | **bagi nol** | Harga per unit, untuk jumlah unit nol |
 | **bukan satu** | `satu` menemukan dua kurs, atau tidak menemukan kurs sama sekali |
-| **kumpulan kosong** | `terkecil`, `terbesar`, `rata`, `median`, atau `persentil` atas kumpulan kosong |
+| **kumpulan kosong** | `terkecil` atau `terbesar` atas kumpulan kosong |
 | **satuan tidak cocok** | 10 USD + 5.000 IDR; saat digeser 1 bulan |
-| **perlu dibulatkan** | Hasil akhir berupa pecahan tak berujung; `bagi_habis` dengan total yang bukan kelipatan `ke` |
-| **bobot tidak sah** | `bagi_habis` dengan bobot negatif |
+| **perlu dibulatkan** | Hasil akhir berupa pecahan tak berujung |
 | **melanggar arah** | Hasil negatif untuk sifat yang arahnya tanpa arah ([`03-nilai.md`](03-nilai.md), NILAI-18) |
 | **putaran** | Rekursi kembali ke hal yang sama |
 | **waktu terbalik** | `rentang(a, b)` dengan `b` sebelum `a` |
 | **urutan tidak tentu** | `lipat` atas kelompok-kelompok yang sama menurut `urut` (§2.6) |
 | **dihitamkan** **[sementara]** | Nilai yang dipakai sudah dihitamkan ([`01-fakta.md`](01-fakta.md) §2.6) |
-| **dinyatakan aturan** | Aturan sendiri memakai `tidak_dapat_dihitung`, misalnya "stok tidak cukup" |
+| **dinyatakan aturan** | Aturan sendiri memakai `tidak_dapat_dihitung`, misalnya "stok tidak cukup". Termasuk bantu di pustaka hitung, misalnya "median atas kumpulan kosong" |
 
 **Menular.** Bila sebagian ungkapan tidak dapat dihitung, seluruh hasilnya
 tidak dapat dihitung, dengan alasan bagian itu. Yang tidak dihitung tidak ikut
 menularkan: cabang `jika` yang tidak terpilih, sisi kanan `dan` atau `atau`
-yang tidak perlu, `misalkan` yang namanya tidak dipakai, dan `kurs` di `ubah`
-untuk mata uang yang sama.
+yang tidak perlu, `misalkan` yang namanya tidak dipakai, dan argumen bantu
+yang tidak dipakai di dalam bantu itu.
 
 **Alasan bagian pertama.** Bila beberapa bagian tidak dapat dihitung dengan
 alasan berbeda, yang dilaporkan adalah alasan bagian pertama menurut urutan
@@ -616,8 +647,10 @@ dijalankan ulang oleh siapa pun.
 
 **Operasi dan tingkat**
 
-- **HITUNG-9.** Aturan WAJIB hanya memakai operasi di §2.5.
-- **HITUNG-10.** Daftar operasi TIDAK BOLEH ditambah oleh isi.
+- **HITUNG-9.** Aturan WAJIB hanya memakai operasi inti di §2.5 dan aturan
+  hitung lain, termasuk bantu di pustaka hitung.
+- **HITUNG-10.** Inti hitung TIDAK BOLEH ditambah oleh isi. Isi menambah cara
+  hitung lewat pustaka hitung.
 - **HITUNG-11.** Tingkat sebuah aturan WAJIB dihitung mesin dari operasi yang
   dipakainya, termasuk operasi di aturan lain yang dibacanya.
 - **HITUNG-12.** Aturan yang memakai dirinya sendiri, langsung atau lewat
@@ -638,8 +671,9 @@ dijalankan ulang oleh siapa pun.
 - **HITUNG-17.** Aturan WAJIB hanya memakai isi dari modulnya sendiri dan dari
   modul yang dipakainya dengan versi persis.
 - **HITUNG-18.** `lipat` atas kumpulan yang tidak berurutan WAJIB menyebut
-  `urut`. Anggota yang sama menurut `urut` WAJIB diurutkan dengan pemecah seri
-  di §2.6. Bila anggota itu bukan hal, hasilnya WAJIB tidak dapat dihitung
+  `urut`. Kunci `urut` yang berupa hal WAJIB diurutkan dengan pemecah seri di
+  §2.6, begitu juga anggota yang sama menurut `urut`. Bila anggota yang sama
+  itu bukan hal dan tidak sama persis, hasilnya WAJIB tidak dapat dihitung
   karena urutan tidak tentu.
 - **HITUNG-19.** Implementasi BOLEH menghitung dengan cara apa pun, selama
   hasilnya sama persis dengan hasil menurut dokumen ini.
@@ -650,25 +684,27 @@ dijalankan ulang oleh siapa pun.
 - **HITUNG-21.** Nilai sifat hitungan berupa angka WAJIB bisa ditulis sebagai
   desimal yang berujung. Bila tidak, hasilnya WAJIB tidak dapat dihitung
   karena perlu dibulatkan.
-- **HITUNG-22.** `bulatkan` WAJIB menyebut kelipatan dan caranya. `ke_atas`
-  WAJIB membulatkan ke bilangan yang lebih besar dan `ke_bawah` ke yang lebih
-  kecil, juga untuk angka negatif. `pangkat` dengan pangkat yang bukan
-  bilangan bulat WAJIB menyebut ketelitiannya, dan hasilnya WAJIB dibulatkan
-  biasa ke kelipatan itu.
-- **HITUNG-23.** Jumlah bagian dari `bagi_habis` WAJIB sama persis dengan
-  totalnya, dan cara pemberian sisanya WAJIB dinyatakan. Bila total bukan
-  kelipatan `ke`, hasilnya WAJIB tidak dapat dihitung karena perlu
-  dibulatkan.
+- **HITUNG-22.** *Dicabut
+  ([`keputusan/0045`](../keputusan/0045-inti-dan-pustaka-hitung.md)). Cara
+  membulatkan kini isi pustaka hitung.*
+- **HITUNG-23.** *Dicabut
+  ([`keputusan/0045`](../keputusan/0045-inti-dan-pustaka-hitung.md)). Membagi
+  tanpa sisa kini isi pustaka hitung.*
 - **HITUNG-24.** Penjumlahan, pengurangan, dan perbandingan WAJIB hanya untuk
   angka yang satuannya sama. Satuan hasil sifat hitungan WAJIB sesuai besaran
   di kartu sifatnya.
 - **HITUNG-25.** Kurs uang WAJIB diambil dari fakta.
-- **HITUNG-50.** `p` di `persentil` WAJIB angka tetap, lebih dari 0 dan paling
-  besar 1.
+- **HITUNG-50.** *Dicabut
+  ([`keputusan/0045`](../keputusan/0045-inti-dan-pustaka-hitung.md)).
+  `persentil` kini isi pustaka hitung.*
 - **HITUNG-55.** Bila hasil sifat hitungan yang berbesaran adalah nol tanpa
   satuan, hasilnya WAJIB tidak dapat dihitung karena satuan tidak cocok. Mesin
   SEBAIKNYA melaporkan aturan yang bisa menghasilkan nol tanpa satuan sebelum
   aturan dibekukan.
+- **HITUNG-56.** `kelipatan_bawah(n, ke: k)` WAJIB menghasilkan kelipatan `k`
+  terbesar yang tidak lebih dari `n`. `k` WAJIB lebih dari nol. Bila satuan
+  `n` dan `k` berbeda, hasilnya WAJIB tidak dapat dihitung karena satuan
+  tidak cocok.
 
 **Waktu**
 
@@ -692,8 +728,8 @@ dijalankan ulang oleh siapa pun.
 - **HITUNG-30.** Bila sebagian ungkapan yang dihitung tidak dapat dihitung,
   seluruh ungkapan WAJIB tidak dapat dihitung, dengan alasan bagian itu.
 - **HITUNG-51.** `misalkan` WAJIB hanya dihitung bila namanya dipakai, dan
-  `kurs` di `ubah` WAJIB hanya dihitung bila mata uangnya berbeda. Bagian yang
-  tidak dihitung TIDAK BOLEH membuat hasil tidak dapat dihitung.
+  argumen bantu WAJIB hanya dihitung bila dipakai di dalam bantu itu. Bagian
+  yang tidak dihitung TIDAK BOLEH membuat hasil tidak dapat dihitung.
 - **HITUNG-52.** Bila beberapa bagian tidak dapat dihitung, alasan yang
   dilaporkan WAJIB alasan bagian pertama menurut urutan hitung di §2.9.
 
@@ -825,8 +861,11 @@ peringkat yang sama dengan sendirinya, tanpa operasi "urutkan".
   fakta dengan pelakunya.
 - **Aturan yang mengambil kurs dari layanan di internet.** Kurs dicatat
   sebagai fakta, lalu dibaca.
-- **Membagi 10.000.000 ke tiga bagian dengan `bulatkan` sendiri-sendiri.**
-  Jumlahnya bisa 9.999.999. Yang dipakai `bagi_habis`.
+- **Membagi 10.000.000 ke tiga bagian dengan membulatkan setiap bagian
+  sendiri-sendiri.** Jumlahnya bisa 9.999.999. Yang dipakai cara membagi tanpa
+  sisa yang hilang, misalnya `bagi_habis` di pustaka hitung.
+- **Operasi baru di inti untuk satu cara hitung**, misalnya `bulatkan_genap`.
+  Cara itu ditulis di pustaka hitung.
 - **Kurs yang tidak ada dibaca sebagai 1**, atau harga yang kosong dibaca
   sebagai 0.
 - **Sumbangan ke hitungan yang tertutup.**
@@ -867,6 +906,9 @@ peringkat yang sama dengan sendirinya, tanpa operasi "urutkan".
 - **Celah yang ditemukan mesin ditutup dengan arti yang paling mudah ditebak
   orang**, lalu dibuktikan dengan penghitung acuan sebelum ditetapkan.
   ([`keputusan/0044`](../keputusan/0044-pelengkap-dari-penghitung-acuan.md))
+- **Inti kecil, cara hitung sebagai isi.** Bentuk tetap walaupun cara hitung
+  terus bertambah. Cara baru ditulis di pustaka dan dibuktikan dengan contoh,
+  tanpa mengubah bentuk. ([`keputusan/0045`](../keputusan/0045-inti-dan-pustaka-hitung.md))
 
 ## 7. Standar luar
 
@@ -879,7 +921,8 @@ peringkat yang sama dengan sendirinya, tanpa operasi "urutkan".
 | Pembacaan pada dua waktu | tabel bitemporal di SQL:2011; XTDB, Datomic |
 | Angka pasti | `xsd:decimal`; bilangan rasional pasti |
 | Satuan ikut dihitung | aljabar satuan di UCUM dan QUDT |
-| Bagi habis dengan sisa terbesar | metode sisa terbesar (Hamilton) |
+| Inti dan pustaka hitung | fungsi bawaan dan pustaka baku (*standard library*) di bahasa pemrograman |
+| Bagi habis dengan sisa terbesar, di pustaka hitung | metode sisa terbesar (Hamilton) |
 | Rentang setengah terbuka | kebiasaan rentang [mulai, selesai) di SQL:2011 dan di banyak pustaka waktu |
 | Syarat | SHACL (W3C); *assertion* di XBRL Formula |
 | Notasi aturan | FEEL di DMN (OMG); CEL. Boleh dijembatani di lampiran |
@@ -899,9 +942,11 @@ peringkat yang sama dengan sendirinya, tanpa operasi "urutkan".
 2. **Riwayat sifat hitungan.** Apakah `riwayat` perlu bisa dipakai untuk sifat
    hitungan? Untuk aturan yang memakai `T`, nilainya bisa berubah setiap saat,
    sehingga riwayatnya tidak selalu bisa ditulis sebagai daftar.
-3. **Operasi yang belum teruji.** Pembulatan ke genap (*banker's rounding*),
-   konvensi hari seperti 30/360, urutan menurun, dan saringan atas kumpulan
-   antara. Semuanya ditambahkan hanya bila ada kasus nyata yang memerlukannya.
+3. **Cara hitung yang belum teruji.** Pembulatan ke genap (*banker's
+   rounding*), konvensi hari seperti 30/360, dan pangkat pecahan ditulis di
+   pustaka hitung bila ada kasus nyata. Urutan menurun dan saringan atas
+   kumpulan antara mungkin perlu di inti; keduanya diuji dulu dengan ujian
+   masuk inti (§2.5).
 4. **Syarat dan perubahan mundur.** Langkah 2 di §2.12 perlu diuji dengan
    penghitung acuan, terutama untuk koreksi yang waktu berlakunya jauh di masa
    lalu.
@@ -919,3 +964,15 @@ peringkat yang sama dengan sendirinya, tanpa operasi "urutkan".
 9. **Masa simpan catatan penolakan.** Catatan penolakan bisa memuat data
    pribadi dari aksi yang dicoba. Berapa lama disimpan, dan apakah bisa
    dihitamkan ([`kajian/01-ekosistem.md`](../kajian/01-ekosistem.md), D2)?
+10. **Contoh untuk bantu tanpa konsep.** [`08-bukti.md`](08-bukti.md) hanya
+    mengenal pertanyaan `hal.sifat`, sehingga bantu pustaka dicontohkan lewat
+    konsep tumpuan. Perlu bentuk contoh yang memanggil bantu langsung.
+11. **Jenis parameter dan hasil bantu.** Bantu belum bisa menyatakan jenis
+    parameternya, atau hasil "angka atau tanggal". Akibatnya `persentil` di
+    pustaka hanya untuk angka.
+12. **Pengikat dan argumen bernama untuk bantu,** supaya `median(k, x: x.lama)`
+    dan `bulatkan(n, ke: 1, cara: biasa)` bisa ditulis seperti operasi inti
+    ([`lampiran/A-tata-tulis.md`](../lampiran/A-tata-tulis.md) §2.7).
+13. **Bulan kalender.** 31 Januari + 1 bulan adalah konvensi, dan sebagian
+    domain memakai konvensi lain. Apakah geser dan selisih dalam bulan tetap
+    di inti, atau sebagian pindah ke pustaka?

@@ -1,6 +1,6 @@
 # Penghitung acuan
 
-Status: langkah 3 dari 6 selesai; temuan A1 s.d. A20 ditetapkan di keputusan 0044, kecuali A18
+Status: langkah 3 dari 6 selesai; temuan A1 s.d. A20 ditetapkan di keputusan 0044, kecuali A18; program mengikuti keputusan 0045
 
 Program kecil yang menjalankan aturan hitung **persis** menurut
 [`bentuk/06-aturan-hitung.md`](../../bentuk/06-aturan-hitung.md), membaca
@@ -50,6 +50,9 @@ Menjalankan contoh di sebuah berkas kasus, dengan laporan per contoh:
 python -m program.contoh kasus/00-contoh-bentuk.md
 ```
 
+Berkas kasus yang memakai pustaka hitung dijalankan bersama berkas
+pustakanya: `python -m program.contoh pustaka/hitung.md kasus/….md`.
+
 Setiap contoh dilaporkan dengan salah satu status: **lulus**, **gagal**
 (hasilnya berbeda dengan yang diharapkan), **belum diatur** (bergantung pada
 temuan di bawah), **kesalahan tulisan**, atau **diganti** (BUKTI-21).
@@ -59,16 +62,18 @@ temuan di bawah), **kesalahan tulisan**, atau **diganti** (BUKTI-21).
 | Berkas | Isinya | Langkah |
 |---|---|---|
 | `program/nilai.py` | Angka pasti dan satuan, waktu, rentang, rekaman, kumpulan, kosong, tidak dapat dihitung | 2 |
-| `program/operasi.py` | Operasi di 06 §2.5 yang tidak membaca fakta | 2 |
+| `program/operasi.py` | Operasi inti di 06 §2.5 yang tidak membaca fakta | 2 |
 | `program/baca.py` | Pembaca notasi acuan: baris, token, ungkapan, modul, kartu, aturan, contoh | 3 |
 | `program/susunan.py` | Modul yang dipakai, dan pencarian nama singkat dan alamat lengkap | 3 |
 | `program/hitung.py` | Penilai: fakta pada (*T*, *D*) dengan keenam ragam, `semua`, `pada`, `riwayat`, `lipat`, rekursi, sumbangan, pemeriksaan hasil sifat hitungan | 3 |
 | `program/syarat.py` | Pemeriksaan aksi oleh aturan bentuk dan syarat: terima atau tolak | 3 dan 6 |
 | `program/contoh.py` | Menjalankan contoh dan membandingkan hasil persis | 3 |
-| `operasi/` | Uji kecil per aturan HITUNG dan TULIS, termasuk titik batas | 2 dan 3 |
+| `operasi/` | Uji kecil per aturan HITUNG dan TULIS, termasuk titik batas, dan uji pustaka hitung | 2 dan 3 |
+| `pustaka/hitung.md` | Draf pustaka hitung yang pertama, dengan 7 contoh. Pindah ke `isi/` di tahap 6 | 3 |
 | `kasus/00-contoh-bentuk.md` | Contoh dari `06` §4, `08` §4, dan lampiran A §4 | 3 |
 | `kasus/` | 12 domain uji kertas, ditulis ulang dalam notasi acuan | 4 dan 5 |
-| `kasus/uji_kasus.py` | Setiap contoh lulus, dan gagal bila hasil yang diharapkannya diubah | 3 |
+| `kasus/uji_kasus.py` | Setiap contoh di kasus dan pustaka lulus, dan gagal bila hasil yang diharapkannya diubah | 3 |
+| `percobaan/` | Inti hitung dan pustaka hitung, yang menjadi dasar keputusan 0045, dengan operasi lama sebagai pembanding. Dijalankan terpisah: `python -m percobaan.inti` | — |
 
 ## Langkah
 
@@ -76,7 +81,7 @@ temuan di bawah), **kesalahan tulisan**, atau **diganti** (BUKTI-21).
 |---|---|---|
 | 1 | Tata tulis: `lampiran/A-tata-tulis.md` | selesai |
 | 2 | Nilai dan operasi, dengan uji kecil | selesai: 79 uji lulus |
-| 3 | Pembaca dan penilai; contoh di `08` §4 | selesai: 16 contoh lulus, 128 uji lulus sesudah usulan temuan dijalankan |
+| 3 | Pembaca dan penilai; contoh di `08` §4 | selesai: 16 contoh lulus, 128 uji lulus sesudah usulan temuan dijalankan. Sesudah keputusan 0045: 23 contoh dan 143 uji lulus |
 | 4 | 38 kasus uji kertas dalam notasi acuan | belum |
 | 5 | Contoh batas tambahan | sebagian sudah diuji di langkah 2 |
 | 6 | Syarat dan perubahan mundur | belum |
@@ -113,6 +118,20 @@ kecuali A18. Kolom "Program" menyebut keadaan program sekarang:
 - **belum diputuskan**: program memakai pilihan sendiri, tanpa `BelumDiatur`.
 - **belum diatur**: program masih menimbulkan `BelumDiatur`.
 
+**Keputusan 0045 (2026-10-19).** Sesudah 0044, sebagian temuan ternyata
+bukan tentang tata bahasa hitung, tetapi tentang cara di dalam satu operasi.
+Operasi seperti itu dikeluarkan dari daftar operasi menjadi pustaka hitung,
+yaitu isi ([`keputusan/0045`](../../keputusan/0045-inti-dan-pustaka-hitung.md)).
+Percobaannya ada di [`percobaan/`](percobaan/README.md).
+
+Sesudah keputusan itu, program memakai inti, dan cara hitung lama dijalankan
+dari [`pustaka/hitung.md`](pustaka/hitung.md). Uji untuk operasi lama kini
+menguji bantu pustaka, dengan angka yang sama
+([`operasi/uji_pustaka.py`](operasi/uji_pustaka.py)). Saat dipindahkan,
+terlihat satu kekurangan di draf pustaka: `ubah_uang` tidak memeriksa satuan
+kurs, sehingga 100 USD dengan kurs 16.200 tanpa satuan menjadi 1.620.000 USD.
+Kini hasilnya tidak dapat dihitung bila satuannya bukan mata uang tujuan.
+
 Satu akibat yang terlihat saat usulan dijalankan: di `plafon_belum_dicatat`,
 waktu *D* pernah ditulis `20 Mar 2026`, sebelum klaimnya dicatat pukul 09.00.
 Dulu contoh itu berhenti sebagai belum diatur; dengan A19 hasilnya kosong,
@@ -121,18 +140,18 @@ dan contoh gagal dengan jelas. *D* di contoh itu tetap `20 Mar 2026 12.00`.
 | # | Temuan | Letak | Usulan | Program |
 |---|---|---|---|---|
 | A1 | `rata` atas kumpulan kosong punya dua macam alasan di 06 §2.9: contoh "bagi nol" adalah rata-rata nol siswa, padahal `rata` juga tercantum di "kumpulan kosong". Program memakai **kumpulan kosong** | `operasi.rata` | Ganti contoh "bagi nol", misalnya harga per unit untuk jumlah unit nol | ditetapkan: 06 §2.9 |
-| A2 | `ke_atas` dan `ke_bawah` untuk angka negatif | `operasi.bulatkan` | `ke_atas` ke bilangan yang lebih besar, `ke_bawah` ke yang lebih kecil | ditetapkan: HITUNG-22 |
-| A3 | `bagi_habis` dengan total yang bukan kelipatan `ke`, misalnya 10,5 IDR dengan `ke: 1 IDR`: jumlah bagian tidak bisa tepat sama dengan total | `operasi.bagi_habis` | Tidak dapat dihitung, perlu dibulatkan | ditetapkan: HITUNG-23 |
-| A4 | Cara membulatkan `pangkat` yang bukan bilangan bulat ke ketelitian `ke` | `operasi.pangkat` | Dibulatkan biasa ke kelipatan `ke` | ditetapkan: HITUNG-22. Angka negatif dan bersatuan masih belum diatur, lihat A21 |
-| A5 | `persentil` dengan `p` di luar 0 < p ≤ 1 | `operasi.persentil` | `p` wajib nilai tetap, sehingga diperiksa sebelum aturan dibekukan | ditetapkan: HITUNG-50, diperiksa pembaca |
+| A2 | `ke_atas` dan `ke_bawah` untuk angka negatif | `operasi.bulatkan` | `ke_atas` ke bilangan yang lebih besar, `ke_bawah` ke yang lebih kecil | ditetapkan: HITUNG-22, lalu isi pustaka (0045) |
+| A3 | `bagi_habis` dengan total yang bukan kelipatan `ke`, misalnya 10,5 IDR dengan `ke: 1 IDR`: jumlah bagian tidak bisa tepat sama dengan total | `operasi.bagi_habis` | Tidak dapat dihitung, perlu dibulatkan | ditetapkan: HITUNG-23, lalu isi pustaka (0045) |
+| A4 | Cara membulatkan `pangkat` yang bukan bilangan bulat ke ketelitian `ke` | `operasi.pangkat` | Dibulatkan biasa ke kelipatan `ke` | tidak berlaku lagi: pangkat pecahan keluar dari inti (0045) |
+| A5 | `persentil` dengan `p` di luar 0 < p ≤ 1 | `operasi.persentil` | `p` wajib nilai tetap, sehingga diperiksa sebelum aturan dibekukan | ditetapkan: HITUNG-50, lalu isi pustaka (0045) |
 | A6 | `rentang(a, b)` dengan `b` sebelum `a` | `operasi.rentang` | Tidak dapat dihitung, dengan macam alasan baru **waktu terbalik** | ditetapkan: 06 §2.5, macam alasan waktu terbalik |
 | A7 | Menggeser tanggal kurang dari satu hari, menggeser saat dengan bulan, dan selisih dua saat dalam bulan | `operasi.geser`, `operasi.selisih` | Bulan dan tahun hanya untuk tanggal. Tanggal hanya digeser dengan hari utuh, minggu, bulan, dan tahun | ditetapkan: HITUNG-53 |
-| A8 | Median dengan banyak data genap untuk nilai yang bukan angka, misalnya tanggal | `operasi.median` | `median` hanya untuk angka | ditetapkan: 06 §2.5 |
+| A8 | Median dengan banyak data genap untuk nilai yang bukan angka, misalnya tanggal | `operasi.median` | `median` hanya untuk angka | ditetapkan: 06 §2.5, lalu isi pustaka (0045) |
 | A9 | Sama dengan untuk kumpulan yang tidak berurutan | `operasi.sama` | Sama bila anggotanya sama, tanpa melihat urutan, seperti hasil banyak nilai di 08 §2.4 | ditetapkan: 06 §2.5 |
-| A10 | Pemecah seri untuk anggota yang bukan hal di kumpulan tidak berurutan, misalnya hasil `kelompokkan` atau `sumbangan` | `operasi.urutkan`, `hitung.Penilai._urut_seri` | Tidak dapat dihitung, dengan macam alasan baru **urutan tidak tentu** | ditetapkan: HITUNG-18, 06 §2.6, macam alasan urutan tidak tentu |
+| A10 | Pemecah seri untuk anggota yang bukan hal di kumpulan tidak berurutan, misalnya hasil `kelompokkan` atau `sumbangan` | `operasi.urutkan`, `hitung.Penilai._urut_seri` | Tidak dapat dihitung, dengan macam alasan baru **urutan tidak tentu** | ditetapkan: HITUNG-18, diperbaiki di 0045 untuk anggota yang sama persis |
 | A11 | Bila beberapa bagian tidak dapat dihitung dengan alasan berbeda, alasan mana yang dilaporkan. Contoh membandingkan macam alasan, jadi ini memengaruhi hasil contoh | `hitung` | Bagian pertama menurut urutan hitung; kumpulan tidak berurutan dihitung menurut pemecah seri | ditetapkan: HITUNG-52. Lihat A28 |
 | A12 | `semua_benar` dan `ada_yang` atas anggota yang `tidak` dan anggota yang tidak dapat dihitung. Program menghitung semua anggota, sehingga hasilnya tidak dapat dihitung | `operasi.semua_benar` | Tulis di 06: ringkasan selalu menghitung semua anggota, berbeda dengan `dan` dan `atau` | ditetapkan: 06 §2.5 |
-| A13 | `kurs` di `ubah` hanya dihitung bila mata uangnya berbeda. Uji kertas K2 bergantung pada ini, tetapi 06 belum menulisnya | `operasi.ubah` | Tulis di 06, seperti cabang `jika` yang tidak terpilih | ditetapkan: HITUNG-51 |
+| A13 | `kurs` di `ubah` hanya dihitung bila mata uangnya berbeda. Uji kertas K2 bergantung pada ini, tetapi 06 belum menulisnya | `operasi.ubah` | Tulis di 06, seperti cabang `jika` yang tidak terpilih | ditetapkan: HITUNG-51, lalu `ubah_uang` di pustaka (0045) |
 | A14 | Identitas di contoh dibuat baru dan acak (BUKTI-7), padahal pemecah seri memakai identitas sebagai urutan terakhir. Hasil contoh bisa berbeda dari satu jalan ke jalan berikutnya | `contoh` | Di dalam contoh, identitas diurutkan menurut nama setempat | ditetapkan: BUKTI-31 |
 | A15 | Kapan `misalkan` dihitung: lebih dulu dan berurutan, atau hanya saat dipakai. Bedanya terlihat bila nilai `misalkan` tidak dapat dihitung tetapi tidak dipakai, misalnya kurs yang hanya perlu untuk mata uang lain, atau bila dua bagian gagal dengan alasan berbeda (A11) | `hitung.Penilai._misalkan` | Hanya saat dipakai, seperti cabang `jika` dan `kurs` di `ubah` (A13) | ditetapkan: HITUNG-51 |
 | A16 | Satu aksi bisa ditolak beberapa kali oleh syarat yang sama. Di `bentrok_satu_hari`, sewa baru `r2` gagal, tetapi `r1` juga gagal, karena kini ada sewa lain yang beririsan. 08 §2.4 belum menyebut kapan contoh tolak lulus bila penolakannya lebih dari satu. Program: lulus bila semua penolakan oleh syarat yang disebut, dan hal serta waktu yang disebut ada di antara penolakan itu | `contoh._bandingkan_aksi` | Tulis aturan program ini di 08 §2.4 | ditetapkan: BUKTI-32, dengan `bentrok_satu_hari` sebagai contohnya di 08 §4 |
@@ -140,7 +159,7 @@ dan contoh gagal dengan jelas. *D* di contoh itu tetap `20 Mar 2026 12.00`.
 | A18 | 06 §2.12 langkah 2 membaca syarat lagi pada waktu berlaku sesudah aksi, "tempat fakta tentang hal yang terpengaruh berubah", tetapi hal yang terpengaruh belum didefinisikan dengan cara yang bisa dihitung. Program memakai himpunan yang lebih luas: hal yang disentuh aksi dan semua hal dari konsep syarat itu | `syarat.Pemeriksa._syarat` | Diputuskan sesudah langkah 6 | belum diputuskan |
 | A19 | Sifat hitungan ditanyakan untuk hal yang pada *T* belum tergolong ke konsepnya, misalnya total sewa pada *T* sebelum fakta jenis sewanya berlaku | `hitung.Penilai.hitung` | Hasilnya kosong, seperti sifat tanpa fakta | ditetapkan: HITUNG-54 |
 | A20 | Hasil sifat hitungan berbesaran yang berupa nol tanpa satuan, misalnya `jumlah` atas kumpulan kosong untuk total dalam uang. Satuannya tidak bisa ditentukan | `hitung.Penilai._periksa_satu` | Tidak dapat dihitung karena satuan tidak cocok; penulis aturan menulis `0 IDR` bila hasil kosong mungkin terjadi, dan mesin melaporkannya sebelum dibekukan | ditetapkan: HITUNG-55. Laporan sebelum dibekukan belum dijalankan |
-| A21 | `pangkat` yang bukan bilangan bulat untuk angka negatif, misalnya (−2)^0,5, dan untuk angka bersatuan, misalnya akar 4 m² | `operasi.pangkat` | Angka negatif: tidak dapat dihitung, dengan macam alasan baru atau kesalahan tulisan. Bersatuan: boleh bila pangkat setiap satuan menjadi bilangan bulat | belum diatur |
+| A21 | `pangkat` yang bukan bilangan bulat untuk angka negatif, misalnya (−2)^0,5, dan untuk angka bersatuan, misalnya akar 4 m² | `operasi.pangkat` | Angka negatif: tidak dapat dihitung, dengan macam alasan baru atau kesalahan tulisan. Bersatuan: boleh bila pangkat setiap satuan menjadi bilangan bulat | tidak berlaku lagi: pangkat pecahan keluar dari inti (0045) |
 | A22 | Satuan berpangkat lebih dari 3 atau kurang dari −3, misalnya hasil cm × cm × cm × cm, tidak punya cara tulis di lampiran A | `nilai.Satuan.__str__` | Tulis ⁴, ⁵, dan seterusnya di lampiran A §2.3 | belum diatur |
 | A23 | `satuan(n)` untuk angka bersatuan majemuk, misalnya `IDR/malam`: daftar kode satuan hanya memuat kode tunggal | `operasi.satuan_sebagai_pilihan` | `satuan` hanya untuk satuan satu kode; yang lain tidak dapat dihitung, satuan tidak cocok | belum diatur |
 | A24 | `satuan(n)` untuk bilangan murni | `operasi.satuan` | Hasilnya kosong | belum diatur |

@@ -1,7 +1,9 @@
 # 0044. Pelengkap arti yang ditemukan penghitung acuan
 
 Tanggal: 2026-10-19
-Status: diterima
+Status: sebagian diganti oleh 0045. Nomor 1 sampai 5 menjadi isi pustaka
+hitung. Nomor 10 diperbaiki untuk anggota yang sama persis. `kurs` di nomor 12
+menjadi argumen bantu.
 
 **Latar**
 Penghitung acuan (`uji/acuan/`) menjalankan aturan hitung persis menurut

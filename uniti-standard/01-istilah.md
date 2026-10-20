@@ -111,13 +111,15 @@ yang disebut di kolom terakhir.
 | **Syarat** | constraint | Aturan ya/tidak untuk sebuah konsep, yang diperiksa per aksi. Aksi yang membuatnya tidak terpenuhi ditolak | `bentuk/06-aturan-hitung` |
 | **Hitungan terbuka** / **tertutup** | open / closed derivation | Sifat hitungan yang boleh, atau tidak boleh, menerima sumbangan dari modul lain | `bentuk/06-aturan-hitung` |
 | **Sumbangan** | contribution | Bagian dari hitungan terbuka milik orang lain, ditulis di modul penyumbangnya | `bentuk/06-aturan-hitung` |
-| **Ungkapan** | expression | Isi sebuah aturan, disusun hanya dari operasi di daftar operasi | `bentuk/06-aturan-hitung` |
+| **Ungkapan** | expression | Isi sebuah aturan, disusun hanya dari operasi inti dan aturan hitung lain | `bentuk/06-aturan-hitung` |
 | **Notasi acuan** | reference notation | Cara menulis aturan, contoh, dan kartu yang dipakai di dokumen standar dan di uji kesesuaian | `lampiran/A-tata-tulis` |
 | **Pengikat** | binder | Nama yang diberikan kepada setiap anggota kumpulan di dalam sebuah operasi, misalnya `s` di `s: s.jumlah` | `lampiran/A-tata-tulis` |
 | **Nama antara** | local name (in a rule) | Nama yang hanya berlaku di dalam satu aturan: pengikat, `misalkan`, atau parameter | `lampiran/A-tata-tulis` |
 | **Kata kunci** | keyword | Kata yang artinya tetap di notasi acuan, seperti `jika`, `ini`, dan nama operasi, sehingga tidak boleh dipakai sebagai nama antara | `lampiran/A-tata-tulis` |
 | **Bentuk lengkap** / **bentuk ringkas** | full / short form | Cara menulis kartu dan aturan: lengkap dengan semua bagian kartunya untuk modul yang dibekukan, atau hanya kepala dan ungkapannya untuk kutipan | `lampiran/A-tata-tulis` |
-| **Daftar operasi** | operation list | Daftar tertutup operasi yang boleh dipakai aturan hitung, dibagi tiga tingkat | `bentuk/06-aturan-hitung` |
+| **Daftar operasi** | operation list | Daftar tertutup operasi yang boleh dipakai aturan hitung, dibagi tiga tingkat. Disebut juga inti hitung | `bentuk/06-aturan-hitung` |
+| **Inti hitung** | computation core | Operasi yang menjadi bentuk: tidak bisa ditulis dari operasi lain, dan tidak memuat pilihan cara | `bentuk/06-aturan-hitung` |
+| **Pustaka hitung** | computation library | Cara hitung yang ditulis sebagai bantu tanpa konsep di modul kamus, hanya dengan inti hitung. Isi, bukan bentuk | `bentuk/06-aturan-hitung` |
 | **Nilai antara** | intermediate value | Kumpulan, rekaman, atau rentang yang dipakai di dalam aturan. Tidak pernah menjadi nilai sifat | `bentuk/06-aturan-hitung` |
 | **Rentang** | interval | Dari satu waktu sampai sebelum waktu lain (setengah terbuka) | `bentuk/06-aturan-hitung` |
 | **Pemecah seri** | tie-breaker | Urutan baku untuk anggota yang sama: waktu berlaku, waktu dicatat, lalu identitas | `bentuk/06-aturan-hitung` |

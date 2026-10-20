@@ -163,7 +163,8 @@ class Ling:
 
 
 class _Tunda:
-    """Nilai `misalkan`, dihitung saat pertama dipakai (HITUNG-51)."""
+    """Nilai `misalkan` atau argumen bantu, dihitung saat pertama dipakai
+    (HITUNG-51)."""
 
     def __init__(self, penilai: Penilai, ungkapan: object, ling: Ling):
         self.penilai, self.ungkapan, self.ling = penilai, ungkapan, ling
@@ -181,6 +182,10 @@ class _Tunda:
         if self.gagal is not None:
             raise self.gagal
         return self.hasil
+
+
+def _dipaksa(args: list) -> list:
+    return [x.paksa() if isinstance(x, _Tunda) else x for x in args]
 
 
 class Penilai:
@@ -234,12 +239,6 @@ class Penilai:
                 hasil.append((self._kunci_seri(cocok[0]), h))
         return [h for _, h in sorted(hasil, key=lambda p: p[0])]
 
-    def _urut_seri(self, anggota: tuple, T: object) -> list:
-        if len(anggota) > 1 and not all(isinstance(m, Hal) for m in anggota):
-            raise TidakDapatDihitung("urutan tidak tentu", "anggota yang bukan hal, di "
-                                     "kumpulan yang tidak berurutan (06 §2.6)")
-        return sorted(anggota, key=lambda h: self.seri(h, T))
-
     # Membaca sifat
 
     def baca(self, hal: Hal, nama: str, args: list | None, T: object, modul: Modul,
@@ -255,6 +254,8 @@ class Penilai:
             raise KesalahanTulisan(f"{nama} bukan sifat, sifat hitungan, atau bantu sebuah konsep")
         if tanya and isi.macam == "bantu":
             raise KesalahanTulisan(f"bantu {nama} tidak boleh dibaca sebagai sifat (HITUNG-7)")
+        if isi.macam != "bantu":  # hanya argumen bantu yang ditunda (HITUNG-51)
+            args = _dipaksa(args or [])
         return self.hitung(isi, hal, args or [], T)
 
     def nilai_sifat(self, hal: Hal, sifat: Sifat, T: object) -> object:
@@ -279,11 +280,11 @@ class Penilai:
             konsep = self.susunan.cari(aturan.modul, aturan.konsep, (Konsep,))
             if not self.adalah(hal, konsep.alamat, T):  # HITUNG-54
                 return KOSONG
+        if hal is None and any(a is aturan for a, _, _ in self._tumpukan):
+            raise KesalahanTulisan(f"bantu tanpa konsep {aturan.nama} memakai "
+                                   f"dirinya sendiri (HITUNG-12)")
         for i, (a, h, p) in enumerate(self._tumpukan):
-            if a is aturan and h == hal and p == args:
-                if hal is None:
-                    raise KesalahanTulisan(f"bantu tanpa konsep {aturan.nama} memakai "
-                                           f"dirinya sendiri (HITUNG-12)")
+            if a is aturan and h == hal and _dipaksa(p) == _dipaksa(args):
                 rantai = [repr(x[1]) for x in self._tumpukan[i:]] + [repr(hal)]
                 raise TidakDapatDihitung("putaran", f"{aturan.alamat}: {' → '.join(rantai)}")
         self._tumpukan.append((aturan, hal, args))
@@ -438,7 +439,7 @@ class Penilai:
         if x is KOSONG:
             return KOSONG
         if isinstance(x, Hal):
-            args = None if n.argumen is None else [self.nilai(a, ling) for a in n.argumen]
+            args = None if n.argumen is None else [_Tunda(self, a, ling) for a in n.argumen]
             return self.baca(x, n.nama, args, ling.T, ling.modul)
         if n.argumen is not None:
             raise KesalahanTulisan(f"{tulis(n)}: hanya sifat hitungan dan bantu yang berparameter")
@@ -448,7 +449,7 @@ class Penilai:
         aturan = self.susunan.cari(ling.modul, n.nama, (Aturan,))
         if aturan.macam != "bantu" or aturan.konsep is not None:
             raise KesalahanTulisan(f"baris {n.nomor}: {n.nama}(…) bukan bantu tanpa konsep")
-        return self.hitung(aturan, None, [self.nilai(a, ling) for a in n.argumen], ling.T)
+        return self.hitung(aturan, None, [_Tunda(self, a, ling) for a in n.argumen], ling.T)
 
     def _misalkan(self, n: Misalkan, ling: Ling) -> object:
         """`misalkan` dihitung hanya saat dipakai, seperti cabang `jika`
@@ -543,12 +544,6 @@ class Penilai:
     def _op_jumlah(self, n, ling):
         return op.jumlah(self._anggota(n, ling, self._pengikat_kedua(n))[1])
 
-    def _op_rata(self, n, ling):
-        return op.rata(self._anggota(n, ling, self._pengikat_kedua(n))[1])
-
-    def _op_median(self, n, ling):
-        return op.median(self._anggota(n, ling, self._pengikat_kedua(n))[1], self.zona)
-
     def _dua_atau_kumpulan(self, n: Panggil, ling: Ling) -> list:
         if len(n.biasa) == 2 and not isinstance(n.biasa[1], Pengikat):
             return [self.nilai(n.biasa[0], ling), self.nilai(n.biasa[1], ling)]
@@ -560,10 +555,6 @@ class Penilai:
     def _op_terbesar(self, n, ling):
         return op.terbesar(self._dua_atau_kumpulan(n, ling), self.zona)
 
-    def _op_persentil(self, n, ling):
-        nilai = self._anggota(n, ling, self._pengikat_kedua(n))[1]
-        return op.persentil(nilai, self.nilai(n.biasa[-1], ling), self.zona)
-
     def _op_semua_benar(self, n, ling):
         return op.semua_benar(self._anggota(n, ling, n.biasa[1])[1])
 
@@ -571,24 +562,10 @@ class Penilai:
         return op.ada_yang(self._anggota(n, ling, n.biasa[1])[1])
 
     def _op_pangkat(self, n, ling):
-        ke = n.arg("ke")
-        return op.pangkat(self.nilai(n.biasa[0], ling), self.nilai(n.biasa[1], ling),
-                          None if ke is None else self.nilai(ke, ling))
+        return op.pangkat(self.nilai(n.biasa[0], ling), self.nilai(n.biasa[1], ling))
 
-    def _op_bulatkan(self, n, ling):
-        return op.bulatkan(self.nilai(n.biasa[0], ling), self.nilai(n.arg("ke"), ling),
-                           n.arg("cara").nama)
-
-    def _op_bagi_habis(self, n, ling):
-        """Hasilnya mengikuti urutan kumpulan yang dibagi, atau pemecah seri
-        bila kumpulan itu tidak berurutan (06 §2.6)."""
-        total = self.nilai(n.biasa[0], ling)
-        k = op._kumpulan(self.nilai(n.biasa[1], ling), "bagi_habis")
-        anggota = list(k.anggota) if k.berurutan else self._urut_seri(k.anggota, ling.T)
-        bobot = [self._ikat(n.arg("bobot"), ling, m) for m in anggota]
-        bagian = op.bagi_habis(total, bobot, self.nilai(n.arg("ke"), ling), n.arg("sisa").nama)
-        return Kumpulan(tuple(Rekaman({"anggota": m, "bagian": b})
-                              for m, b in zip(anggota, bagian)), True)
+    def _op_kelipatan_bawah(self, n, ling):
+        return op.kelipatan_bawah(self.nilai(n.biasa[0], ling), self.nilai(n.arg("ke"), ling))
 
     def _op_rentang(self, n, ling):
         return op.rentang(self.nilai(n.biasa[0], ling), self.nilai(n.biasa[1], ling), self.zona)
@@ -638,9 +615,7 @@ class Penilai:
         return self.gudang.riwayat(x, sifat.alamat, r, self.D)
 
     def _op_ubah(self, n, ling):
-        kurs = n.arg("kurs")
-        return op.ubah(self.nilai(n.biasa[0], ling), n.arg("ke").satuan,
-                       None if kurs is None else (lambda: self.nilai(kurs, ling)))
+        return op.ubah(self.nilai(n.biasa[0], ling), n.arg("ke").satuan)
 
     def _op_tidak_dapat_dihitung(self, n, ling):
         teks = self.nilai(n.biasa[0], ling)
@@ -650,7 +625,8 @@ class Penilai:
 
     def _op_lipat(self, n, ling):
         """Tingkat 2. Kumpulan yang tidak berurutan wajib menyebut `urut`
-        (HITUNG-18); seri dipecah dengan pemecah seri (06 §2.6)."""
+        (HITUNG-18); kunci yang berupa hal, dan anggota yang seri, diurutkan
+        dengan pemecah seri (06 §2.6)."""
         k = op._kumpulan(self.nilai(n.biasa[0], ling), "lipat")
         urut = n.arg("urut")
         if urut is not None:

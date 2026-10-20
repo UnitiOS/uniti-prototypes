@@ -1,7 +1,8 @@
-"""Menjalankan setiap contoh di berkas-berkas kasus.
+"""Menjalankan setiap contoh di berkas-berkas kasus dan pustaka hitung.
 
 Setiap contoh wajib lulus. Supaya lulus itu bermakna, setiap contoh juga
-dijalankan dengan hasil yang sengaja diubah, dan wajib gagal.
+dijalankan dengan hasil yang sengaja diubah, dan wajib gagal. Modul pustaka
+hitung selalu tersedia, sehingga kasus bisa memakainya.
 """
 
 import re
@@ -13,7 +14,8 @@ from program.contoh import jalankan
 from program.susunan import Susunan
 
 FOLDER = Path(__file__).parent
-BERKAS = sorted(FOLDER.glob("*.md"))
+PUSTAKA = sorted((FOLDER.parent / "pustaka").glob("*.md"))
+BERKAS = sorted(FOLDER.glob("*.md")) + PUSTAKA
 
 # Hasil pengganti yang pasti salah, menurut bentuk hasil aslinya.
 _SALAH = [
@@ -27,8 +29,15 @@ _SALAH = [
 _HASIL = re.compile(r"^(  hasil +)(.*)$", re.MULTILINE)
 
 
-def laporan(teks):
-    return {lap.contoh: lap for lap in jalankan(Susunan(baca(teks, markdown=True)))}
+def laporan(teks, berkas):
+    """Laporan contoh di `teks` saja, dengan modul pustaka yang lain ikut
+    terbaca."""
+    sendiri = baca(teks, markdown=True)
+    lain = [m for p in PUSTAKA if p != berkas
+            for m in baca(p.read_text(encoding="utf-8"), markdown=True)]
+    alamat = {m.alamat for m in sendiri}
+    return {lap.contoh: lap for lap in jalankan(Susunan(sendiri + lain))
+            if lap.contoh.rpartition("/")[0] in alamat}
 
 
 class Kasus(unittest.TestCase):
@@ -37,18 +46,18 @@ class Kasus(unittest.TestCase):
 
     def test_semua_contoh_lulus(self):
         for berkas in BERKAS:
-            for alamat, lap in laporan(berkas.read_text(encoding="utf-8")).items():
+            for alamat, lap in laporan(berkas.read_text(encoding="utf-8"), berkas).items():
                 with self.subTest(contoh=alamat):
                     self.assertIn(lap.status, ("lulus", "diganti"), lap.keterangan)
 
     def test_hasil_yang_diubah_membuat_contoh_gagal(self):
         for berkas in BERKAS:
             teks = berkas.read_text(encoding="utf-8")
-            asli = laporan(teks)
+            asli = laporan(teks, berkas)
             for m in _HASIL.finditer(teks):
                 salah = next(ganti for pola, ganti in _SALAH if pola.match(m.group(2)))
                 ubah = teks[:m.start(2)] + salah + teks[m.end(2):]
-                beda = [(alamat, lap.status) for alamat, lap in laporan(ubah).items()
+                beda = [(alamat, lap.status) for alamat, lap in laporan(ubah, berkas).items()
                         if lap.status != asli[alamat].status]
                 with self.subTest(berkas=berkas.name, baris=teks.count("\n", 0, m.start()) + 1):
                     self.assertEqual(len(beda), 1, beda)

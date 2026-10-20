@@ -209,8 +209,8 @@ atau daripada kata `aturan:` (bentuk lengkap).
 `s.jumlah`". Pengikat dengan dua nama ditulis `(a, k): …`, dan hanya dipakai di
 `langkah` milik `lipat`.
 
-**Argumen bernama** ditulis `nama: nilai`, misalnya `ke: 1 IDR`. Karena daftar
-operasi tertutup, setiap operasi punya bentuk panggilan yang tetap. Dari
+**Argumen bernama** ditulis `nama: nilai`, misalnya `ke: 1 IDR`. Karena inti hitung
+tertutup, setiap operasi punya bentuk panggilan yang tetap. Dari
 bentuk itu mesin tahu apakah `x:` adalah argumen bernama atau pengikat.
 Argumen bernama ditulis sesudah argumen biasa, dengan urutan seperti di tabel.
 
@@ -220,19 +220,17 @@ Argumen bernama ditulis sesudah argumen biasa, dengan urutan seperti di tabel.
 | `satu`, `banyaknya`, `ada`, `satuan`, `sebelum` | `satu(u)` |
 | `tiap`, `gabung` | `tiap(k, x: u)` |
 | `kelompokkan` | `kelompokkan(k, menurut: x: u)` |
-| `jumlah`, `rata`, `median` | `jumlah(k)`, `jumlah(k, x: u)` |
+| `jumlah` | `jumlah(k)`, `jumlah(k, x: u)` |
 | `terkecil`, `terbesar` | `terkecil(k)`, `terkecil(k, x: u)`, `terkecil(a, b)` |
-| `persentil` | `persentil(k, p)`, `persentil(k, x: u, p)`, dengan `p` angka tetap tanpa satuan (HITUNG-50) |
 | `semua_benar`, `ada_yang` | `semua_benar(k, x: kondisi)` |
-| `pangkat` | `pangkat(a, n)`, `pangkat(a, n, ke: q)` |
-| `bulatkan` | `bulatkan(n, ke: q, cara: c)`, dengan `c` salah satu dari `biasa`, `ke_atas`, `ke_bawah` |
-| `bagi_habis` | `bagi_habis(total, k, bobot: x: u, ke: q, sisa: s)`, dengan `s` salah satu dari `terbesar`, `ke_awal`, `ke_akhir` |
+| `pangkat` | `pangkat(a, n)` |
+| `kelipatan_bawah` | `kelipatan_bawah(n, ke: q)` |
 | `rentang`, `irisan`, `pada`, `tambah_akhir` | Dua argumen biasa: `rentang(a, b)`, `pada(t, u)` |
 | `selisih` | `selisih(a, b, satuan)` |
 | `lama` | `lama(r, satuan)` |
 | `deret` | `deret(r, langkah: lama)` |
 | `riwayat` | `riwayat(x.s, dalam: r)` |
-| `ubah` | `ubah(n, ke: satuan)`, `ubah(n, ke: satuan, kurs: u)` |
+| `ubah` | `ubah(n, ke: satuan)` |
 | `tidak_dapat_dihitung` | `tidak_dapat_dihitung(teks)` |
 | `lipat` | `lipat(k, urut: x: u, awal: a, langkah: (s, x): u)`. `urut` boleh dihilangkan untuk kumpulan yang sudah berurutan |
 
@@ -247,7 +245,13 @@ parameter, yang kedua satuan.
 **Aturan lain.** Sifat hitungan dan bantu milik sebuah konsep dipanggil
 seperti sifat: `ini.masa`, `ini.gaji(periode)`. Bantu tanpa konsep dipanggil
 dengan namanya: `kalikan(daftar, 2)`. Argumen untuk aturan tidak pernah
-bernama.
+bernama, dan tidak pernah berupa pengikat.
+
+Bantu di pustaka hitung dipanggil dengan cara yang sama, misalnya
+`median(tiap(k, x: x.lama))` dan `bulatkan(n, 1 IDR, biasa)`
+([`keputusan/0045`](../keputusan/0045-inti-dan-pustaka-hitung.md)). Nama
+pilihan seperti `biasa` dicari di modul yang dipakai, seperti nama pilihan
+lainnya.
 
 ### 2.8 Modul, kartu, dan aturan
 
@@ -709,7 +713,8 @@ zona.
 - **`jika a maka b`** tanpa `selain itu`.
 - **`0 < x < 10`.** Ditulis `0 < x dan x < 10`.
 - **`misalkan x = 1, x + 1`** dalam satu baris.
-- **`bobot: 1`** di `bagi_habis`. `bobot` selalu pengikat: `bobot: b: 1`.
+- **`median(k, x: x.lama)`** untuk bantu pustaka. Bantu tidak menerima
+  pengikat: `median(tiap(k, x: x.lama))`.
 - **`(draf, diajukan)`** sebagai pasangan. Tidak ada pasangan di daftar
   operasi; yang dipakai rekaman: `{dari: draf, ke: diajukan}`.
 - **`misalkan jumlah = …`.** `jumlah` adalah kata kunci.
@@ -723,7 +728,7 @@ zona.
   usaha di contoh, dan ditulis dengan kebiasaan yang sama seperti seluruh
   standar. Format mesin yang memakai ISO 8601 dan titik desimal boleh dibuat
   di lampiran lain.
-- **Bentuk panggilan yang tetap.** Karena daftar operasi tertutup, `x:` selalu
+- **Bentuk panggilan yang tetap.** Karena inti hitung tertutup, `x:` selalu
   bisa dibedakan antara argumen bernama dan pengikat, tanpa tanda tambahan.
 - **`misalkan` per baris.** Paling mudah dibaca, dan tidak perlu tanda pemisah
   baru.

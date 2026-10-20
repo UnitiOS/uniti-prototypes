@@ -3,14 +3,16 @@
 Setiap keputusan yang membentuk standar dicatat di sini, satu keputusan satu
 berkas, bernomor urut dan tidak pernah dipakai ulang. Keputusan yang kelak
 diganti tidak dihapus: ia diberi status **diganti oleh NNNN**, dan keputusan
-penggantinya menyebut yang digantikan.
+penggantinya menyebut yang digantikan. Keputusan yang hanya sebagian diganti
+diberi status **sebagian diganti oleh NNNN**, beserta bagian yang diganti, dan
+bagian lainnya tetap berlaku.
 
 ## Susunan
 
 ```
 # NNNN. Judul singkat
 Tanggal: YYYY-MM-DD
-Status: diterima | diganti oleh NNNN
+Status: diterima | diganti oleh NNNN | sebagian diganti oleh NNNN
 
 Latar         Masalah atau pertanyaan yang memerlukan keputusan
 Keputusan     Apa yang diputuskan, setegas mungkin
@@ -47,7 +49,7 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0023](0023-daftar-hubungan.md) | Daftar hubungan yang tertutup | 2026-10-17 | diterima |
 | [0024](0024-jembatan.md) | Jembatan oleh siapa pun, sebagai keterangan | 2026-10-17 | diterima |
 | [0025](0025-tiga-golongan-angka.md) | Tiga golongan angka: turunan, penetapan, perkiraan | 2026-10-19 | diterima |
-| [0026](0026-operasi-bertingkat.md) | Operasi hitung tertutup, bertingkat, dan selalu selesai | 2026-10-19 | diterima |
+| [0026](0026-operasi-bertingkat.md) | Operasi hitung tertutup, bertingkat, dan selalu selesai | 2026-10-19 | sebagian diganti oleh 0045 |
 | [0027](0027-arah-angka.md) | Setiap angka menyatakan arahnya | 2026-10-19 | diterima |
 | [0028](0028-sifat-hitungan.md) | Sifat hitungan dibaca seperti sifat | 2026-10-19 | diterima |
 | [0029](0029-waktu-dalam-hitungan.md) | Waktu dalam hitungan: dua waktu, tanpa "sekarang", rentang setengah terbuka | 2026-10-19 | diterima |
@@ -62,7 +64,8 @@ Akibat        Apa yang berubah atau harus dilakukan karena keputusan ini
 | [0038](0038-contoh-sebagai-kontrak.md) | Contoh sebagai kontrak antarversi dan antarmodul | 2026-10-19 | diterima |
 | [0039](0039-data-dalam-contoh.md) | Data dalam contoh | 2026-10-19 | diterima |
 | [0040](0040-uji-kesesuaian.md) | Uji kesesuaian untuk implementasi | 2026-10-19 | diterima |
-| [0041](0041-angka-dalam-hitungan.md) | Angka dalam hitungan: pecahan pasti, pembulatan tertulis, satuan ikut dihitung | 2026-10-19 | diterima |
+| [0041](0041-angka-dalam-hitungan.md) | Angka dalam hitungan: pecahan pasti, pembulatan tertulis, satuan ikut dihitung | 2026-10-19 | sebagian diganti oleh 0045 |
 | [0042](0042-notasi-acuan.md) | Notasi acuan: satu cara menulis aturan, contoh, dan kartu | 2026-10-19 | diterima |
 | [0043](0043-pelengkap-dari-tata-tulis.md) | Tujuh pelengkap arti yang ditemukan saat menulis tata tulis | 2026-10-19 | diterima |
-| [0044](0044-pelengkap-dari-penghitung-acuan.md) | Pelengkap arti yang ditemukan penghitung acuan | 2026-10-19 | diterima |
+| [0044](0044-pelengkap-dari-penghitung-acuan.md) | Pelengkap arti yang ditemukan penghitung acuan | 2026-10-19 | sebagian diganti oleh 0045 |
+| [0045](0045-inti-dan-pustaka-hitung.md) | Inti hitung dan pustaka hitung | 2026-10-19 | diterima |

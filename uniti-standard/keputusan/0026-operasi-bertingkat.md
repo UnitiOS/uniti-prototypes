@@ -1,7 +1,9 @@
 # 0026. Operasi hitung tertutup, bertingkat, dan selalu selesai
 
 Tanggal: 2026-10-19
-Status: diterima
+Status: sebagian diganti oleh 0045. Daftar operasi menjadi inti hitung, dan
+cara hitung yang memuat pilihan cara ditulis di pustaka hitung, bukan
+ditambahkan lewat versi standar.
 
 **Latar**
 Aturan hitung harus bisa ditulis oleh siapa pun, dibaca mesin, diperiksa,

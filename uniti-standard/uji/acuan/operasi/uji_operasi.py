@@ -76,112 +76,44 @@ class Hitung(DasarUji):
 
 
 class Pangkat(DasarUji):
-    """HITUNG-22."""
+    """06 §2.5: pangkat bilangan bulat."""
 
     def test_bilangan_bulat(self):
         self.assertEqual(op.pangkat(a("1,01"), a("2")), a("1,0201"))
         self.assertEqual(op.pangkat(a("3 cm"), a("3")), a("27 cm³"))
+        self.assertEqual(op.pangkat(a("2"), a("−2")), a("0,25"))
+        self.assertTidakDapatDihitung("bagi nol", op.pangkat, a("0"), a("−1"))
 
     def test_bukan_bilangan_bulat(self):
+        """Pangkat pecahan bukan bagian inti (keputusan 0045)."""
         with self.assertRaises(KesalahanTulisan):
             op.pangkat(a("2"), a("0,5"))
-
-    def test_bukan_bilangan_bulat_dibulatkan_biasa(self):
-        """HITUNG-22."""
-        self.assertEqual(op.pangkat(a("2"), a("0,5"), a("0,0001")), a("1,4142"))
-        self.assertEqual(op.pangkat(a("1,05"), a("0,25"), a("0,000001")), a("1,012272"))
-        self.assertEqual(op.pangkat(a("8"), op.bagi(a("1"), a("3")), a("0,01")), a("2"))
-        self.assertEqual(op.pangkat(a("2"), a("−0,5"), a("0,001")), a("0,707"))
-        # 6,25^0,5 = 2,5, tepat di tengah: menjauhi nol.
-        self.assertEqual(op.pangkat(a("6,25"), a("0,5"), a("1")), a("3"))
-        self.assertTidakDapatDihitung("bagi nol", op.pangkat, a("0"), a("−0,5"), a("1"))
-        with self.assertRaises(BelumDiatur):
-            op.pangkat(a("−2"), a("0,5"), a("0,01"))
-        with self.assertRaises(BelumDiatur):
-            op.pangkat(a("4 m²"), a("0,5"), a("1 m"))
+        with self.assertRaises(KesalahanTulisan):
+            op.pangkat(a("2"), a("2 kg"))
 
 
-class Bulatkan(DasarUji):
-    """HITUNG-22; uji kertas E3, G3, X1."""
+class KelipatanBawah(DasarUji):
+    """HITUNG-56. Cara membulatkan yang memakainya diuji di uji_pustaka."""
 
-    def test_biasa_setengah_menjauhi_nol(self):
-        self.assertEqual(op.bulatkan(a("0,125"), a("0,01"), "biasa"), a("0,13"))
-        self.assertEqual(op.bulatkan(a("−0,125"), a("0,01"), "biasa"), a("−0,13"))
-        self.assertEqual(op.bulatkan(a("0,124"), a("0,01"), "biasa"), a("0,12"))
-
-    def test_kehadiran_e3(self):
-        persen = op.kali(op.bagi(a("90"), a("96")), a("100"))
-        self.assertEqual(op.bulatkan(persen, a("0,1"), "biasa"), a("93,8"))
-
-    def test_gaji_prorata_g3(self):
-        lama_bulan = a("31")
-        bagian = op.tambah(
-            op.bagi(op.kali(a("9.000.000 IDR"), a("15")), lama_bulan),
-            op.bagi(op.kali(a("9.300.000 IDR"), a("16")), lama_bulan), WIB)
-        self.assertEqual(op.bulatkan(bagian, a("1 IDR"), "biasa"), a("9.154.839 IDR"))
-
-    def test_ke_atas_x1(self):
-        self.assertEqual(op.bulatkan(a("4,8 kg"), a("0,5 kg"), "ke_atas"), a("5 kg"))
-        self.assertEqual(op.bulatkan(a("4,8 kg"), a("0,5 kg"), "ke_bawah"), a("4,5 kg"))
+    def test_kelipatan_terbesar_yang_tidak_lebih(self):
+        self.assertEqual(op.kelipatan_bawah(a("4,8 kg"), a("0,5 kg")), a("4,5 kg"))
+        self.assertEqual(op.kelipatan_bawah(a("5 kg"), a("0,5 kg")), a("5 kg"))
+        self.assertEqual(op.kelipatan_bawah(a("0,125"), a("0,01")), a("0,12"))
 
     def test_negatif(self):
-        """HITUNG-22: ke_atas ke yang lebih
-        besar, ke_bawah ke yang lebih kecil."""
-        self.assertEqual(op.bulatkan(a("−4,8 kg"), a("0,5 kg"), "ke_atas"), a("−4,5 kg"))
-        self.assertEqual(op.bulatkan(a("−4,8 kg"), a("0,5 kg"), "ke_bawah"), a("−5 kg"))
+        """06 §2.5: kelipatan_bawah(−4,8 kg, ke: 0,5 kg) = −5 kg."""
+        self.assertEqual(op.kelipatan_bawah(a("−4,8 kg"), a("0,5 kg")), a("−5 kg"))
+        self.assertEqual(op.kelipatan_bawah(a("−5 kg"), a("0,5 kg")), a("−5 kg"))
 
-    def test_satuan_kelipatan_harus_sama(self):
-        self.assertTidakDapatDihitung("satuan tidak cocok", op.bulatkan,
-                                      a("4,8 kg"), a("1 IDR"), "biasa")
+    def test_satuan_wajib_sama(self):
+        self.assertTidakDapatDihitung("satuan tidak cocok", op.kelipatan_bawah,
+                                      a("4,8 kg"), a("1 IDR"))
+        self.assertEqual(op.kelipatan_bawah(a("0"), a("1 IDR")), a("0 IDR"))
 
-
-class BagiHabis(DasarUji):
-    """HITUNG-23; uji kertas K4, K5, K6."""
-
-    def test_luas_k5(self):
-        bagian = op.bagi_habis(a("10.000.000 IDR"), [a("120 m²"), a("80 m²"), a("100 m²")],
-                               a("1 IDR"), "terbesar")
-        self.assertEqual(bagian, [a("4.000.000 IDR"), a("2.666.667 IDR"), a("3.333.333 IDR")])
-
-    def test_seri_dipecah_menurut_urutan(self):
-        """Batas yang belum teruji di K5: dua pecahan yang sama."""
-        bagian = op.bagi_habis(a("100 IDR"), [a("1"), a("1"), a("1")], a("1 IDR"), "terbesar")
-        self.assertEqual(bagian, [a("34 IDR"), a("33 IDR"), a("33 IDR")])
-
-    def test_penyusutan_k4(self):
-        bagian = op.bagi_habis(a("12.000.000 IDR"), [a("1")] * 36, a("1 IDR"), "ke_akhir")
-        self.assertEqual(bagian[:35], [a("333.333 IDR")] * 35)
-        self.assertEqual(bagian[35], a("333.345 IDR"))
-        self.assertEqual(op.jumlah(bagian[:3]), a("999.999 IDR"))
-
-    def test_pendapatan_k6(self):
-        bagian = op.bagi_habis(a("10.000.000 IDR"), [a("1")] * 12, a("1 IDR"), "ke_akhir")
-        self.assertEqual(bagian[0], a("833.333 IDR"))
-        self.assertEqual(bagian[-1], a("833.337 IDR"))
-        self.assertEqual(op.jumlah(bagian[:5]), a("4.166.665 IDR"))
-
-    def test_ke_awal_dan_total_negatif(self):
-        bagian = op.bagi_habis(a("−10 IDR"), [a("1"), a("1"), a("1")], a("1 IDR"), "ke_awal")
-        self.assertEqual(bagian, [a("−4 IDR"), a("−3 IDR"), a("−3 IDR")])
-
-    def test_jumlah_selalu_tepat(self):
-        for sisa in op.CARA_SISA:
-            bagian = op.bagi_habis(a("1.000.000 IDR"), [a("3"), a("7"), a("11"), a("13")],
-                                   a("1 IDR"), sisa)
-            self.assertEqual(op.jumlah(bagian), a("1.000.000 IDR"), sisa)
-
-    def test_bobot_tidak_sah(self):
-        self.assertTidakDapatDihitung("bobot tidak sah", op.bagi_habis,
-                                      a("10 IDR"), [a("1"), a("−1")], a("1 IDR"), "terbesar")
-        self.assertTidakDapatDihitung("bobot tidak sah", op.bagi_habis,
-                                      a("10 IDR"), [a("0"), a("0")], a("1 IDR"), "terbesar")
-        self.assertTidakDapatDihitung("bobot tidak sah", op.bagi_habis,
-                                      a("10 IDR"), [], a("1 IDR"), "terbesar")
-
-    def test_total_bukan_kelipatan(self):
-        """HITUNG-23."""
-        self.assertTidakDapatDihitung("perlu dibulatkan", op.bagi_habis,
-                                      a("10,5 IDR"), [a("1"), a("1")], a("1 IDR"), "terbesar")
+    def test_kelipatan_wajib_lebih_dari_nol(self):
+        for ke in ("0", "−1"):
+            with self.assertRaises(KesalahanTulisan):
+                op.kelipatan_bawah(a("5"), a(ke))
 
 
 class Ringkas(DasarUji):
@@ -194,35 +126,11 @@ class Ringkas(DasarUji):
         self.assertEqual(op.banyaknya(k()), a("0"))
         self.assertTrue(op.semua_benar([]))
         self.assertFalse(op.ada_yang([]))
-        for f in (op.terkecil, op.terbesar, op.median):
+        for f in (op.terkecil, op.terbesar):
             self.assertTidakDapatDihitung("kumpulan kosong", f, [], WIB)
-        self.assertTidakDapatDihitung("kumpulan kosong", op.rata, [])
-        self.assertTidakDapatDihitung("kumpulan kosong", op.persentil, [], a("0,5"), WIB)
 
-    def test_rata_dan_median_c2(self):
-        tunggu = [a(x) for x in self.TUNGGU]
-        self.assertEqual(op.rata(tunggu), a("22 menit"))
-        self.assertEqual(op.median(tunggu, WIB), a("20 menit"))
-
-    def test_median_genap(self):
-        """Batas yang belum teruji di C2: banyak data genap."""
-        tunggu = [a(x) for x in self.TUNGGU + ["30 menit"]]
-        self.assertEqual(op.median(tunggu, WIB), a("22,5 menit"))
-
-    def test_persentil_peringkat_terdekat(self):
-        nilai = [a(str(i)) for i in (5, 1, 4, 2, 3, 10, 9, 8, 7, 6)]
-        self.assertEqual(op.persentil(nilai, a("0,9"), WIB), a("9"))
-        self.assertEqual(op.persentil(nilai, a("0,91"), WIB), a("10"))
-        self.assertEqual(op.persentil(nilai, a("1"), WIB), a("10"))
-        with self.assertRaises(KesalahanTulisan):  # HITUNG-50
-            op.persentil(nilai, a("0"), WIB)
-
-    def test_median_hanya_angka(self):
-        """06 §2.5."""
-        with self.assertRaises(KesalahanTulisan):
-            op.median([t("1 Okt 2026"), t("3 Okt 2026")], WIB)
-        with self.assertRaises(KesalahanTulisan):
-            op.median([t("1 Okt 2026")], WIB)
+    def test_jumlah_c2(self):
+        self.assertEqual(op.jumlah([a(x) for x in self.TUNGGU]), a("110 menit"))
 
     def test_terkecil_dua_nilai_dan_waktu(self):
         self.assertEqual(op.terkecil([a("4.800.000 IDR"), a("1.200.000 IDR")], WIB),
@@ -408,21 +316,13 @@ class Ubah(DasarUji):
         self.assertTidakDapatDihitung("satuan tidak cocok", op.ubah,
                                       a("1 bulan"), satuan("hari"))
 
-    def test_satuan_sama_tanpa_kurs(self):
-        """K2: ubah dari IDR ke IDR tidak membaca kurs."""
-        def kurs_yang_tidak_ada():
-            raise TidakDapatDihitung("bukan satu", "kurs IDR ke IDR tidak ada")
-        self.assertEqual(op.ubah(a("1.000.000 IDR"), satuan("IDR"), kurs_yang_tidak_ada),
-                         a("1.000.000 IDR"))
-
-    def test_kurs(self):
-        self.assertEqual(op.ubah(a("100 USD"), satuan("IDR"), lambda: a("16.200")),
-                         a("1.620.000 IDR"))
-        self.assertEqual(op.ubah(a("100 USD"), satuan("IDR"), lambda: a("16.200 IDR/USD")),
-                         a("1.620.000 IDR"))
-        self.assertTidakDapatDihitung("satuan tidak cocok", op.ubah,
-                                      a("100 USD"), satuan("IDR"), lambda: a("16.200 IDR/EUR"))
+    def test_mata_uang_tidak_diubah_di_inti(self):
+        """Keputusan 0045: kurs adalah fakta, sehingga mata uang diubah
+        dengan `ubah_uang` di pustaka hitung."""
+        self.assertEqual(op.ubah(a("1.000.000 IDR"), satuan("IDR")), a("1.000.000 IDR"))
         self.assertTidakDapatDihitung("satuan tidak cocok", op.ubah, a("100 USD"), satuan("IDR"))
+        self.assertTidakDapatDihitung("satuan tidak cocok", op.ubah,
+                                      a("100 USD/hari"), satuan("IDR/jam"))
 
     def test_satuan_sebagai_pilihan(self):
         """K2: k.dari = satuan(p.harga)."""
@@ -467,7 +367,8 @@ class NilaiAntara(DasarUji):
 
 
 class Urut(DasarUji):
-    """HITUNG-18; 06 §2.6 pemecah seri."""
+    """HITUNG-18; 06 §2.6 pemecah seri, hal sebagai kunci, dan anggota yang
+    sama persis."""
 
     @staticmethod
     def seri(x):
@@ -484,6 +385,34 @@ class Urut(DasarUji):
         self.assertEqual(op.urutkan(pasangan, True, self.seri, WIB), [a("2"), a("1")])
         self.assertTidakDapatDihitung("urutan tidak tentu", op.urutkan,  # HITUNG-18
                                       pasangan, False, self.seri, WIB)
+
+    def test_hal_sebagai_kunci(self):
+        """Rekaman diurutkan menurut hal yang disebutnya."""
+        a1, a2 = Hal("a1"), Hal("a2")
+        r1, r2 = Rekaman({"ruang": a2}), Rekaman({"ruang": a1})
+        pasangan = [(r1, a2), (r2, a1)]
+        self.assertEqual(op.urutkan(pasangan, False, self.seri, WIB), [r2, r1])
+
+    def test_sama_persis_tidak_memerlukan_pemecah_seri(self):
+        """Dua angka 7 dari kumpulan yang tidak berurutan (keputusan 0045)."""
+        pasangan = [(a("7"), a("7")), (a("3"), a("3")), (a("7"), a("7"))]
+        self.assertEqual(op.urutkan(pasangan, False, self.seri, WIB), [a("3"), a("7"), a("7")])
+        r = [(Rekaman({"x": a("1")}), a("1")), (Rekaman({"x": a("1")}), a("1"))]
+        self.assertEqual(len(op.urutkan(r, False, self.seri, WIB)), 2)
+
+    def test_sama_tetapi_tidak_persis(self):
+        """0 dan 0 IDR sama menurut `=`, tetapi bisa dibedakan."""
+        pasangan = [(a("0"), a("1")), (a("0 IDR"), a("1"))]
+        self.assertTidakDapatDihitung("urutan tidak tentu", op.urutkan,
+                                      pasangan, False, self.seri, WIB)
+
+    def test_sama_persis(self):
+        self.assertTrue(op.sama_persis(a("7"), a("7,0")))
+        self.assertFalse(op.sama_persis(a("0"), a("0 IDR")))
+        self.assertFalse(op.sama_persis(t("1 Okt 2026"), waktu("1 Okt 2026 00.00", WIB)))
+        self.assertFalse(op.sama_persis(k(a("1"), a("2"), berurutan=False),
+                                        k(a("2"), a("1"), berurutan=False)))
+        self.assertFalse(op.sama_persis(k(a("1")), k(a("1"), berurutan=False)))
 
 
 if __name__ == "__main__":

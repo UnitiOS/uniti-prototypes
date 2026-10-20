@@ -3,8 +3,8 @@
 import unittest
 
 from program.baca import (
-    Baris, KesalahanTulisan, Misalkan, Panggil, SatuanTulis, baca, tulis, urai,
-    urai_teks,
+    Baris, KesalahanTulisan, Misalkan, Panggil, PanggilBantu, SatuanTulis, Tetap, baca,
+    tulis, urai, urai_teks,
 )
 from program.nilai import angka, satuan, zona
 
@@ -80,19 +80,20 @@ class Panggilan(unittest.TestCase):
         self.assertEqual(n.biasa[1], SatuanTulis(satuan("hari")))
         self.assertEqual(urai_teks("ubah(n, ke: IDR)").arg("ke"), SatuanTulis(satuan("IDR")))
 
-    def test_cara_boleh_kata_kunci(self):
-        n = urai_teks("bagi_habis(t, k, bobot: x: x.luas, ke: 1 IDR, sisa: terbesar)")
-        self.assertEqual(n.arg("sisa").nama, "terbesar")
+    def test_argumen_bernama(self):
+        n = urai_teks("kelipatan_bawah(n, ke: 0,5 kg)")
+        self.assertEqual(n.arg("ke"), Tetap(angka("0,5 kg")))
 
     def test_pengikat_dan_argumen_bernama(self):
-        n = urai_teks("persentil(k, x: x.lama, 0,9)")
-        self.assertEqual([type(a).__name__ for a in n.biasa], ["Nama", "Pengikat", "Tetap"])
+        n = urai_teks("jumlah(k, x: x.lama)")
+        self.assertEqual([type(a).__name__ for a in n.biasa], ["Nama", "Pengikat"])
         n = urai_teks("lipat(k, awal: 0, langkah: (s, x): s + x)")
         self.assertEqual(n.arg("langkah").nama, ("s", "x"))
 
     def test_bentuk_yang_salah(self):
-        for teks in ("bulatkan(n, cara: biasa, ke: 1 IDR)",   # urutan bernama
-                     "bulatkan(n, ke: 1 IDR)",                # cara wajib
+        for teks in ("kelipatan_bawah(n)",                    # ke wajib
+                     "pangkat(2, 0,5, ke: 0,01)",             # tidak ada ke
+                     "ubah(n, ke: IDR, kurs: k)",             # tidak ada kurs
                      "satu(a, b)",
                      "semua_benar(k)",
                      "riwayat(r, dalam: m)",                  # bukan x.s
@@ -100,11 +101,13 @@ class Panggilan(unittest.TestCase):
             with self.assertRaises(KesalahanTulisan, msg=teks):
                 urai_teks(teks)
 
-    def test_p_persentil_wajib_tetap(self):
-        """HITUNG-50."""
-        urai_teks("persentil(k, 1)")
-        for teks in ("persentil(k, p)", "persentil(k, 0)", "persentil(k, 1,1)",
-                     "persentil(k, 0,5 IDR)", "persentil(k, x: x.lama, 0,5 + 0,4)"):
+    def test_bantu_pustaka(self):
+        """Lampiran A §2.7: bantu pustaka dipanggil seperti bantu lain, tanpa
+        argumen bernama dan tanpa pengikat (keputusan 0045)."""
+        n = urai_teks("bulatkan(n, 1 IDR, biasa)")
+        self.assertIsInstance(n, PanggilBantu)
+        self.assertEqual(tulis(n.argumen[2]), "biasa")
+        for teks in ("median(k, x: x.lama)", "bulatkan(n, ke: 1 IDR, cara: biasa)"):
             with self.assertRaises(KesalahanTulisan, msg=teks):
                 urai_teks(teks)
 
@@ -138,7 +141,7 @@ class BukanContoh(unittest.TestCase):
     def test_semua_ditolak(self):
         for isi in (["1.5"], ["harga - diskon"], ["harga * 2"], ["jika a maka b"],
                     ["0 < x < 10"], ["misalkan x = 1, x + 1"],
-                    ["bagi_habis(t, k, bobot: 1, ke: 1 IDR, sisa: terbesar)"],
+                    ["median(k, x: x.lama)"],
                     ["misalkan jumlah = 1", "jumlah"], ["pada(6 Okt, x)"],
                     ["x + misalkan y = 1", "y"]):
             with self.assertRaises(KesalahanTulisan, msg=isi):
