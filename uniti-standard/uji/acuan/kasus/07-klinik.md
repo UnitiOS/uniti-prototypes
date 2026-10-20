@@ -174,4 +174,40 @@ contoh rata_lima_kunjungan
   fakta        sama dengan median_lima_kunjungan
   tanya        kl.waktu_tunggu_rata(rentang(1 Okt 2026, 1 Nov 2026))   T: 31 Okt 2026   D: 31 Okt 2026
   hasil        22 menit
+
+contoh median_enam_kunjungan
+  macam        hitung
+  nama         Titik batas: median untuk banyak data genap
+  penjelasan   Kunjungan keenam menunggu 30 menit. Diurutkan 10, 15, 20, 25,
+               30, 40; median adalah rata-rata dua nilai tengah:
+               (20 + 25) ÷ 2 = 22,5 menit.
+  zona         WIB
+  fakta        dicatat 9 Okt 2026 17.00
+    kl   jenis      Klinik                 berlaku 1 Jan 2026
+    v1   jenis      Kunjungan              berlaku 9 Okt 2026
+    v1   klinik     kl                     berlaku 9 Okt 2026
+    v1   datang     9 Okt 2026 08.00       berlaku 9 Okt 2026
+    v1   dipanggil  9 Okt 2026 08.10       berlaku 9 Okt 2026
+    v2   jenis      Kunjungan              berlaku 9 Okt 2026
+    v2   klinik     kl                     berlaku 9 Okt 2026
+    v2   datang     9 Okt 2026 08.20       berlaku 9 Okt 2026
+    v2   dipanggil  9 Okt 2026 08.45       berlaku 9 Okt 2026
+    v3   jenis      Kunjungan              berlaku 9 Okt 2026
+    v3   klinik     kl                     berlaku 9 Okt 2026
+    v3   datang     9 Okt 2026 09.00       berlaku 9 Okt 2026
+    v3   dipanggil  9 Okt 2026 09.15       berlaku 9 Okt 2026
+    v4   jenis      Kunjungan              berlaku 9 Okt 2026
+    v4   klinik     kl                     berlaku 9 Okt 2026
+    v4   datang     9 Okt 2026 09.30       berlaku 9 Okt 2026
+    v4   dipanggil  9 Okt 2026 10.10       berlaku 9 Okt 2026
+    v5   jenis      Kunjungan              berlaku 9 Okt 2026
+    v5   klinik     kl                     berlaku 9 Okt 2026
+    v5   datang     9 Okt 2026 10.30       berlaku 9 Okt 2026
+    v5   dipanggil  9 Okt 2026 10.50       berlaku 9 Okt 2026
+    v6   jenis      Kunjungan              berlaku 9 Okt 2026
+    v6   klinik     kl                     berlaku 9 Okt 2026
+    v6   datang     9 Okt 2026 11.00       berlaku 9 Okt 2026
+    v6   dipanggil  9 Okt 2026 11.30       berlaku 9 Okt 2026
+  tanya        kl.waktu_tunggu_median(rentang(1 Okt 2026, 1 Nov 2026))   T: 31 Okt 2026   D: 31 Okt 2026
+  hasil        22,5 menit
 ```

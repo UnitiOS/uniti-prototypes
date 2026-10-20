@@ -87,7 +87,8 @@ sehingga aturan di `06-aturan-hitung` belum benar-benar terbukti di sana:
 | Batas "≤" | O2 | Pembelian tepat 10.000.000 |
 
 Contoh-contoh ini ditambahkan saat penghitung acuan dibuat, sehingga titik
-batasnya teruji oleh mesin.
+batasnya teruji oleh mesin. Sudah dijalankan dan lulus: langkah 5 di
+[`acuan/README.md`](../acuan/README.md).
 
 **Bukan masalah bentuk.** Pemeriksa juga mencatat bahwa lapisan pajak (G1)
 dan aturan lembur (G2) lebih sederhana daripada ketentuan nyata di Indonesia.

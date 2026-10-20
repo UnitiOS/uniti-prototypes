@@ -148,4 +148,17 @@ contoh hadir_90_dari_96
     ani   pertemuan  96      berlaku 20 Des 2026
   tanya        ani.persen_hadir   T: 20 Des 2026   D: 20 Des 2026
   hasil        93,8%
+
+contoh hadir_77_dari_80
+  macam        hitung
+  nama         Titik batas: tepat setengah, angka sebelumnya genap
+  penjelasan   77 ÷ 80 = 96,25%. Pembulatan biasa menjauhi nol: 96,3%.
+               Pembulatan ke genap akan memberi 96,2%, jadi contoh ini
+               membedakan keduanya; 93,75% di atas tidak.
+  fakta        dicatat 20 Des 2026
+    budi  jenis      Siswa   berlaku 1 Jul 2026
+    budi  hadir      77      berlaku 20 Des 2026
+    budi  pertemuan  80      berlaku 20 Des 2026
+  tanya        budi.persen_hadir   T: 20 Des 2026   D: 20 Des 2026
+  hasil        96,3%
 ```

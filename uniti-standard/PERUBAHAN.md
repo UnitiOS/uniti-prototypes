@@ -31,6 +31,12 @@ menjadi isi.
   - `program/` memakai inti. Uji untuk operasi yang keluar dari inti menjadi
     uji pustaka, dengan angka yang sama. 143 uji dan 23 contoh lulus.
 
+**Titik batas dijalankan mesin (2026-10-20):** langkah 5 penghitung acuan.
+- Kelima titik batas dari `uji/periksa/01-hitung.md` §5 ditulis sebagai 10
+  contoh lengkap di berkas kasus K5, C2, E3, P1, R1, dan O2. Semuanya lulus;
+  seluruhnya 119 contoh dan 145 uji lulus.
+- Program dan standar tidak berubah. Tidak ada temuan baru.
+
 **Uji kertas dijalankan mesin (2026-10-20):** langkah 4 penghitung acuan.
 - `uji/acuan/kasus/01-keuangan.md` sampai `13-di-luar-hitungan.md`: ke-38 kasus
   uji kertas dalam notasi acuan, dengan inti dan pustaka hitung, 86 contoh.

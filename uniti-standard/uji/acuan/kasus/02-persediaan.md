@@ -102,6 +102,26 @@ contoh tersedia_sesudah_kembali
   tanya        t4.tersedia   T: 9 Okt 2026   D: 9 Okt 2026
   hasil        7
 
+contoh tersedia_hari_mulai_sewa
+  macam        hitung
+  nama         Titik batas: hari pertama sewa
+  penjelasan   Rentang menyertakan tanggal awalnya, jadi pada 5 Oktober
+               tenda sudah disewa: 10 − 3 − 2 = 5.
+  zona         WIB
+  fakta        sama dengan tersedia_saat_disewa
+  tanya        t4.tersedia   T: 5 Okt 2026   D: 5 Okt 2026 12.00
+  hasil        5
+
+contoh tersedia_hari_selesai_sewa
+  macam        hitung
+  nama         Titik batas: hari selesai sewa
+  penjelasan   Rentang tidak menyertakan tanggal akhirnya, jadi pada
+               8 Oktober tenda sudah kembali: 10 − 3 = 7.
+  zona         WIB
+  fakta        sama dengan tersedia_saat_disewa
+  tanya        t4.tersedia   T: 8 Okt 2026   D: 8 Okt 2026
+  hasil        7
+
 modul kertas/p1-toko-tanpa-sewa@v1
   pakai kertas/p1-persediaan@v1
   pakai kertas/p1-pembelian@v1

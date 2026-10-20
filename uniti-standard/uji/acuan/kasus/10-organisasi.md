@@ -194,6 +194,29 @@ contoh besar_disetujui_sendiri
     p1     jenis     Pembelian        berlaku 12 Okt 2026
     p1     total     12.000.000 IDR   berlaku 12 Okt 2026
   hasil        ditolak oleh disetujui_bila_besar, hal p1
+
+contoh tepat_batas_tanpa_penyetuju
+  macam        terima
+  nama         Titik batas: pembelian tepat 10.000.000 tanpa penyetuju
+  penjelasan   "Di atas 10.000.000" tidak menyertakan 10.000.000, jadi
+               pembelian ini tidak perlu disetujui.
+  zona         WIB
+  fakta        sama dengan kecil_tanpa_penyetuju
+  aksi         dicatat 12 Okt 2026 09.00, pelaku andi
+    p1     jenis     Pembelian        berlaku 12 Okt 2026
+    p1     total     10.000.000 IDR   berlaku 12 Okt 2026
+  hasil        diterima
+
+contoh lewat_batas_tanpa_penyetuju
+  macam        tolak
+  nama         Titik batas: pembelian 10.000.001 tanpa penyetuju
+  penjelasan   Satu rupiah di atas batas sudah perlu disetujui.
+  zona         WIB
+  fakta        sama dengan kecil_tanpa_penyetuju
+  aksi         dicatat 12 Okt 2026 09.00, pelaku andi
+    p1     jenis     Pembelian        berlaku 12 Okt 2026
+    p1     total     10.000.001 IDR   berlaku 12 Okt 2026
+  hasil        ditolak oleh disetujui_bila_besar, hal p1, pada 12 Okt 2026
 ```
 
 ## O3. Perpindahan status yang diizinkan

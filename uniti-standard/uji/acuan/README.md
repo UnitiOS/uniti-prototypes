@@ -1,6 +1,6 @@
 # Penghitung acuan
 
-Status: langkah 4 dari 6 selesai; temuan A1 s.d. A20 ditetapkan di keputusan 0044, kecuali A18; program mengikuti keputusan 0045; temuan A29 s.d. A32 dari langkah 4 belum diputuskan
+Status: langkah 5 dari 6 selesai; temuan A1 s.d. A20 ditetapkan di keputusan 0044, kecuali A18; program mengikuti keputusan 0045; temuan A29 s.d. A32 dari langkah 4 belum diputuskan
 
 Program kecil yang menjalankan aturan hitung **persis** menurut
 [`bentuk/06-aturan-hitung.md`](../../bentuk/06-aturan-hitung.md), membaca
@@ -83,7 +83,7 @@ temuan di bawah), **kesalahan tulisan**, atau **diganti** (BUKTI-21).
 | 2 | Nilai dan operasi, dengan uji kecil | selesai: 79 uji lulus |
 | 3 | Pembaca dan penilai; contoh di `08` §4 | selesai: 16 contoh lulus, 128 uji lulus sesudah usulan temuan dijalankan. Sesudah keputusan 0045: 23 contoh dan 143 uji lulus |
 | 4 | 38 kasus uji kertas dalam notasi acuan | selesai: 86 contoh lulus. Seluruhnya 109 contoh dan 145 uji lulus |
-| 5 | Contoh batas tambahan | sebagian sudah diuji di langkah 2 |
+| 5 | Contoh batas tambahan | selesai: 10 contoh batas lulus. Seluruhnya 119 contoh dan 145 uji lulus |
 | 6 | Syarat dan perubahan mundur | belum |
 
 Di langkah 3, contoh yang di dokumen bentuk hanya diceritakan ditulis utuh:
@@ -139,10 +139,27 @@ dengan membaca aturannya, karena penghitung belum menghitung tingkat.
   padahal argumen itu milik pemanggilnya (M1). Kini argumen dihitung dengan
   tumpukan aturan pemanggilnya.
 
-Titik batas dari laporan pemeriksaan yang sudah diuji di langkah 2: seri di
-`bagi_habis` (K5), median genap (C2), 0,125 dibulatkan ke 0,01 (E3), hari
-batas rentang (P1 8 Okt, R1 15 Jan 2027), dan batas `≤` (O2 tepat
-10.000.000). Semuanya diuji lagi sebagai contoh lengkap di langkah 5.
+Di langkah 5, kelima titik batas dari laporan pemeriksaan
+([`periksa/01-hitung.md`](../periksa/01-hitung.md) §5), yang sudah diuji
+sebagai uji kecil di langkah 2, ditulis sebagai contoh lengkap di berkas
+kasusnya. Langkah ini sengaja dibatasi pada kelima titik itu.
+
+| Titik batas | Kasus | Contoh | Hasil |
+|---|---|---|---|
+| Pecahan sama di `bagi_habis` | K5 | `seri_sisa_ke_yang_lebih_dulu`, `seri_yang_lain_tanpa_sisa` | Sisa 1 rupiah ke departemen yang lebih dulu berlaku (06 §2.6), bukan menurut nama |
+| Median untuk banyak data genap | C2 | `median_enam_kunjungan` | 22,5 menit |
+| Tepat setengah | E3 | `hadir_77_dari_80` | 96,25% menjadi 96,3%. Pembulatan ke genap akan memberi 96,2% |
+| Hari batas rentang | P1, R1 | `tersedia_hari_mulai_sewa`, `tersedia_hari_selesai_sewa`, `saldo_sehari_sebelum_kedaluwarsa`, `saldo_hari_kedaluwarsa` | Tanggal awal termasuk, tanggal akhir tidak |
+| Batas `≤` | O2 | `tepat_batas_tanpa_penyetuju`, `lewat_batas_tanpa_penyetuju` | 10.000.000 diterima, 10.000.001 ditolak |
+
+Dua penyesuaian dari usulan pemeriksa. Pada E3, 0,125 dibulatkan ke 0,01
+diganti 96,25% ke 0,1%, karena kasusnya membulatkan ke 0,1%; yang diuji sama:
+tepat setengah dengan angka sebelumnya genap. Pada R1, poin Januari sudah
+habis terpakai sebelum 15 Jan 2027, sehingga saldo pada tanggal itu tidak
+berubah. Batasnya diuji pada kedaluwarsa poin Maret, 10 Mar 2027.
+
+Semua contoh lulus tanpa mengubah program atau standar, dan tidak ada temuan
+baru.
 
 ## Temuan
 

@@ -100,4 +100,23 @@ contoh saldo_april_2027
   fakta        sama dengan saldo_februari_2027
   tanya        ani.saldo_poin   T: 1 Apr 2027   D: 1 Apr 2027
   hasil        0
+
+contoh saldo_sehari_sebelum_kedaluwarsa
+  macam        hitung
+  nama         Titik batas: sehari sebelum kedaluwarsa
+  penjelasan   Pada 9 Maret 2027 poin Maret masih berlaku: 30.
+  zona         WIB
+  fakta        sama dengan saldo_februari_2027
+  tanya        ani.saldo_poin   T: 9 Mar 2027   D: 9 Mar 2027
+  hasil        30
+
+contoh saldo_hari_kedaluwarsa
+  macam        hitung
+  nama         Titik batas: tepat pada tanggal kedaluwarsa
+  penjelasan   Poin tidak berlaku lagi mulai tanggal kedaluwarsanya, jadi
+               pada 10 Maret 2027 saldonya 0.
+  zona         WIB
+  fakta        sama dengan saldo_februari_2027
+  tanya        ani.saldo_poin   T: 10 Mar 2027   D: 10 Mar 2027
+  hasil        0
 ```

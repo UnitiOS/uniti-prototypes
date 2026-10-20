@@ -396,6 +396,35 @@ contoh tidak_ada_sisa_hilang
   fakta        sama dengan bagian_departemen_a
   tanya        sewa_okt.teralokasi   T: 31 Okt 2026   D: 31 Okt 2026 12.00
   hasil        10.000.000 IDR
+
+contoh seri_sisa_ke_yang_lebih_dulu
+  macam        hitung
+  nama         Titik batas: pecahan sama, sisa ke departemen yang lebih dulu
+  penjelasan   Tiga departemen sama luas: masing-masing 3.333.333,33, dan
+               pecahannya sama. Sisa 1 rupiah diberikan menurut pemecah seri
+               (06 §2.6): C lebih dulu berlaku, jadi C yang menerimanya,
+               walaupun namanya di urutan terakhir.
+  zona         WIB
+  fakta        dicatat 31 Okt 2026 09.00
+    sewa_okt  jenis   Biaya            berlaku 1 Okt 2026
+    sewa_okt  jumlah  10.000.000 IDR   berlaku 1 Okt 2026
+    a         jenis   Departemen       berlaku 1 Jan 2026
+    a         luas    100 m²           berlaku 1 Jan 2026
+    b         jenis   Departemen       berlaku 1 Jan 2026
+    b         luas    100 m²           berlaku 1 Jan 2026
+    c         jenis   Departemen       berlaku 1 Jan 2025
+    c         luas    100 m²           berlaku 1 Jan 2025
+  tanya        sewa_okt.bagian(c)   T: 31 Okt 2026   D: 31 Okt 2026 12.00
+  hasil        3.333.334 IDR
+
+contoh seri_yang_lain_tanpa_sisa
+  macam        hitung
+  nama         Titik batas: departemen lain dengan pecahan sama
+  penjelasan   A tidak menerima sisa: 3.333.333.
+  zona         WIB
+  fakta        sama dengan seri_sisa_ke_yang_lebih_dulu
+  tanya        sewa_okt.bagian(a)   T: 31 Okt 2026   D: 31 Okt 2026 12.00
+  hasil        3.333.333 IDR
 ```
 
 ## K6. Pengakuan pendapatan bertahap
