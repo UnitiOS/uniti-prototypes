@@ -107,7 +107,7 @@ dicatat.
 | Jenis nilai: `teks`, `angka`, `ya_tidak`, `tanggal`, `saat`, `pilihan`, `rujukan` | `text`, `number`, `yes_no`, `date`, `instant`, `choice`, `reference` |
 | Nilai antara: `kumpulan`, `rekaman`, `rentang` | `collection`, `record`, `range` |
 | Besaran: `uang`, `lama_waktu`, `massa`, `panjang` | `money`, `duration`, `mass`, `length` |
-| Arah: `bertambah`, `berkurang`, `tanpa_arah`, `posisi` | `increase`, `decrease`, `no_direction`, `level` |
+| Arah: `bertambah`, `berkurang`, `tanpa_arah`, `posisi` | `increase`, `decrease`, `no_direction`, `position` (bukan `level`, supaya tidak tertukar dengan tingkat operasi hitung, keputusan 0027) |
 | Golongan angka: turunan, penetapan, perkiraan | derived, decided, estimated |
 | `tertutup` / `terbuka` / `kode` | `closed` / `open` / `code` |
 | `banyak` | `many` |
