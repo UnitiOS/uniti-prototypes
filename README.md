@@ -25,9 +25,12 @@ beside it:
 | `P2.md` (Indonesian) | Prototype 2 from start to now: its goals, every stage, what each test found, the problems still open, and where it is going. |
 | `DESIGN_NOTES.md` (Indonesian) | Why the system is shaped this way: roles and core, how the core may grow, the Studio, module kinds, ownership, one kernel per business. Reference, not rules. |
 | `archived/` | The working documents of each stage, kept as they were written. |
+| `uniti-standard/` (Indonesian) | The history of the Uniti Standard, kept as an archive. The standard itself is maintained in English at https://github.com/UnitiOS/uniti-standard (tag `v0.1.0`). |
 
 Prototype 1 (a presentation of the idea, with hand-written graphs) is at tag
-`p1-final`. Prototype 2 is built on branch `p2/refactor`.
+`p1-final`. Prototype 2 was built on branch `p2/refactor` and is closed at tag
+`p2-final`. Its main result is the Uniti Standard; the next system is built new
+from that standard, and this prototype serves as reference.
 
 ---
 
@@ -278,6 +281,7 @@ web/               the web application and its tests
 tests/             Python tests, one folder per component; fixtures
 scripts/           dev_modules.py, load_facts.py, seed_200.py, project.py
 archived/          the working documents of each stage of prototype 2
+uniti-standard/    the Uniti Standard in Indonesian, archived (see above)
 build/             (ignored by git) development stores, test environments, call records
 ```
 
