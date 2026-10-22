@@ -1,5 +1,11 @@
 # Standar Uniti
 
+> **ARSIP.** Teks berbahasa Indonesia ini adalah arsip, tidak lagi normatif dan
+> tidak lagi diubah. Standar Uniti v0.1.0 dikunci dalam bahasa Inggris di
+> repositori tersendiri, `uniti-standard` (tag `v0.1.0`), menurut keputusan
+> `keputusan/0055`. Catatan seperti "(Indonesian archive, `uji/01-hitung.md`)"
+> di sana menunjuk ke berkas di folder ini.
+
 Standar Uniti adalah **bentuk bersama** untuk mencatat fakta, pengetahuan, dan
 logika sebuah organisasi. Siapa pun yang mengikutinya, baik komunitas open
 source, perusahaan, maupun lembaga di domain apa pun, bisa membuat isi yang
