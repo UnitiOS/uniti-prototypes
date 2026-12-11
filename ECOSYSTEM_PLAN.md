@@ -5,7 +5,7 @@
 > rest of P2, meant to be executed in new sessions. **Recalibrated 14 October
 > 2026** after steps 0–4: a session starting work reads §0 first.
 >
-> - `README.md` describes the system as it is in the code. `P2.md` (Indonesian)
+> - `PROTOTYPE-2.md` describes the system as it is in the code. `P2.md` (Indonesian)
 >   tells P2's story up to 9 October. `DESIGN_NOTES.md` explains why the system is
 >   shaped the way it is. This document says **what P2 still has to do, why, in
 >   which order, and how we know each step is done**.
